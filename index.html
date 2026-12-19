@@ -553,7 +553,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   font-size:12.5px;font-weight:700;text-align:center;max-width:min(520px,calc(100vw - 150px));
   line-height:1.5}
 #gpsBanner[hidden]{display:none!important}
-#mpToast{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:60;background:rgba(20,24,32,.92);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+#mpToast{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;background:rgba(20,24,32,.92);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
 #mpToast[hidden]{display:none!important}
 @media (max-width:640px){#gpsBanner{top:auto;bottom:12px;max-width:calc(100vw - 96px);
   font-size:13.5px}}
@@ -778,7 +778,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
     <div class="gpsMid">
       <div id="gpsCompass" aria-hidden="true"><span id="gpsCompassNeedle"><small>▲</small>北</span></div>
       <div class="gpsColors" id="gpsColors"><small>定位點</small></div>
-      <div id="gpsBanner" hidden></div><div id="mpToast" hidden role="status"></div>
+      <div id="gpsBanner" hidden></div>
     </div>
     <div id="gpsLockBar">
       <div id="gpsLockState">已自動鎖定・防誤觸</div>
@@ -793,6 +793,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
       </div>
     </div>
   </div>
+  <div id="mpToast" hidden role="status"></div>
   <div id="gpsSheetWrap" hidden>
     <div id="gpsScrim"></div>
     <section id="gpsSheet" data-scroll role="dialog" aria-label="GPS 定位設定">
