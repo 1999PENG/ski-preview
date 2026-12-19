@@ -824,7 +824,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-19 模擬同步 v3（看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-19 模擬同步 v4（看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -9869,6 +9869,11 @@ function mpMyMember(){return{id:MP.myId||'me',name:mpName(),color:GPS.color,
   alt:GPS.fix?GPS.fix.alt:null,speed:GPS.fix?GPS.fix.speed:null,
   heading:GPS.fix?GPS.fix.heading:null,resort:CUR.key,run:GPS.run,
   sim:!!(GPS.fix&&GPS.fix.sim),t:Date.now(),me:true}}
+/* wire copy: never send me:true, or the receiver stores the friend as
+   itself and the marker layer filters m.me out (list shows, dot never
+   drawn). Receivers also strip me for old-version senders. */
+function mpWireMember(){const m=mpMyMember();delete m.me;return m}
+function mpCleanMember(m){if(m)delete m.me;return m}
 function mpAllMembers(){
   const out=[mpMyMember()];
   Object.values(MP.members).forEach(m=>out.push(m));
@@ -9891,15 +9896,15 @@ function mpOnMsg(msg,fromId){
       run:msg.run||null,t:Date.now()};
     MP.members[fromId]=m;
     mpSend(MP.conns[fromId],{type:'welcome',yourColor:m.color,
-      host:mpMyMember(),members:Object.values(MP.members)
+      host:mpWireMember(),members:Object.values(MP.members)
         .filter(x=>x.id!==fromId),meet:(MP.meet&&!MP.meet.sim)?MP.meet:null,room:mpRoomInfo()});
     mpBroadcast({type:'member',member:m},fromId);
     mpSetStatus('房間 <span class="mpCodeShow">'+mpEsc(MP.code)+'</span>・'+
       mpEsc(m.name)+' 已加入，共 '+(Object.keys(MP.members).length+1)+' 人');
   }else if(msg.type==='welcome'){
     if(msg.yourColor)setGpsColor(msg.yourColor);
-    if(msg.host)MP.members[msg.host.id]=msg.host;
-    (msg.members||[]).forEach(m=>{MP.members[m.id]=m});
+    if(msg.host)MP.members[msg.host.id]=mpCleanMember(msg.host);
+    (msg.members||[]).forEach(m=>{MP.members[m.id]=mpCleanMember(m)});
     MP.meet=msg.meet||null;
     if(msg.room&&msg.room.resort&&RESORTS[msg.room.resort]&&!GPS.active){
       GPS.boundResort=msg.room.resort;
@@ -9912,12 +9917,13 @@ function mpOnMsg(msg,fromId){
       ' 人，開始定位後即時互看位置');
     mpSendPos(true);
   }else if(msg.type==='member'&&msg.member){
-    MP.members[msg.member.id]=msg.member;mpRenderPanel(true);
+    MP.members[msg.member.id]=mpCleanMember(msg.member);
+    mpRenderPanel(true);requestDraw();
   }else if(msg.type==='pos'&&msg.member){
-    const m=msg.member;m.id=MP.host?fromId:m.id;m.t=Date.now();
+    const m=mpCleanMember(msg.member);m.id=MP.host?fromId:m.id;m.t=Date.now();
     MP.members[m.id]=m;
     if(MP.host)mpBroadcast({type:'pos',member:m},fromId);
-    mpRenderPanel();
+    mpRenderPanel();requestDraw();
   }else if(msg.type==='meet'){
     MP.meet=msg.meet||null;
     if(MP.host)mpBroadcast({type:'meet',meet:MP.meet},fromId);
@@ -9997,7 +10003,7 @@ function mpSendPos(force){
   if(!MP.peer||!GPS.fix)return;
   const now=Date.now();if(!force&&now-MP.lastSend<1000)return;
   MP.lastSend=now;
-  mpRelay({type:'pos',member:mpMyMember()})}
+  mpRelay({type:'pos',member:mpWireMember()})}
 function mpSetMeet(){
   const name=(mpEl('mpMeetName').value||'').trim()||'集合點';
   let lat,lon;
@@ -10070,7 +10076,7 @@ function mpMarkerEl(m){
 function mpDrawMarkers(){
   mpUpdateSimMembers();
   const seen=new Set();
-  if(GPS.active){
+  if(GPS.active||MP.peer){
     mpAllMembers().forEach(m=>{
       if(m.me||m.lat==null||(m.resort&&m.resort!==CUR.key))return;
       const s=proj(m.lat,m.lon);
@@ -10140,7 +10146,7 @@ enterGps=function(sim){_mpEnterGps(sim);
   mpRenderPanel(true);mpSendPos(true)};
 const _mpExitGps=exitGps;
 exitGps=function(){_mpExitGps();
-  if(MP.peer)mpRelay({type:'pos',member:mpMyMember()});
+  if(MP.peer)mpRelay({type:'pos',member:mpWireMember()});
   if(MP.meet&&MP.meet.sim)MP.meet=null;mpRenderPanel(true);
   Object.values(MP.markerEls).forEach(el=>el.style.display='none');
   mpEl('mpMeetMarker').style.display='none'};
