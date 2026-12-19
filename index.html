@@ -9689,6 +9689,8 @@ function gpsSimFrame(t){
       heading:(q.heading*180/Math.PI+360)%360,t:t,sim:true};
     GPS.near={s:GPS.simS,dist:0,z:q.z,x:q.x,y:q.y,bearing:0};
     if(gpsAutoSwitch(GPS.fix))q=ridePosAt(GPS.path,GPS.simS);
+    /* simulated position also syncs to room members (throttled in mpSendPos) */
+    if(typeof mpSendPos==='function')mpSendPos(false);
     if(GPS.follow){pitch=1.32;flatK=0;
       /* orient by the heading a little ahead on the run, smoothed, so
          the view pre-turns into curves instead of lagging behind */
@@ -9865,7 +9867,7 @@ function mpMyMember(){return{id:MP.myId||'me',name:mpName(),color:GPS.color,
   lat:GPS.fix?GPS.fix.lat:null,lon:GPS.fix?GPS.fix.lon:null,
   alt:GPS.fix?GPS.fix.alt:null,speed:GPS.fix?GPS.fix.speed:null,
   heading:GPS.fix?GPS.fix.heading:null,resort:CUR.key,run:GPS.run,
-  t:Date.now(),me:true}}
+  sim:!!(GPS.fix&&GPS.fix.sim),t:Date.now(),me:true}}
 function mpAllMembers(){
   const out=[mpMyMember()];
   Object.values(MP.members).forEach(m=>out.push(m));
@@ -10127,7 +10129,9 @@ enterGps=function(sim){_mpEnterGps(sim);
   if(sim&&MP.simOn)mpInitSimMembers();
   mpRenderPanel(true);mpSendPos(true)};
 const _mpExitGps=exitGps;
-exitGps=function(){_mpExitGps();if(MP.meet&&MP.meet.sim)MP.meet=null;mpRenderPanel(true);
+exitGps=function(){_mpExitGps();
+  if(MP.peer)mpRelay({type:'pos',member:mpMyMember()});
+  if(MP.meet&&MP.meet.sim)MP.meet=null;mpRenderPanel(true);
   Object.values(MP.markerEls).forEach(el=>el.style.display='none');
   mpEl('mpMeetMarker').style.display='none'};
 const _mpGpsOnFix=gpsOnFix;
