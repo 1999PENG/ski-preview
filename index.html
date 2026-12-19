@@ -553,6 +553,8 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   font-size:12.5px;font-weight:700;text-align:center;max-width:min(520px,calc(100vw - 150px));
   line-height:1.5}
 #gpsBanner[hidden]{display:none!important}
+#mpToast{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:60;background:rgba(20,24,32,.92);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+#mpToast[hidden]{display:none!important}
 @media (max-width:640px){#gpsBanner{top:auto;bottom:12px;max-width:calc(100vw - 96px);
   font-size:13.5px}}
 #gpsLockBar{background:transparent;border:0;padding:6px 8px
@@ -776,7 +778,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
     <div class="gpsMid">
       <div id="gpsCompass" aria-hidden="true"><span id="gpsCompassNeedle"><small>▲</small>北</span></div>
       <div class="gpsColors" id="gpsColors"><small>定位點</small></div>
-      <div id="gpsBanner" hidden></div>
+      <div id="gpsBanner" hidden></div><div id="mpToast" hidden role="status"></div>
     </div>
     <div id="gpsLockBar">
       <div id="gpsLockState">已自動鎖定・防誤觸</div>
@@ -824,7 +826,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-19 模擬同步 v4（看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-19 房主綁定 v5（看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -5393,6 +5395,7 @@ function alignFacilities(){
     unmatched:stats.unmatched.slice()};
   window.__calib=CALIB}
 function applyResort(key){let R=RESORTS[key];if(!R){key=DEFAULT_RESORT_KEY;R=RESORTS[key]}
+  if(window.__mpResortGuard&&!window.__mpResortGuard(key))return;
   const switching=!!window.__resortReady&&CUR&&CUR.key!==key;
   if(R.lazy)R.packedName=R.lazy;
   if(!R.packedName&&key==='yongpyong')R.packedName='YONGPYONG';
@@ -5453,7 +5456,8 @@ if(R===CUR&&key===CUR.key&&window.__resortReady)return;
   renderSide();syncRouteBtns();
   if(typeof RIDE!=='undefined'){RIDE.path=null;RIDE.scene=null;RIDE.sceneFor=null;
      RIDE.staticItems=null;RIDE.liftsAllItems=null;RIDE.pathItems=null;RIDE.cabinItem=null}
-  window.__resortReady=true;requestDraw()}
+  window.__resortReady=true;requestDraw();
+  if(window.__mpResortSwitched)window.__mpResortSwitched(key)}
 
 function facShort(f){
   if(f.cat==='meeting')return '建議·'+f.zh.replace('集合點建議：','').replace('前廣場','前');
@@ -9341,12 +9345,17 @@ function renderGpsResortResults(){
         '<span class="check" aria-hidden="true">✓</span></button>'}).join('');
   box.scrollTop=0}
 function bindGpsResort(key){if(!RESORTS[key])return;
+  if(window.__mpResortGuard&&!window.__mpResortGuard(key)){
+    GPS.searchOpen=false;renderGpsSheet();return}
   GPS.boundResort=key;GPS.searchOpen=false;GPS.searchQuery='';
   gpsEl('gpsResortSearch').value='';gpsEl('gpsResortSearch').blur();
   if(key!==CUR.key){GPS.sheetRun=null;applyResort(key)}
   /* __gpsResortSwitch re-renders the sheet on the bound resort */
   else renderGpsSheet()}
-function openGpsResortSearch(){GPS.searchOpen=true;renderGpsSheet();
+function openGpsResortSearch(){
+  if(window.__mpLocked&&window.__mpLocked()){
+    if(window.__mpToast)window.__mpToast(window.__mpLockNote());return}
+  GPS.searchOpen=true;renderGpsSheet();
   gpsEl('gpsResortSearch').focus({preventScroll:true})}
 function cancelGpsResortSearch(){GPS.searchOpen=false;GPS.searchQuery='';
   gpsEl('gpsResortSearch').value='';renderGpsSheet()}
@@ -9847,7 +9856,7 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
    room code can join and see positions, so the code is the only key.
    Simulated members are opt-in, labelled 模擬, and only in sim mode. */
 const MP_COLORS=['#ff3b30','#1f7ae0','#2e9e5b','#8b46c7','#ff8c1a','#e5488c','#0e9594','#b8860b'];
-const MP={peer:null,host:false,code:null,myId:null,conns:{},members:{},
+const MP={peer:null,host:false,code:null,myId:null,conns:{},members:{},roomResort:null,hostId:null,_forcing:false,_toastT:0,
   meet:null,simOn:false,simMembers:[],status:'尚未加入房間（單人定位不受影響）',
   lastSend:0,lastList:0,markerEls:{},profEls:{}};
 const mpEl=id=>document.getElementById(id);
@@ -9862,7 +9871,7 @@ function mpSetStatus(html){MP.status=html;mpEl('mpStatus').innerHTML=html;
   mpEl('mpLeave').hidden=!MP.peer;
   mpEl('mpCreate').disabled=!!MP.peer;mpEl('mpJoin').disabled=!!MP.peer;
   mpRenderPanel(true)}
-function mpRoomInfo(){return{resort:GPS.boundResort||CUR.key,
+function mpRoomInfo(){return{resort:MP.roomResort||CUR.key,
   run:GPS.run||GPS.sheetRun||null}}
 function mpMyMember(){return{id:MP.myId||'me',name:mpName(),color:GPS.color,
   lat:GPS.fix?GPS.fix.lat:null,lon:GPS.fix?GPS.fix.lon:null,
@@ -9874,6 +9883,38 @@ function mpMyMember(){return{id:MP.myId||'me',name:mpName(),color:GPS.color,
    drawn). Receivers also strip me for old-version senders. */
 function mpWireMember(){const m=mpMyMember();delete m.me;return m}
 function mpCleanMember(m){if(m)delete m.me;return m}
+/* Host-bound resort: the host's selected resort is the room resort.
+   Joiners are forced onto it on join and locked there until they leave;
+   when the host switches, the binding updates and joiners follow. */
+function mpLocked(){return !!(MP.peer&&!MP.host&&MP.roomResort)}
+function mpToast(t){const el=mpEl('mpToast');if(!el)return;
+  el.textContent=t;el.hidden=false;
+  clearTimeout(MP._toastT);MP._toastT=setTimeout(()=>{el.hidden=true},3200)}
+function mpLockNote(){const R=RESORTS[MP.roomResort];
+  return '房主綁定：'+(R?resortShort(R):MP.roomResort)+'，離開房間後可自由切換'}
+function mpForceRoomResort(key,run){
+  if(!key||!RESORTS[key])return false;
+  MP.roomResort=key;GPS.boundResort=key;GPS.searchOpen=false;
+  if(CUR.key!==key){MP._forcing=true;
+    try{applyResort(key)}finally{MP._forcing=false}}
+  GPS.boundResort=key;
+  if(run&&gpsRunNames().indexOf(run)>=0)GPS.sheetRun=run;
+  else if(!GPS.sheetRun||gpsRunNames().indexOf(GPS.sheetRun)<0)
+    GPS.sheetRun=gpsDefaultRun();
+  renderGpsSheet();mpRenderPanel(true);requestDraw();return true}
+window.__mpLocked=mpLocked;window.__mpLockNote=mpLockNote;window.__mpToast=mpToast;
+window.__mpResortGuard=function(key){
+  if(MP._forcing||!mpLocked()||key===MP.roomResort)return true;
+  mpToast(mpLockNote());mpSetStatus(mpEsc(mpLockNote()));return false};
+window.__mpResortSwitched=function(key){
+  if(!MP.peer)return;
+  if(MP.host){if(key!==MP.roomResort){MP.roomResort=key;GPS.boundResort=key;
+      mpBroadcast({type:'room',room:mpRoomInfo()});
+      mpSetStatus('房間綁定已更新：'+mpEsc(resortShort(CUR))+
+        '，加入者已同步切換');mpRenderPanel(true)}}
+  else if(mpLocked()&&key!==MP.roomResort){
+    /* safety net: any path that slipped past the guard snaps back */
+    mpForceRoomResort(MP.roomResort)}};
 function mpAllMembers(){
   const out=[mpMyMember()];
   Object.values(MP.members).forEach(m=>out.push(m));
@@ -9906,15 +9947,13 @@ function mpOnMsg(msg,fromId){
     if(msg.host)MP.members[msg.host.id]=mpCleanMember(msg.host);
     (msg.members||[]).forEach(m=>{MP.members[m.id]=mpCleanMember(m)});
     MP.meet=msg.meet||null;
-    if(msg.room&&msg.room.resort&&RESORTS[msg.room.resort]&&!GPS.active){
-      GPS.boundResort=msg.room.resort;
-      if(CUR.key!==msg.room.resort)applyResort(msg.room.resort);
-      if(msg.room.run&&gpsRunNames().indexOf(msg.room.run)>=0)
-        GPS.sheetRun=msg.room.run;
-      renderGpsSheet()}
+    MP.hostId=msg.host?msg.host.id:null;
+    const roomKey=(msg.room&&msg.room.resort)||(msg.host&&msg.host.resort);
+    if(roomKey)mpForceRoomResort(roomKey,msg.room&&msg.room.run);
     mpSetStatus('已加入房間 <span class="mpCodeShow">'+mpEsc(MP.code)+
       '</span>・共 '+(Object.keys(MP.members).length+1)+
-      ' 人，開始定位後即時互看位置');
+      ' 人'+(MP.roomResort?'・'+mpEsc(mpLockNote()):'')+
+      '，開始定位後即時互看位置');
     mpSendPos(true);
   }else if(msg.type==='member'&&msg.member){
     MP.members[msg.member.id]=mpCleanMember(msg.member);
@@ -9923,7 +9962,15 @@ function mpOnMsg(msg,fromId){
     const m=mpCleanMember(msg.member);m.id=MP.host?fromId:m.id;m.t=Date.now();
     MP.members[m.id]=m;
     if(MP.host)mpBroadcast({type:'pos',member:m},fromId);
+    else if(MP.hostId&&m.id===MP.hostId&&m.resort&&
+      m.resort!==MP.roomResort&&RESORTS[m.resort])
+      mpForceRoomResort(m.resort,m.run); /* missed room msg / old host */
     mpRenderPanel();requestDraw();
+  }else if(msg.type==='room'&&!MP.host&&msg.room){
+    if(msg.room.resort&&msg.room.resort!==MP.roomResort){
+      mpForceRoomResort(msg.room.resort,msg.room.run);
+      mpToast(mpLockNote());
+      mpSetStatus('房主已切換雪場・'+mpEsc(mpLockNote()))}
   }else if(msg.type==='meet'){
     MP.meet=msg.meet||null;
     if(MP.host)mpBroadcast({type:'meet',meet:MP.meet},fromId);
@@ -9945,7 +9992,8 @@ function mpSetupConn(conn,isHostSide){
         mpSetStatus('房間 <span class="mpCodeShow">'+mpEsc(MP.code)+
           '</span>・'+mpEsc(nm)+' 已離開，共 '+
           (Object.keys(MP.members).length+1)+' 人')}
-      else mpSetStatus('房主已離開，房間結束。可重新建立或加入房間。')}
+      else{mpLeaveRoom(true);
+        mpSetStatus('房主已離開，房間結束，雪場鎖定已解除。可重新建立或加入房間。')}}
     mpRenderPanel(true)});
   conn.on('error',()=>{})}
 function mpPeerId(code){return 'ski-yu-lan-'+code.toLowerCase()}
@@ -9960,7 +10008,8 @@ function mpStartPeer(host,code){
     mpSetStatus('連線元件載入失敗（網路或瀏覽器封鎖），多人連線暫不可用；單人定位與模擬成員不受影響。');
     return}
   mpLeaveRoom(true);if(MP.meet&&MP.meet.sim)MP.meet=null;
-  MP.host=host;MP.code=code;MP.members={};MP.conns={};
+  MP.host=host;MP.code=code;MP.members={};MP.conns={};MP.hostId=null;
+  MP.roomResort=host?CUR.key:null;if(host)GPS.boundResort=CUR.key;
   mpSetStatus(host?'建立房間中…':'加入房間 '+mpEsc(code)+' 中…');
   let peer;
   try{peer=host?new Peer(mpPeerId(code),{debug:0}):new Peer({debug:0})}
@@ -9969,7 +10018,8 @@ function mpStartPeer(host,code){
   peer.on('open',id=>{MP.myId=id;
     if(host){mpEl('mpCode').value=code;
       mpSetStatus('房間已建立，代碼 <span class="mpCodeShow">'+mpEsc(code)+
-        '</span>，把代碼給朋友輸入加入。開始定位後即時互看位置。')}
+        '</span>，綁定雪場 '+mpEsc(resortShort(CUR))+
+        '，朋友加入後會強制切到此雪場。開始定位後即時互看位置。')}
     else{const conn=peer.connect(mpPeerId(code),{reliable:true});
       mpSetupConn(conn,false);
       conn.on('open',()=>{mpSend(conn,{type:'hello',name:mpName(),
@@ -9996,6 +10046,7 @@ function mpLeaveRoom(silent){
   if(MP.peer){try{mpRelay({type:'leave',id:MP.myId})}catch(_){}
     try{MP.peer.destroy()}catch(_){}}
   MP.peer=null;MP.host=false;MP.code=null;MP.myId=null;
+  MP.roomResort=null;MP.hostId=null;
   MP.conns={};MP.members={};MP.meet=null;
   if(!silent)mpSetStatus('已離開房間（單人定位不受影響）');
   mpRenderPanel(true)}
@@ -10038,7 +10089,7 @@ function mpRenderPanel(force){
   if(!force&&nowP-MP.lastList<500)return;MP.lastList=nowP;
   mpUpdateSimMembers();
   mpEl('mpPanelTitle').textContent=MP.peer?
-    (MP.host?'多人房間・房主':'多人房間'):'多人模擬預覽';
+    (MP.host?'多人房間・房主':'多人房間・房主綁定'):'多人模擬預覽';
   mpEl('mpRoomLine').innerHTML=MP.peer?
     (mpEsc(resortShort(CUR))+'・'+mpEsc(GPS.run||'')+
      '<br>房間代碼 <span class="mpCodeShow">'+mpEsc(MP.code||'')+
@@ -10157,14 +10208,18 @@ window.__gpsOnDraw=function(){_mpOnDraw();mpDrawMarkers()};
 window.__mpTest={state:()=>({peer:!!MP.peer,host:MP.host,code:MP.code,
     members:mpAllMembers().map(m=>({name:m.name,color:m.color,
       lat:m.lat,lon:m.lon,me:!!m.me,sim:!!m.sim})),
-    meet:MP.meet,simOn:MP.simOn,status:MP.status,
+    meet:MP.meet,simOn:MP.simOn,status:MP.status,roomResort:MP.roomResort,locked:mpLocked(),cur:CUR.key,
     panelShown:mpEl('mpPanel').classList.contains('show')}),
   create:()=>mpStartPeer(true,mpGenCode()),
   join:c=>mpStartPeer(false,mpNormCode(c)),
   leave:()=>mpLeaveRoom(false),
   setSim:v=>{if(MP.simOn!==!!v)mpEl('mpSimToggle').click()},
   setMeet:mpSetMeet,
-  injectMember:m=>{MP.members[m.id]=m;mpRenderPanel(true);requestDraw()}};
+  injectMember:m=>{MP.members[m.id]=m;mpRenderPanel(true);requestDraw()},
+  onMsg:(msg,from)=>mpOnMsg(msg,from),
+  forceRoom:(k,r)=>mpForceRoomResort(k,r),
+  setRoomState:(host,resort)=>{MP.peer=MP.peer||{test:true};MP.host=host;
+    MP.roomResort=resort;if(!host)MP.hostId='host1'}};
 
 fit();applyResort(DEFAULT_RESORT_KEY);draw();
 window.addEventListener('resize',()=>{fit();
