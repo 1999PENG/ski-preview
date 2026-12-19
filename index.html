@@ -823,7 +823,8 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
         <p class="mpNote">建立房間把代碼給朋友，朋友輸入代碼加入；開始定位或模擬展示後，
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
-          房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。</p>
+          房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
+          版本：2026-12-19 模擬同步 v3（看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -10046,7 +10047,8 @@ function mpRenderPanel(force){
     const stale=!m.me&&!m.sim&&m.t&&now-m.t>15000&&m.lat!=null;
     const other=m.resort&&m.resort!==CUR.key?'・不同雪場':'';
     return '<div class="mpM"><span class="mpDot" style="background:'+
-      mpEsc(m.color)+'"></span><span>'+mpEsc(m.me?m.name+'（我）':m.name)+
+      mpEsc(m.color)+'"></span><span>'+mpEsc(m.me?m.name+'（我）':
+      m.name+((m.sim&&!/（模擬）$/.test(m.name))?'（模擬）':''))+
       other+'</span>'+(stale?'<span class="mpStale">'+
       Math.round((now-m.t)/1000)+'秒前</span>':'')+
       '<span class="mpDist">'+d+'</span></div>'}).join('');
@@ -10062,7 +10064,8 @@ function mpMarkerEl(m){
     el.innerHTML='<div class="mpP"></div><span class="mpName"></span>';
     mpEl('mpMarkers').appendChild(el);MP.markerEls[m.id]=el}
   el.querySelector('.mpP').style.background=m.color;
-  el.querySelector('.mpName').textContent=m.name;
+  el.querySelector('.mpName').textContent=
+    m.name+((m.sim&&!/（模擬）$/.test(m.name))?'（模擬）':'');
   return el}
 function mpDrawMarkers(){
   mpUpdateSimMembers();
@@ -10071,10 +10074,17 @@ function mpDrawMarkers(){
     mpAllMembers().forEach(m=>{
       if(m.me||m.lat==null||(m.resort&&m.resort!==CUR.key))return;
       const s=proj(m.lat,m.lon);
-      if(s[0]<-60||s[0]>W+60||s[1]<-60||s[1]>H+60)return;
+      /* friend outside the follow view: pin the dot+name to the screen
+         edge in their direction instead of hiding it entirely */
+      let mx=clamp(s[0],30,Math.max(30,W-30));
+      let my=clamp(s[1],34,Math.max(34,H-54));
+      /* friend at (nearly) my own position, e.g. both started the same
+         sim run together: offset so their dot is not hidden under mine */
+      if(GPS.fix){const o=proj(GPS.fix.lat,GPS.fix.lon);
+        if(Math.abs(mx-o[0])<28&&Math.abs(my-o[1])<28){mx+=30;my-=24}}
       const el=mpMarkerEl(m);seen.add(m.id);
       el.style.display='block';
-      el.style.transform='translate('+s[0]+'px,'+s[1]+'px)'});
+      el.style.transform='translate('+mx+'px,'+my+'px)'});
     const mm=mpEl('mpMeetMarker');
     if(MP.meet&&(MP.peer||(GPS.sim&&MP.simOn))){
       const s=proj(MP.meet.lat,MP.meet.lon);
