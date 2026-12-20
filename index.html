@@ -506,28 +506,13 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
 #gpsMarker{position:absolute;left:0;top:0;z-index:44;pointer-events:none;
   width:0;height:0;--gpsc:#ff3b30}
 #gpsMarker[hidden]{display:none!important}
-/* accuracy ring sits BELOW the dot and never covers it: dashed outline
-   only, near-transparent fill */
-#gpsAcc{position:absolute;left:0;top:0;z-index:1;box-sizing:border-box;
-  border:2.5px dashed var(--gpsc);
-  background:color-mix(in srgb,var(--gpsc) 7%,transparent);border-radius:50%;
-  transform:translate(-50%,-50%)}
-/* heading wedge + arrow (plain DOM, rotated by JS) */
-#gpsHeading{position:absolute;left:-36px;top:-36px;width:72px;height:72px;
-  z-index:2}
-#gpsHeading .gpsCone{position:absolute;left:50%;top:0;width:36px;height:36px;
-  margin-left:-18px;background:var(--gpsc);opacity:.4;
-  clip-path:polygon(50% 100%,6% 0,94% 0)}
-#gpsHeading .gpsTri{position:absolute;left:50%;top:-2px;width:18px;height:16px;
-  margin-left:-9px;background:var(--gpsc);
-  clip-path:polygon(50% 0,100% 100%,0 100%);
-  filter:drop-shadow(0 0 2px #fff) drop-shadow(0 2px 3px rgba(8,24,40,.6))}
-/* the position dot itself: small, fully solid fill in the selected colour
-   with a white border, always on top of the accuracy ring */
+/* own position: solid colour dot + name label only (no arrow, wedge or
+   accuracy ring; accuracy is shown as text in the top instruments) */
 #gpsDot{position:absolute;left:-11px;top:-11px;z-index:3;box-sizing:border-box;
   width:22px;height:22px;border-radius:50%;background:var(--gpsc);
   border:3px solid #fff;opacity:1;
   box-shadow:0 0 0 1.5px rgba(8,24,40,.85),0 2px 6px rgba(8,24,40,.6)}
+#gpsMarker .gpsYou[hidden]{display:none!important}
 #gpsMarker .gpsYou{position:absolute;left:15px;top:-9px;z-index:4;white-space:nowrap;
   font-size:11px;font-weight:800;color:#fff;background:transparent;
   border:1.5px solid rgba(255,255,255,.85);border-radius:999px;padding:1px 7px;
@@ -790,10 +775,8 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   </div>
   <div id="mpMarkers" aria-hidden="true"><div id="mpMeetMarker"><div class="mpFlag">🚩</div><span class="mpMeetName">集合點</span></div></div>
   <div id="gpsMarker" hidden aria-hidden="true">
-    <div id="gpsAcc"></div>
-    <div id="gpsHeading"><div class="gpsCone"></div><div class="gpsTri"></div></div>
     <div id="gpsDot"></div>
-    <div class="gpsYou">定位點</div>
+    <div class="gpsYou" id="gpsYou" hidden></div>
   </div>
   <div id="gpsShield" aria-hidden="true"></div>
   <div id="gpsOverlay" aria-label="GPS 定位模式">
@@ -881,7 +864,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v14 · 242 項（定位點顏色增加到 10 種；看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-20 房主綁定 v15 · 242 項（定位點只留圓點加名字標籤；看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -900,7 +883,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
       <button id="gpsSimBtn">模擬展示（沿選定雪道滑行）</button>
       <p class="gpsSheetNote" data-scroll>開始定位後進入全螢幕 3D 俯視跟隨，畫面自動轉向行進方向（前方朝上、定位點在下方三分之一），指北針同步轉動，模擬展示同樣轉向；上方高程剖面同步標出定位點，
         並自動鎖定防誤觸，長按大按鈕解鎖（解鎖後可單指拖曳、雙指捏合縮放地圖，鎖定後回到行進方向跟隨）。開始後手機會詢問是否允許使用定位；未加入多人房間時定位點只顯示在目前畫面，加入房間後同房成員可看到你的即時位置，離開房間即停止分享。
-        山區或室內訊號差時位置會漂移，精度圈會放大提示。模擬展示沿雪道自動滑行，不需真實定位。定位全螢幕右側「口袋模式」：畫面全黑、停止畫地圖省電，GPS 與多人位置持續更新，手機不會自動鎖屏，可放口袋；長按黑畫面 2 秒回到地圖。口袋模式不能切 App、不能按電源鍵鎖屏，否則定位暫停。真機 GPS 尚未實測，首次使用請先在山腳確認定位點與實際位置吻合。</p>
+        山區或室內訊號差時位置會漂移，精度看上方儀表文字（± 公尺）。模擬展示沿雪道自動滑行，不需真實定位。定位全螢幕右側「口袋模式」：畫面全黑、停止畫地圖省電，GPS 與多人位置持續更新，手機不會自動鎖屏，可放口袋；長按黑畫面 2 秒回到地圖。口袋模式不能切 App、不能按電源鍵鎖屏，否則定位暫停。真機 GPS 尚未實測，首次使用請先在山腳確認定位點與實際位置吻合。</p>
     </section>
   </div>
 </div>
@@ -7391,14 +7374,17 @@ window.__gpsOnDraw=function(){
   if(s[0]<-80||s[0]>W+80||s[1]<-80||s[1]>H+80){marker.hidden=true;return}
   marker.hidden=false;
   marker.style.transform='translate('+s[0]+'px,'+s[1]+'px)';
-  const pxPerM=(CAM.f/Math.max(0.55,radius))/1000;
-  const d=clamp((f.acc||10)*2*pxPerM,42,460);
-  const acc=gpsEl('gpsAcc');
-  acc.style.width=d+'px';acc.style.height=d+'px';
-  /* arrow screen angle = bearing + north's screen angle (180 - yawDeg);
-     in heading-up follow that is ~0, i.e. pointing up the screen */
-  gpsEl('gpsHeading').style.transform=
-    'rotate('+((f.heading||0)+180-yaw*57.2958)+'deg)'};
+  gpsSyncYouLabel()};
+/* name label next to own dot: the #mpName value (trimmed); hidden when
+   empty, never a fixed placeholder word */
+function gpsSyncYouLabel(){
+  const you=gpsEl('gpsYou');if(!you)return;
+  const inp=gpsEl('mpName');
+  const nm=((inp&&inp.value)||'').trim();
+  if(you.textContent!==nm)you.textContent=nm;
+  you.hidden=!nm}
+{const inp=gpsEl('mpName');
+ if(inp)inp.addEventListener('input',gpsSyncYouLabel)}
 window.__gpsResortSwitch=function(key){
   if(GPS.active)exitGps();
   if(!gpsEl('gpsSheetWrap').hidden){
@@ -7503,7 +7489,8 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
     yaw:yaw,radius:radius,dispHeading:GPS.dispHeading,
     target:{x:target.x,y:target.y,z:target.z},
     compass:gpsEl('gpsCompassNeedle').style.transform,
-    arrow:gpsEl('gpsHeading').style.transform,
+    youLabel:gpsEl('gpsYou').textContent,
+    youHidden:gpsEl('gpsYou').hidden,
     marker:gpsEl('gpsMarker').style.transform,
     pocket:GPS.pocket,
     veilShown:gpsEl('pocketVeil').classList.contains('show'),
