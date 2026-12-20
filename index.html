@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1769b8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="滑雪預覽">
 <link rel="manifest" href="manifest.webmanifest">
 <title>滑雪預覽</title>
@@ -35,6 +35,19 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:40px}
 #fadeVeil{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,#a9cbe9,#e6f1f9 72%,#ffffff)}
 #app.flat{background:#dbe7f1}
+/* black-translucent status bar: page extends under the iOS status bar
+   (white text/icons) so the pocket veil can black out the whole screen
+   including the status-bar strip. In standalone mode a slim dark
+   gradient behind the status bar keeps the white time readable over
+   the pale map sky; it sits below the pocket veil, so pocket mode
+   stays pure black. */
+@media (display-mode:standalone){
+  #statusScrim{position:absolute;top:0;left:0;right:0;z-index:47;
+    height:calc(env(safe-area-inset-top,0px) + 16px);pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,24,40,.58),
+      rgba(8,24,40,.34) calc(env(safe-area-inset-top,0px)),
+      rgba(8,24,40,0) 100%)}}
+html.pocketOn body{background:#000}
 .dimGroup .pill{padding:6px 12px;font-weight:700}
 #cv:active{cursor:grabbing}
 /* top toolbar: current country + resort, style, layers, list.
@@ -818,6 +831,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
       </div>
     </div>
   </div>
+  <div id="statusScrim" aria-hidden="true"></div>
   <div id="pocketVeil" aria-label="口袋黑屏模式，長按 2 秒離開">
     <div id="pocketHint">口袋黑屏模式・定位持續中
       <small>長按黑畫面 2 秒回到地圖</small>
@@ -856,7 +870,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v11 · 242 項（新增口袋黑屏模式；看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-20 房主綁定 v12 · 242 項（口袋黑屏含狀態列全黑；看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -7175,9 +7189,13 @@ function gpsWake(on){
    sheet). Long-press the black screen 2 s to return to the map;
    short taps and pocket friction (movement) never exit. Lock state
    is untouched, so the map comes back exactly as it was. */
+function setPocketTheme(on){ /* Android/browser chrome follows the veil */
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',on?'#000000':'#1769b8');
+  document.documentElement.classList.toggle('pocketOn',!!on)}
 function enterPocket(){
   if(!GPS.active||GPS.pocket)return;
-  GPS.pocket=true;window.__pocketOn=true;
+  GPS.pocket=true;window.__pocketOn=true;setPocketTheme(true);
   const veil=gpsEl('pocketVeil');
   veil.classList.add('show');veil.classList.remove('faded','holding');
   clearTimeout(GPS.pocketHintTimer);
@@ -7185,7 +7203,7 @@ function enterPocket(){
   gpsWake(true)}
 function exitPocket(){
   if(!GPS.pocket)return;
-  GPS.pocket=false;window.__pocketOn=false;
+  GPS.pocket=false;window.__pocketOn=false;setPocketTheme(false);
   clearTimeout(GPS.pocketTimer);clearTimeout(GPS.pocketHintTimer);
   const veil=gpsEl('pocketVeil');
   veil.classList.remove('show','faded','holding');
@@ -7200,7 +7218,7 @@ function pocketHintAgain(){ /* back in foreground: re-show the hint */
   GPS.pocketHintTimer=setTimeout(()=>veil.classList.add('faded'),3500);
   gpsWake(true)}
 function enterGps(sim){
-  GPS.pocket=false;window.__pocketOn=false;
+  GPS.pocket=false;window.__pocketOn=false;setPocketTheme(false);
   gpsEl('pocketVeil').classList.remove('show','faded','holding');
   GPS.active=true;GPS.sim=sim;GPS.follow=true;GPS.fix=null;GPS.prevFix=null;
   GPS.near=null;GPS.err=null;GPS.far=false;GPS.switchCand=null;
@@ -7317,7 +7335,7 @@ function gpsSimFrame(t){
   GPS.simRaf=requestAnimationFrame(gpsSimFrame)}
 function exitGps(){
   if(!GPS.active)return;
-  if(GPS.pocket){GPS.pocket=false;window.__pocketOn=false;
+  if(GPS.pocket){GPS.pocket=false;window.__pocketOn=false;setPocketTheme(false);
     clearTimeout(GPS.pocketTimer);clearTimeout(GPS.pocketHintTimer);
     gpsEl('pocketVeil').classList.remove('show','faded','holding')}
   if(GPS.watchId!=null&&navigator.geolocation)
