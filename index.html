@@ -663,7 +663,8 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   border:1.5px dashed var(--border);background:transparent;color:var(--muted);
   font-size:14px;font-weight:800;touch-action:manipulation;padding:6px 10px}
 #mpPttToggle.on{border-color:var(--accent);color:var(--accent);border-style:solid}
-#mpPttHold{margin-top:8px;width:100%;min-height:64px;border-radius:14px;
+#mpPttHold{margin-top:8px;width:100%;height:64px;box-sizing:border-box;
+  border-radius:14px;white-space:nowrap;overflow:hidden;
   border:2px solid var(--accent);background:transparent;color:var(--accent);
   font-size:18px;font-weight:900;touch-action:none;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -673,15 +674,16 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
 /* 全螢幕按住說話：全透明儀表風格，只留邊框文字，右側口袋模式下方，
    不擋定位點與前方雪道；鎖定狀態也能按 */
 #gpsPttBtn{position:absolute;right:8px;top:234px;pointer-events:auto;
+  width:96px;height:54px;box-sizing:border-box;padding:0;
   background:transparent;border:2px solid rgba(255,255,255,.85);
   border-radius:16px;color:#fff;font-size:15px;font-weight:900;
-  padding:14px 12px;touch-action:none;white-space:nowrap;
+  touch-action:none;white-space:nowrap;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8)}
 #gpsPttBtn[hidden]{display:none!important}
 #gpsPttBtn.talking{border-color:#57d977;color:#57d977}
-#mpSpeaking{color:#57d977;font-weight:800}
-#mpSpeaking[hidden]{display:none!important}
+#mpSpeaking{color:#57d977;font-weight:800;min-height:1.35em;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mpMembers .mpM.speaking{color:#57d977}
 #mpMembers .mpM.speaking .mpDot{box-shadow:0 0 0 3px rgba(87,217,119,.65)}
 .mpMarker.speaking .mpName{border-color:#57d977;color:#57d977}
@@ -918,7 +920,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v18 · 242 項（新增群組按住說話對講機：加入多人房間後開啟對講機允許麥克風，按住說話放開結束，口袋黑屏下半部按住說話、上半部長按 2 秒離開；不錄音、聲音點對點傳送不經伺服器，切 App 或鎖屏通話會中斷。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-20 房主綁定 v19 · 242 項（修正按住說話時畫面跳動偏移：按鈕尺寸固定、說話標示列預留高度、事件不穿透地圖與面板捲動，按住期間地圖取景不動。看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -7772,7 +7774,7 @@ gpsEl('gpsPocketBtn').onclick=enterPocket;
     clearTimeout(GPS.pocketTimer)};
   veil.addEventListener('pointerdown',e=>{
     if(!GPS.pocket||pid!==null){cancel();return}
-    e.preventDefault();
+    e.preventDefault();e.stopPropagation();
     /* 對講機開啟時下半部是說話區：按住說話，不啟動離開計時；
        上半部維持長按 2 秒離開，兩區不衝突 */
     if(typeof PTT!=='undefined'&&PTT.on&&e.clientY>innerHeight/2){
@@ -7786,9 +7788,11 @@ gpsEl('gpsPocketBtn').onclick=enterPocket;
     clearTimeout(GPS.pocketTimer);
     GPS.pocketTimer=setTimeout(()=>{pid=null;exitPocket()},2000)});
   veil.addEventListener('pointermove',e=>{
+    e.preventDefault();e.stopPropagation();
     if(pid===e.pointerId&&!(typeof PTT!=='undefined'&&PTT.holding==='pocket')&&
       Math.hypot(e.clientX-sx,e.clientY-sy)>24)cancel()});
-  const pocketUp=e=>{if(pid!==e.pointerId)return;
+  const pocketUp=e=>{e.preventDefault();e.stopPropagation();
+    if(pid!==e.pointerId)return;
     if(typeof PTT!=='undefined'&&PTT.holding==='pocket'&&
       typeof pttHoldEnd==='function')pttHoldEnd('pocket');
     cancel()};
@@ -8132,7 +8136,7 @@ function pttRenderSpeakers(){
   if(PTT.speaking)names.push(mpName()+'（我）');
   Object.keys(PTT.speakers).forEach(id=>{
     const m=MP.members[id];if(m)names.push(m.name)});
-  el.hidden=!names.length;
+  el.hidden=false; /* 預留列高常駐，說話標示出現/消失不推擠儀表與按鈕群 */
   el.textContent=names.length?'🎙 說話中：'+names.join('、'):''}
 function pttApplyTrack(){
   if(PTT.track)PTT.track.enabled=!!(PTT.speaking&&!PTT.forkMute)}
@@ -8227,13 +8231,20 @@ function pttHoldEnd(src,silent){
   pttRender();mpRenderPanel(true)}
 function pttBindHold(el,src){
   if(!el)return;
-  el.addEventListener('pointerdown',e=>{e.preventDefault();
+  const stop=e=>{e.preventDefault();e.stopPropagation()};
+  el.addEventListener('pointerdown',e=>{stop(e);
     try{el.setPointerCapture(e.pointerId)}catch(_){}
     pttHoldStart(src)});
-  const end=e=>{e.preventDefault();pttHoldEnd(src)};
+  el.addEventListener('pointermove',stop);
+  const end=e=>{stop(e);pttHoldEnd(src)};
   el.addEventListener('pointerup',end);
   el.addEventListener('pointercancel',end);
-  el.addEventListener('contextmenu',e=>e.preventDefault())}
+  el.addEventListener('lostpointercapture',()=>pttHoldEnd(src));
+  el.addEventListener('touchstart',stop,{passive:false});
+  el.addEventListener('touchmove',stop,{passive:false});
+  el.addEventListener('touchend',stop,{passive:false});
+  el.addEventListener('click',stop);
+  el.addEventListener('contextmenu',stop)}
 mpEl('mpPttToggle').onclick=()=>{if(PTT.on)pttDisable(false);else pttEnable()};
 pttBindHold(mpEl('mpPttHold'),'panel');
 pttBindHold(mpEl('gpsPttBtn'),'gps');
@@ -8283,7 +8294,7 @@ function mpRenderPanel(force){
     return '<div class="mpM'+(speaking?' speaking':'')+'"><span class="mpDot" style="background:'+
       mpEsc(m.color)+'"></span><span>'+mpEsc(m.me?m.name+'（我）':
       m.name+((m.sim&&!/（模擬）$/.test(m.name))?'（模擬）':''))+
-      other+(speaking?'・說話中':'')+'</span>'+(stale?'<span class="mpStale">'+
+      other+'</span>'+(stale?'<span class="mpStale">'+
       Math.round((now-m.t)/1000)+'秒前</span>':'')+
       '<span class="mpDist">'+d+'</span></div>'}).join('');
   const ml=mpEl('mpMeetLine');
