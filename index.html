@@ -864,7 +864,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v15 · 242 項（定位點只留圓點加名字標籤；看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-20 房主綁定 v16 · 242 項（主頁 2D／3D 縮放操作修正：縮放錨定游標與雙指中心；看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -3000,7 +3000,7 @@ function applyResort(key){let R=RESORTS[key];if(!R){key=DEFAULT_RESORT_KEY;R=RES
   yaw=R.view.yaw;pitch=R.view.pitch;radius=R.view.radius;
   target.x=R.view.tx;target.y=R.view.ty;target.z=R.view.tz;
   saved3d=null;saved2d=null;
-  if(camAnim){cancelAnimationFrame(camAnim);camAnim=null}
+  if(camAnim){cancelAnimationFrame(camAnim);camAnim=null;camAnimTo=null}
   flatK=viewMode==='2d'?1:0;
   if(viewMode==='2d'){fit2d();yaw=Math.PI;pitch=Math.PI/2}
   if(switching){ /* resort switch: fade veil + camera ease-in, no jump cut */
@@ -3060,11 +3060,22 @@ let viewMode='3d',saved3d=null,saved2d=null; /* 2d = flat piste map, same draw p
 /* flatK: 0 = 3D orbit, 1 = flat 2D. 2D/3D switching animates yaw, pitch,
    radius, target and flatK (terrain flattening) together, never jump-cuts.
    In 2D, yaw is the map azimuth (PI = north up) and can be rotated. */
-let flatK=0,camAnim=null,camStats=null;
+let flatK=0,camAnim=null,camAnimTo=null,camStats=null;
 const angDiff=(a,b)=>{let d=(a-b)%(Math.PI*2);
   if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return d};
+function finishCamAnim(){ /* user grabs the map mid-transition: land on the
+   animation's destination state as one consistent whole, instead of
+   snapping only flatK/pitch and leaving yaw/radius/target mid-flight */
+  if(!camAnim)return;cancelAnimationFrame(camAnim);camAnim=null;
+  if(camAnimTo){yaw=camAnimTo.yaw;pitch=camAnimTo.pitch;
+    radius=camAnimTo.radius;flatK=camAnimTo.flatK;
+    target.x=camAnimTo.tx;target.y=camAnimTo.ty;target.z=camAnimTo.tz;
+    camAnimTo=null}
+  if(camStats&&!camStats.end)camStats.end=performance.now();
+  setInteracting(false);requestDraw()}
 function animateCam(to,dur){
   if(dur==null)dur=900; /* 2D/3D flatten/unfold default */
+  camAnimTo=to;
   const from={yaw:yaw,pitch:pitch,radius:radius,flatK:flatK,
     tx:target.x,ty:target.y,tz:target.z};
   const dyaw=angDiff(to.yaw,from.yaw);
@@ -3072,7 +3083,7 @@ function animateCam(to,dur){
   camStats={dur:dur,frames:0,fromFlat:from.flatK,toFlat:to.flatK,
     start:performance.now(),end:null};
   if(!dur){yaw=from.yaw+dyaw;pitch=to.pitch;radius=to.radius;flatK=to.flatK;
-    target.x=to.tx;target.y=to.ty;target.z=to.tz;camAnim=null;
+    target.x=to.tx;target.y=to.ty;target.z=to.tz;camAnim=null;camAnimTo=null;
     camStats.end=performance.now();requestDraw();return}
   const t0=performance.now();
   if(typeof setInteracting==='function')setInteracting(true);
@@ -3086,7 +3097,7 @@ function animateCam(to,dur){
     target.z=from.tz+(to.tz-from.tz)*e;
     draw();
     if(t<1)camAnim=requestAnimationFrame(step);
-    else{camAnim=null;camStats.end=performance.now();
+    else{camAnim=null;camAnimTo=null;camStats.end=performance.now();
       if(typeof setInteracting==='function')setInteracting(false);draw()}};
   if(camAnim)cancelAnimationFrame(camAnim);
   camAnim=requestAnimationFrame(step)}
@@ -3130,6 +3141,29 @@ function panBy(dx,dy){
   target.x=clamp(target.x+(-right[0]*dx+up[0]*dy)*k,-PL,PL);
   target.y=clamp(target.y+(-right[1]*dx+up[1]*dy)*k,-PL,PL);
   target.z=clamp(target.z+up[2]*dy*k,-0.15,0.9)}
+function panLimit(){
+  if(typeof GPS!=='undefined'&&GPS.active)return Math.max(CUR.panLim||3,3);
+  if(viewMode==='2d')return Math.max(CUR.panLim||3,CUR.radius0*0.95);
+  return CUR.panLim||3}
+/* Zoom anchored at a screen point: the world point under the cursor /
+   pinch midpoint stays under it, instead of everything drifting toward
+   the screen center. Exact for the point where the cursor ray meets the
+   target plane (z = target.z): invert the projection at the old radius,
+   then solve the target shift that puts the same world point back under
+   the cursor at the new radius (perspective depth included). */
+function zoomAt(cx,cy,newRadius){
+  newRadius=clamp(newRadius,rMin(),rMax());
+  if(newRadius===radius)return;
+  const f=Math.max(W,H*0.8)*1.42,dx=cx-W/2,dy=cy-H*0.54;
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),
+    ce=Math.cos(pitch),se=Math.max(0.17,Math.sin(pitch));
+  const rel=r=>{const up=-dy*r/(f+dy*ce*(1-flatK)/se);
+    const vd=-up*ce/se,X=dx*(r-vd*(1-flatK))/f,D=-up/se;
+    return[-X*ca+D*sa,X*sa+D*ca]};
+  const a=rel(radius),b=rel(newRadius),PL=panLimit();
+  target.x=clamp(target.x+a[0]-b[0],-PL,PL);
+  target.y=clamp(target.y+a[1]-b[1],-PL,PL);
+  radius=newRadius}
 const layers={slopes:true,lifts:true,fac:true,bldg:true,contours:true};
 let B,G,N,cellsFull,cellsDrag;
 function decodeGrid(s){if(s[0]==='z'){const bin=atob(s.slice(1)),n=bin.charCodeAt(0);let p=1,v=bin.charCodeAt(p)|(bin.charCodeAt(p+1)<<8);p+=2;if(v>32767)v-=65536;const vals=[v];while(vals.length<n*n){let zz=0,sh=0,b;do{b=bin.charCodeAt(p++);zz|=(b&127)<<sh;sh+=7}while(b&128);const d=(zz>>1)^-(zz&1),i=vals.length;vals.push((i%n?vals[i-1]:vals[i-n])+d)}const rows=[];for(let r=0;r<n;r++)rows.push(vals.slice(r*n,(r+1)*n));return rows}const bin=atob(s),n=Math.round(Math.sqrt(bin.length/2)),rows=[];let p=0;for(let r=0;r<n;r++){const row=new Array(n);for(let c=0;c<n;c++){let v=bin.charCodeAt(p)|(bin.charCodeAt(p+1)<<8);p+=2;if(v>32767)v-=65536;row[c]=v}rows.push(row)}return rows} function buildTerrain(){B=DATA.bbox;if(typeof DATA.grid==='string')DATA.grid=decodeGrid(DATA.grid);G=DATA.grid;N=G.length;
@@ -5004,18 +5038,19 @@ function setViewMode(v){if(v===viewMode&&!camAnim)return;closeMenus();
     let to;
     if(saved2d&&saved2d.key===CUR.key)to={yaw:saved2d.yaw,pitch:Math.PI/2,
       radius:saved2d.radius,tx:saved2d.tx,ty:saved2d.ty,tz:0,flatK:1};
-    else{const keep={radius:radius,tx:target.x,ty:target.y};
-      fit2d();to={yaw:Math.PI,pitch:Math.PI/2,radius:radius,
-        tx:target.x,ty:target.y,tz:0,flatK:1};
-      radius=keep.radius;target.x=keep.tx;target.y=keep.ty}
+    else{/* first 2D visit: keep the current zoom scale and center
+       (same radius = same scale at the target plane), only flatten and
+       turn north-up; compass click still fits the whole mountain */
+      to={yaw:Math.PI,pitch:Math.PI/2,radius:clamp(radius,R_MIN,42),
+        tx:target.x,ty:target.y,tz:0,flatK:1}}
     animateCam(to,900);
   }else{
     if(viewMode==='2d'&&settled)saved2d={key:CUR.key,yaw:yaw,radius:radius,
       tx:target.x,ty:target.y};
     viewMode='3d';
     const sv=(saved3d&&saved3d.key===CUR.key)?saved3d
-      :{yaw:CUR.view.yaw,pitch:CUR.view.pitch,radius:CUR.view.radius,
-        tx:CUR.view.tx,ty:CUR.view.ty,tz:CUR.view.tz};
+      :{yaw:Math.PI,pitch:0.72,radius:clamp(radius,R_MIN,R_MAX),
+        tx:target.x,ty:target.y,tz:target.z}; /* keep zoom/center */
     animateCam({yaw:sv.yaw,pitch:sv.pitch,radius:sv.radius,
       tx:sv.tx,ty:sv.ty,tz:sv.tz,flatK:0},900);
   }
@@ -5049,8 +5084,7 @@ document.querySelectorAll('.dim').forEach(b=>b.onclick=()=>setViewMode(b.dataset
      tx:target.x,ty:target.y,tz:target.z,flatK:0},520)};
  comp.addEventListener('pointerdown',e=>{
    e.preventDefault();
-   if(camAnim){cancelAnimationFrame(camAnim);camAnim=null;
-     flatK=viewMode==='2d'?1:0;if(viewMode==='2d')pitch=Math.PI/2}
+   finishCamAnim();
    const r=comp.getBoundingClientRect();
    drag={cx:r.left+r.width/2,cy:r.top+r.height/2,
      ang:Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2)),
@@ -5077,8 +5111,7 @@ function pinchState(){const p=[...pointers.values()];
 cv.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button>2)return;
   e.preventDefault();
-  if(camAnim){cancelAnimationFrame(camAnim);camAnim=null;
-    flatK=viewMode==='2d'?1:0;if(viewMode==='2d')pitch=Math.PI/2}
+  finishCamAnim();
   pointers.set(e.pointerId,[e.clientX,e.clientY]);
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
   if(pointers.size===1){
@@ -5089,7 +5122,8 @@ cv.addEventListener('pointerdown',e=>{
     downAt=[e.clientX,e.clientY];moved=0;
     cv.style.cursor=dragMode==='pan'?'move':'grabbing'}
   else if(pointers.size===2){dragMode='touch2';moved=999;setInteracting(true);
-    const s=pinchState();lastPinch=s.d;lastMid=s.mid;lastAng=s.ang}});
+    const s=pinchState();lastPinch=s.d;lastMid=s.mid;lastAng=s.ang}
+  else{dragMode='touchN';moved=999;setInteracting(true)}});
 cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;
   e.preventDefault();
   const prev=pointers.get(e.pointerId);
@@ -5101,8 +5135,11 @@ cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;
     else if(dragMode==='pan'||viewMode==='2d')panBy(dx,dy);else rotateBy(dx,dy);
     requestDraw()}
   else if(pointers.size===2){const s=pinchState();
-    if(lastPinch>0&&s.d>0)radius=clamp(radius*lastPinch/s.d,rMin(),rMax());
-    if((viewMode==='2d'||(typeof GPS!=='undefined'&&GPS.active&&!GPS.locked))&&lastAng!=null)
+    /* fingers nearly touching: distance/angle are noise, pan only */
+    const stable=lastPinch>=28&&s.d>=28;
+    if(stable&&lastMid){const r=cv.getBoundingClientRect();
+      zoomAt(lastMid[0]-r.left,lastMid[1]-r.top,radius*lastPinch/s.d)}
+    if(stable&&(viewMode==='2d'||(typeof GPS!=='undefined'&&GPS.active&&!GPS.locked))&&lastAng!=null)
       yaw-=angDiff(s.ang,lastAng); /* twist */
     if(lastMid)panBy(s.mid[0]-lastMid[0],s.mid[1]-lastMid[1]);
     lastPinch=s.d;lastMid=s.mid;lastAng=s.ang;moved=999;requestDraw()}});
@@ -5110,8 +5147,15 @@ function endPointer(e,allowPick){
   const wasTap=allowPick&&pointers.size===1&&dragMode!=='rotate2d'&&moved<8&&downAt&&
     !(typeof GPS!=='undefined'&&GPS.active); /* no tap-pick in GPS mode */
   pointers.delete(e.pointerId);
-  if(pointers.size<2){lastPinch=0;lastMid=null;lastAng=null}
-  if(pointers.size===1){dragMode='rotate';moved=999;downAt=null}
+  if(pointers.size===2){ /* third finger lifted: re-seed pinch state from
+       the two remaining fingers, never reuse the stale pre-third-finger
+       distance/midpoint (that made the map jump) */
+    dragMode='touch2';const s=pinchState();
+    lastPinch=s.d;lastMid=s.mid;lastAng=s.ang;moved=999;downAt=null}
+  else if(pointers.size<2){lastPinch=0;lastMid=null;lastAng=null}
+  if(pointers.size===1){dragMode=(viewMode==='2d'||
+      (typeof GPS!=='undefined'&&GPS.active&&!GPS.locked))?'pan':'rotate';
+    moved=999;downAt=null}
   if(pointers.size===0){dragMode=null;downAt=null;cv.style.cursor='';
     setInteracting(false)}
   if(wasTap)pick(e.clientX,e.clientY)}
@@ -5121,16 +5165,18 @@ cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();
   if(typeof GPS!=='undefined'&&GPS.active&&!GPS.locked){GPS.follow=false;gpsHud()}
-  if(camAnim){cancelAnimationFrame(camAnim);camAnim=null;
-    flatK=viewMode==='2d'?1:0;if(viewMode==='2d')pitch=Math.PI/2}
+  finishCamAnim();
   const unit=e.deltaMode===1?16:e.deltaMode===2?400:1;
-  radius=clamp(radius*Math.exp(e.deltaY*unit*0.0012),rMin(),rMax());
+  const r=cv.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top,
+    radius*Math.exp(e.deltaY*unit*(e.ctrlKey?0.0048:0.0012)));
   setInteracting(true);clearTimeout(wheelTimer);
   wheelTimer=setTimeout(()=>{if(pointers.size===0)setInteracting(false)},160);
   requestDraw()},{passive:false});
 cv.addEventListener('dblclick',e=>{e.preventDefault();
   if(typeof GPS!=='undefined'&&GPS.active&&!GPS.locked){GPS.follow=false;gpsHud()}
-  radius=clamp(radius/1.4,rMin(),rMax());requestDraw()});
+  const r=cv.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top,radius/1.4);requestDraw()});
 /* tap-to-pick nearest named slope or lift (segment distance, so sparse
    hand-drawn lift polylines are tappable along their whole length) */
 function segDist(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];
@@ -7255,7 +7301,7 @@ function enterGps(sim){
   gpsWake(true);
   if(sim){GPS.simS=0;GPS.simV=0;GPS.simDoneAt=0;
     const q=ridePosAt(GPS.path,0);
-    if(camAnim){cancelAnimationFrame(camAnim);camAnim=null}
+    if(camAnim){cancelAnimationFrame(camAnim);camAnim=null;camAnimTo=null}
     GPS.dispHeading=gpsNormDeg(
       ridePosAt(GPS.path,Math.min(GPS.path.L,30)).heading*180/Math.PI);
     pitch=1.32;flatK=0;radius=GPS_FOLLOW_R;
