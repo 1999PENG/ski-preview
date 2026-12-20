@@ -552,6 +552,31 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   font-size:12.5px;font-weight:700;text-align:center;max-width:min(520px,calc(100vw - 110px));
   line-height:1.45}
 #gpsBanner[hidden]{display:none!important}
+/* pocket black-screen mode entry: same fully-transparent instrument
+   style, small pill under the colour column on the right edge so it
+   never covers the position dot or the run ahead */
+#gpsPocketBtn{position:absolute;right:8px;top:192px;pointer-events:auto;
+  background:transparent;border:1.5px solid rgba(255,255,255,.75);
+  border-radius:999px;color:#fff;font-size:11.5px;font-weight:800;
+  padding:6px 10px;touch-action:manipulation;white-space:nowrap;
+  text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8)}
+/* pocket veil: pure black cover; hint shows a few seconds then fades
+   to full black. Long-press 2s exits; the progress bar stays dim. */
+#pocketVeil{position:absolute;inset:0;z-index:80;background:#000;display:none;
+  touch-action:none;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+#pocketVeil.show{display:block}
+#pocketHint{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);
+  text-align:center;color:#9aa7b4;font-size:15px;font-weight:700;
+  line-height:1.9;padding:0 24px;opacity:1;transition:opacity 1.2s ease;
+  pointer-events:none}
+#pocketHint small{display:block;font-size:12.5px;font-weight:600;color:#6b7684}
+#pocketVeil.faded #pocketHint{opacity:0}
+#pocketProg{position:absolute;left:0;bottom:0;height:3px;width:100%;
+  background:#5a6675;transform:scaleX(0);transform-origin:left;
+  pointer-events:none}
+#pocketVeil.holding #pocketProg{transform:scaleX(1);
+  transition:transform 2s linear}
 @media (max-width:640px){#gpsBanner{max-width:calc(100vw - 104px);font-size:12px}}
 #gpsLockBar{background:transparent;box-shadow:none;border-radius:0;
   width:min(560px,100%);margin:0 auto;pointer-events:auto;
@@ -776,6 +801,8 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
     <div class="gpsMid">
       <div id="gpsCompass" aria-hidden="true"><span id="gpsCompassNeedle"><small>▲</small>北</span></div>
       <div class="gpsColors" id="gpsColors"><small>定位點</small></div>
+      <button id="gpsPocketBtn" type="button"
+        aria-label="口袋黑屏模式：畫面全黑、定位持續，長按黑畫面 2 秒離開">口袋模式</button>
       <div id="gpsBanner" hidden></div><div id="mpToast" hidden role="status"></div>
     </div>
     <div id="gpsLockBar">
@@ -790,6 +817,12 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
         <button id="gpsExitBtn">退出定位</button>
       </div>
     </div>
+  </div>
+  <div id="pocketVeil" aria-label="口袋黑屏模式，長按 2 秒離開">
+    <div id="pocketHint">口袋黑屏模式・定位持續中
+      <small>長按黑畫面 2 秒回到地圖</small>
+      <small>不能切 App、不能按電源鍵鎖屏，否則定位暫停</small></div>
+    <div id="pocketProg"></div>
   </div>
   <div id="gpsSheetWrap" hidden>
     <div id="gpsScrim"></div>
@@ -823,7 +856,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v10 · 242 項（歐洲 40 座；看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-20 房主綁定 v11 · 242 項（新增口袋黑屏模式；看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -842,7 +875,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
       <button id="gpsSimBtn">模擬展示（沿選定雪道滑行）</button>
       <p class="gpsSheetNote" data-scroll>開始定位後進入全螢幕 3D 俯視跟隨，畫面自動轉向行進方向（前方朝上、定位點在下方三分之一），指北針同步轉動，模擬展示同樣轉向；上方高程剖面同步標出定位點，
         並自動鎖定防誤觸，長按大按鈕解鎖（解鎖後可單指拖曳、雙指捏合縮放地圖，鎖定後回到行進方向跟隨）。開始後手機會詢問是否允許使用定位；未加入多人房間時定位點只顯示在目前畫面，加入房間後同房成員可看到你的即時位置，離開房間即停止分享。
-        山區或室內訊號差時位置會漂移，精度圈會放大提示。模擬展示沿雪道自動滑行，不需真實定位。真機 GPS 尚未實測，首次使用請先在山腳確認定位點與實際位置吻合。</p>
+        山區或室內訊號差時位置會漂移，精度圈會放大提示。模擬展示沿雪道自動滑行，不需真實定位。定位全螢幕右側「口袋模式」：畫面全黑、停止畫地圖省電，GPS 與多人位置持續更新，手機不會自動鎖屏，可放口袋；長按黑畫面 2 秒回到地圖。口袋模式不能切 App、不能按電源鍵鎖屏，否則定位暫停。真機 GPS 尚未實測，首次使用請先在山腳確認定位點與實際位置吻合。</p>
     </section>
   </div>
 </div>
@@ -3640,7 +3673,10 @@ buildTerrain();buildZoneAnchors();buildBuildings();buildProps();buildRoute();
 let rafPending=false;
 function requestDraw(){if(rafPending)return;rafPending=true;
   requestAnimationFrame(()=>{rafPending=false;draw()})}
-function draw(){updateCam();ctx.clearRect(0,0,W,H);
+function draw(){if(window.__pocketOn){window.__drawSkipped=
+    (window.__drawSkipped||0)+1;return}
+  window.__drawCount=(window.__drawCount||0)+1;
+  updateCam();ctx.clearRect(0,0,W,H);
   const step=interacting?2:1,P=new Array(N*N);
   for(let i=0;i<N;i+=step)for(let j=0;j<N;j+=step){
     const v=verts[i*N+j];P[i*N+j]=proj(v[0],v[1],v[2])}
@@ -6781,7 +6817,7 @@ const GPS={active:false,sim:false,locked:true,follow:true,run:null,path:null,
   switchNote:null,switchNoteUntil:0,runIndex:null,
   dispHeading:null,snapHeading:false,
   simS:0,simV:0,simMult:4,simPaused:false,simRaf:0,simLast:0,simDoneAt:0,
-  hudLast:0,unlockTimer:0};
+  hudLast:0,unlockTimer:0,pocket:false,pocketTimer:0,pocketHintTimer:0};
 const GPS_FOLLOW_R=0.62; /* tight follow range so the run + dot fill the screen */
 /* Heading-up follow (GPS + simulation): the direction of travel points
    to the top of the screen and the position dot sits in the lower third,
@@ -7113,7 +7149,7 @@ function gpsOnFix(f){
       gpsCameraTo(CUR.centerLat+mid.y/111000,CUR.centerLon+mid.x/LON_M,
         clamp(GPS.path.L/1000*0.8,1.2,3.4),900)}}
   GPS.far=far;
-  gpsHud();requestDraw()}
+  if(!GPS.pocket)gpsHud();requestDraw()}
 function gpsError(msg){GPS.err=msg;gpsHud();requestDraw()}
 function setGpsLocked(v){GPS.locked=v;
   gpsEl('gpsShield').classList.toggle('show',GPS.active&&v);
@@ -7130,7 +7166,42 @@ function gpsWake(on){
   if(on&&navigator.wakeLock&&navigator.wakeLock.request){
     navigator.wakeLock.request('screen').then(w=>{GPS.wake=w}).catch(()=>{})}
   else if(!on&&GPS.wake){try{GPS.wake.release()}catch(_){}GPS.wake=null}}
+/* Pocket black-screen mode: foreground-only continuous positioning.
+   The veil covers everything pure black and draw() is gated off to
+   save power, but watchPosition fixes, the simulation frame advance
+   and multiplayer position sends all keep running underneath, and
+   the screen wake lock is held. Switching apps or pressing the power
+   button still suspends positioning (stated on the veil and in the
+   sheet). Long-press the black screen 2 s to return to the map;
+   short taps and pocket friction (movement) never exit. Lock state
+   is untouched, so the map comes back exactly as it was. */
+function enterPocket(){
+  if(!GPS.active||GPS.pocket)return;
+  GPS.pocket=true;window.__pocketOn=true;
+  const veil=gpsEl('pocketVeil');
+  veil.classList.add('show');veil.classList.remove('faded','holding');
+  clearTimeout(GPS.pocketHintTimer);
+  GPS.pocketHintTimer=setTimeout(()=>veil.classList.add('faded'),3500);
+  gpsWake(true)}
+function exitPocket(){
+  if(!GPS.pocket)return;
+  GPS.pocket=false;window.__pocketOn=false;
+  clearTimeout(GPS.pocketTimer);clearTimeout(GPS.pocketHintTimer);
+  const veil=gpsEl('pocketVeil');
+  veil.classList.remove('show','faded','holding');
+  gpsHud();
+  if(typeof mpRenderPanel==='function')mpRenderPanel(true);
+  requestDraw()}
+function pocketHintAgain(){ /* back in foreground: re-show the hint */
+  if(!GPS.pocket)return;
+  const veil=gpsEl('pocketVeil');
+  veil.classList.remove('faded');
+  clearTimeout(GPS.pocketHintTimer);
+  GPS.pocketHintTimer=setTimeout(()=>veil.classList.add('faded'),3500);
+  gpsWake(true)}
 function enterGps(sim){
+  GPS.pocket=false;window.__pocketOn=false;
+  gpsEl('pocketVeil').classList.remove('show','faded','holding');
   GPS.active=true;GPS.sim=sim;GPS.follow=true;GPS.fix=null;GPS.prevFix=null;
   GPS.near=null;GPS.err=null;GPS.far=false;GPS.switchCand=null;
   GPS.switchLastCheck=0;GPS.switchCooldownUntil=0;GPS.switchNote=null;
@@ -7240,12 +7311,15 @@ function gpsSimFrame(t){
       const pose=gpsPoseXY(q.x/1000,q.y/1000,
         (q.z-CUR.elevBase)/1000*1.25,radius,GPS.dispHeading);
       yaw=pose.yaw;target.x=pose.tx;target.y=pose.ty;target.z=pose.tz}
-    if(t-GPS.hudLast>220){GPS.hudLast=t;gpsHud()}
+    if(!GPS.pocket&&t-GPS.hudLast>220){GPS.hudLast=t;gpsHud()}
     draw();
   }
   GPS.simRaf=requestAnimationFrame(gpsSimFrame)}
 function exitGps(){
   if(!GPS.active)return;
+  if(GPS.pocket){GPS.pocket=false;window.__pocketOn=false;
+    clearTimeout(GPS.pocketTimer);clearTimeout(GPS.pocketHintTimer);
+    gpsEl('pocketVeil').classList.remove('show','faded','holding')}
   if(GPS.watchId!=null&&navigator.geolocation)
     navigator.geolocation.clearWatch(GPS.watchId);
   GPS.watchId=null;cancelAnimationFrame(GPS.simRaf);
@@ -7312,6 +7386,25 @@ gpsEl('gpsScrim').onclick=closeGpsSheet;
 gpsEl('gpsStartBtn').onclick=()=>startGps(false);
 gpsEl('gpsSimBtn').onclick=startGpsSim;
 gpsEl('gpsRelockBtn').onclick=()=>setGpsLocked(true);
+gpsEl('gpsPocketBtn').onclick=enterPocket;
+(function(){const veil=gpsEl('pocketVeil');let pid=null,sx=0,sy=0;
+  const cancel=()=>{pid=null;veil.classList.remove('holding');
+    clearTimeout(GPS.pocketTimer)};
+  veil.addEventListener('pointerdown',e=>{
+    if(!GPS.pocket||pid!==null){cancel();return}
+    e.preventDefault();pid=e.pointerId;sx=e.clientX;sy=e.clientY;
+    veil.classList.remove('holding');
+    void veil.offsetWidth; /* restart the progress transition */
+    veil.classList.add('holding');
+    clearTimeout(GPS.pocketTimer);
+    GPS.pocketTimer=setTimeout(()=>{pid=null;exitPocket()},2000)});
+  veil.addEventListener('pointermove',e=>{
+    if(pid===e.pointerId&&Math.hypot(e.clientX-sx,e.clientY-sy)>24)cancel()});
+  veil.addEventListener('pointerup',e=>{if(pid===e.pointerId)cancel()});
+  veil.addEventListener('pointercancel',cancel);
+  veil.addEventListener('contextmenu',e=>e.preventDefault());
+  document.addEventListener('keydown',e=>{
+    if(GPS.pocket&&e.key==='Escape')exitPocket()})})();
 gpsEl('gpsExitBtn').onclick=exitGps;
 gpsEl('gpsFollowBtn').onclick=()=>{GPS.follow=true;
   if(GPS.fix&&!GPS.sim)gpsCameraTo(GPS.fix.lat,GPS.fix.lon,
@@ -7343,7 +7436,8 @@ cv.addEventListener('pointerdown',()=>{
 document.addEventListener('fullscreenchange',()=>{fit();
   if(GPS.active&&GPS.path)gpsProfileBuild();requestDraw()});
 document.addEventListener('visibilitychange',()=>{
-  if(GPS.active&&document.visibilityState==='visible')gpsWake(true)});
+  if(GPS.active&&document.visibilityState==='visible'){
+    gpsWake(true);pocketHintAgain()}});
 window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
   startSim:startGpsSim,startReal:()=>startGps(false),
   simulate:(lat,lon,acc,alt,speed,heading)=>gpsOnFix({lat:lat,lon:lon,
@@ -7351,6 +7445,7 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
     speed:speed==null?null:speed,heading:heading==null?null:heading,
     t:Date.now()}),
   unlock:()=>setGpsLocked(false),lock:()=>setGpsLocked(true),exit:exitGps,
+  enterPocket:enterPocket,exitPocket:exitPocket,
   bindResort:bindGpsResort,openResortSearch:openGpsResortSearch,
   autoSwitch:()=>gpsAutoSwitch(GPS.fix,true),
   searchResort:q=>{if(!GPS.searchOpen)openGpsResortSearch();
@@ -7372,6 +7467,10 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
     compass:gpsEl('gpsCompassNeedle').style.transform,
     arrow:gpsEl('gpsHeading').style.transform,
     marker:gpsEl('gpsMarker').style.transform,
+    pocket:GPS.pocket,
+    veilShown:gpsEl('pocketVeil').classList.contains('show'),
+    veilFaded:gpsEl('pocketVeil').classList.contains('faded'),
+    drawCount:window.__drawCount||0,drawSkipped:window.__drawSkipped||0,
     badgeStatus:gpsEl('gpsBadgeStatus').textContent,
     banner:gpsEl('gpsBanner').hidden?null:gpsEl('gpsBanner').textContent})};
 /* --- Multiplayer room: room code join, coloured named dots, meet point,
@@ -7608,6 +7707,7 @@ function mpUpdateSimMembers(){
     m.lat=CUR.centerLat+q.y/111000;m.lon=CUR.centerLon+q.x/LON_M;
     m.alt=q.z;m.run=GPS.run;m.resort=CUR.key;m.t=Date.now()})}
 function mpRenderPanel(force){
+  if(typeof GPS!=='undefined'&&GPS.pocket)return; /* black screen: no DOM churn */
   const panel=mpEl('mpPanel');if(!panel)return;
   const show=GPS.active&&(MP.peer||(GPS.sim&&MP.simOn));
   panel.classList.toggle('show',!!show);
