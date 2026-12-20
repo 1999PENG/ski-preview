@@ -464,7 +464,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
 #gpsSearchCancel{display:block;margin:8px auto 0;border:0;background:transparent;
   color:var(--accent);font-size:14px;font-weight:800;min-height:44px;
   padding:6px 14px;touch-action:manipulation}
-.gpsColorRow{display:flex;align-items:center;gap:12px}
+.gpsColorRow{display:grid;grid-template-columns:repeat(5,40px);gap:10px}
 .gpsDotBtn{width:40px;height:40px;min-height:0;border-radius:50%;border:3px solid #fff;
   box-shadow:0 1px 5px rgba(10,30,50,.4);cursor:pointer;padding:0;flex:none;
   touch-action:manipulation}
@@ -564,8 +564,9 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
 #gpsCompassNeedle{display:block;line-height:1.1}
 #gpsCompassNeedle small{display:block;color:#ff5b4d;font-size:10px}
 .gpsColors{position:absolute;right:8px;top:46px;background:transparent;
-  border-radius:0;padding:2px;display:flex;flex-direction:column;gap:6px;align-items:center}
-.gpsColors small{font-size:9.5px;color:#eaf2f8}
+  border-radius:0;padding:2px;display:grid;grid-template-columns:repeat(2,18px);
+  gap:6px;justify-items:center}
+.gpsColors small{grid-column:1/-1;font-size:9.5px;color:#eaf2f8;text-align:center}
 .gpsColors .gpsDotBtn{width:18px;height:18px;border-width:2px;pointer-events:none;opacity:.75}
 #gpsOverlay.unlocked .gpsColors .gpsDotBtn{pointer-events:auto;opacity:1}
 #gpsBanner{position:absolute;left:50%;top:4px;transform:translateX(-50%);
@@ -880,7 +881,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v13 · 242 項（口袋黑屏狀態列取樣條全黑；看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-20 房主綁定 v14 · 242 項（定位點顏色增加到 10 種；看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -6831,8 +6832,10 @@ window.__resortTest={switch:applyResort,current:()=>CUR.key,
    (Yongpyong demo when started from another resort) and is labelled
    as simulation everywhere. Profile / nearest-run maths reuse
    buildRidePath samples (x/y metres from resort centre, z, s every 4 m). */
+/* one shared 10-colour palette: own dot picker + multiplayer auto-assign */
 const GPS_COLORS=[['紅','#ff3b30'],['藍','#1f7ae0'],['綠','#2e9e5b'],
-  ['橘','#ff8c1a'],['紫','#8b46c7']];
+  ['紫','#8b46c7'],['橘','#ff8c1a'],['粉紅','#e5488c'],['青','#0e9594'],
+  ['金黃','#b8860b'],['深藍','#1e40af'],['咖啡棕','#8b5a2b']];
 const GPS={active:false,sim:false,locked:true,follow:true,run:null,path:null,
   color:'#ff3b30',watchId:null,fix:null,prevFix:null,near:null,
   saved:null,wake:null,sheetRun:null,boundResort:null,searchOpen:false,
@@ -7517,7 +7520,7 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
    leaves, and networks blocking WebRTC cannot connect. Anyone with the
    room code can join and see positions, so the code is the only key.
    Simulated members are opt-in, labelled 模擬, and only in sim mode. */
-const MP_COLORS=['#ff3b30','#1f7ae0','#2e9e5b','#8b46c7','#ff8c1a','#e5488c','#0e9594','#b8860b'];
+const MP_COLORS=GPS_COLORS.map(c=>c[1]);
 const MP={peer:null,host:false,code:null,myId:null,conns:{},members:{},roomResort:null,hostId:null,_forcing:false,_toastT:0,
   meet:null,simOn:false,simMembers:[],status:'尚未加入房間（單人定位不受影響）',
   lastSend:0,lastList:0,markerEls:{},profEls:{}};
