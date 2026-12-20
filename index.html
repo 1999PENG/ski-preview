@@ -560,6 +560,22 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   font-size:12.5px;font-weight:700;text-align:center;max-width:min(520px,calc(100vw - 110px));
   line-height:1.45}
 #gpsBanner[hidden]{display:none!important}
+/* 叉路選擇：左右兩顆全透明大按鈕，中央留空給定位點與前方雪道，
+   鎖定狀態也能按（pointer-events:auto 蓋過防誤觸盾） */
+#gpsForkChoice{position:absolute;left:0;right:0;bottom:10px;display:flex;
+  justify-content:space-between;padding:0 12px;pointer-events:none}
+#gpsForkChoice[hidden]{display:none!important}
+#gpsForkChoice button{pointer-events:auto;width:calc(50% - 34px);min-height:88px;
+  background:transparent;border:2px solid rgba(255,255,255,.85);border-radius:18px;
+  color:#fff;font-size:26px;font-weight:900;line-height:1.25;
+  text-shadow:0 1px 3px rgba(5,18,30,.95),0 0 8px rgba(5,18,30,.8);
+  touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#gpsForkChoice button small{display:block;font-size:13px;font-weight:800}
+#gpsForkChoice button.rec{border-color:rgba(255,209,102,.95);color:#ffd166}
+#gpsForkVoiceToggle{margin-top:8px;width:100%;min-height:46px;border-radius:12px;
+  border:1.5px dashed var(--border);background:transparent;color:var(--muted);
+  font-size:14px;font-weight:800;touch-action:manipulation;padding:6px 10px}
+#gpsForkVoiceToggle.on{border-color:var(--accent);color:var(--accent);border-style:solid}
 /* pocket black-screen mode entry: same fully-transparent instrument
    style, small pill under the colour column on the right edge so it
    never covers the position dot or the run ahead */
@@ -810,6 +826,10 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
       <button id="gpsPocketBtn" type="button"
         aria-label="口袋黑屏模式：畫面全黑、定位持續，長按黑畫面 2 秒離開">口袋模式</button>
       <div id="gpsBanner" hidden></div><div id="mpToast" hidden role="status"></div>
+      <div id="gpsForkChoice" hidden>
+        <button id="gpsForkLeft" type="button">靠左<small></small></button>
+        <button id="gpsForkRight" type="button">靠右<small></small></button>
+      </div>
     </div>
     <div id="gpsLockBar">
       <div id="gpsLockState">已自動鎖定・防誤觸</div>
@@ -858,13 +878,16 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
       <select id="gpsRunSelect" class="gpsSelect" aria-label="選定雪道"></select>
       <div class="gpsStep">定位點顏色</div>
       <div class="gpsColorRow" id="gpsSheetColors"></div>
+      <div class="gpsStep">叉路語音提示（模擬展示先行）</div>
+      <button id="gpsForkVoiceToggle" type="button" aria-pressed="true">叉路語音提示：開（模擬展示先行，真機 GPS 待驗證）</button>
+      <p class="gpsSheetNote">模擬滑到叉路約 80 公尺前會語音加文字提示主線與支線各靠左或靠右，到叉路暫停並出現主線／支線大按鈕（鎖定也能按，不分對錯，選哪條沿哪條繼續）。口袋黑屏時語音持續、自動走主線。真實定位尚未啟用叉路語音，待真機 GPS 驗證後再開。龍平預設模擬改為 Rainbow 3 示範叉路：Rainbow Paradise 沿線沒有下坡叉路（Silver Paradise 是匯入道），Rainbow 3 有 Rainbow 1 與 Rainbow 4 兩個分岔可試。</p>
       <div class="mpBox" aria-label="多人連線">
         <h3>多人連線・即時定位</h3>
         <p class="mpNote">建立房間把代碼給朋友，朋友輸入代碼加入；開始定位或模擬展示後，
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v16 · 242 項（主頁 2D／3D 縮放操作修正：縮放錨定游標與雙指中心；看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-20 房主綁定 v17 · 242 項（新增叉路語音提示模擬：模擬展示滑到叉路前語音加文字提示靠左／靠右，到叉路暫停選主線或支線，口袋黑屏自動走主線；真實定位叉路語音待真機驗證。看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -6873,7 +6896,7 @@ const GPS={active:false,sim:false,locked:true,follow:true,run:null,path:null,
   switchNote:null,switchNoteUntil:0,runIndex:null,
   dispHeading:null,snapHeading:false,
   simS:0,simV:0,simMult:4,simPaused:false,simRaf:0,simLast:0,simDoneAt:0,
-  hudLast:0,unlockTimer:0,pocket:false,pocketTimer:0,pocketHintTimer:0};
+  hudLast:0,unlockTimer:0,forkVoice:true,forkTarget:null,forks:[],forkWait:null,forkMsg:null,forkMsgUntil:0,pocket:false,pocketTimer:0,pocketHintTimer:0};
 const GPS_FOLLOW_R=0.62; /* tight follow range so the run + dot fill the screen */
 /* Heading-up follow (GPS + simulation): the direction of travel points
    to the top of the screen and the position dot sits in the lower third,
@@ -6913,8 +6936,8 @@ function gpsRunNames(){const seen=new Set(),out=[];
     out.push(a.name)}});
   return out}
 function gpsDefaultRun(names){names=names||gpsRunNames();
-  if(CUR.key==='yongpyong'&&names.indexOf('Rainbow Paradise')>=0)
-    return 'Rainbow Paradise';
+  if(CUR.key==='yongpyong'&&names.indexOf('Rainbow 3')>=0)
+    return 'Rainbow 3'; /* 叉路語音示範道，見面板說明 */
   return names.length?names[0]:null}
 function gpsFmtDist(m){if(m==null||!isFinite(m))return'—';
   return m>=1000?(m/1000).toFixed(m>=10000?1:2)+' km':Math.round(m)+' m'}
@@ -7005,7 +7028,7 @@ function renderGpsSheet(){
   runSel.disabled=GPS.searchOpen||!names.length;
   runSel.value=GPS.sheetRun||'';
   runSel.onchange=()=>{GPS.sheetRun=runSel.value||null;renderGpsSheet()};
-  gpsColorButtons(gpsEl('gpsSheetColors'));
+  gpsColorButtons(gpsEl('gpsSheetColors'));forkVoiceUi();
   gpsEl('gpsStartBtn').disabled=GPS.searchOpen||!GPS.sheetRun;
   gpsEl('gpsStartBtn').textContent=GPS.sheetRun?
     '3・開始定位（'+GPS.sheetRun+'）':'3・開始定位（先選雪道）';
@@ -7130,6 +7153,249 @@ function gpsAutoSwitch(f,force){
   GPS.switchNote=best;GPS.switchNoteUntil=now+4500;
   gpsProfileBuild();gpsHud();requestDraw();
   return true}
+/* --- 叉路語音提示（模擬展示先行）---
+   以目前雪場雪道中心線幾何計算交會點：其他雪道中心線接近目前雪道
+   （28 公尺內）且在前進方向分岔出去（130 公尺外分開 55 公尺以上）
+   的位置視為叉路。接近約 80 公尺語音加文字提示，到叉路暫停等
+   使用者按主線／支線（選定雪道延續方向是主線，其他分支是支線，
+   不分對錯）；選哪條沿哪條繼續，切到支線後以它為主線重新判斷。
+   口袋黑屏無法按按鈕，自動走主線並語音提示，定位同步不中斷。
+   真實定位不啟用，待真機 GPS 驗證。 */
+function forkSideText(side){return side==='left'?'靠左':'靠右'}
+function forkSpeak(text){
+  const log=window.__forkVoiceLog=window.__forkVoiceLog||[];
+  let spoken=false;
+  if(GPS.forkVoice){
+    try{
+      if('speechSynthesis' in window&&window.SpeechSynthesisUtterance){
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang='zh-TW';u.rate=1.02;
+        const vs=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
+        const v=vs.find(x=>/zh[-_]TW/i.test(x.lang||''))||
+          vs.find(x=>/^zh/i.test(x.lang||''));
+        if(v)u.voice=v;
+        speechSynthesis.speak(u);spoken=true;
+      }
+    }catch(e){spoken=false}
+  }
+  log.push({text:text,spoken:spoken,voiceOn:!!GPS.forkVoice,t:Date.now()});
+  return spoken}
+function forkVoicePrime(){
+  /* 開始模擬的使用者手勢內先唸一句，符合 iOS 語音限制，
+     之後叉路提示才能在非手勢時機出聲；無語音支援只顯示文字 */
+  if(GPS.forkVoice)forkSpeak('語音提示開啟')}
+function forkAnnounce(text,speak){
+  GPS.forkMsg=text;GPS.forkMsgUntil=performance.now()+7000;
+  if(speak)forkSpeak(text);
+  if(GPS.active&&!window.__pocketOn)gpsHud()}
+function forkOptions(f){
+  return[{side:f.staySide,name:GPS.run,stay:true},
+         {side:f.branchSide,name:f.branch,stay:false}]}
+function forkMain(f){return forkOptions(f)[0]} /* 延續方向＝主線 */
+function forkBranch(f){return forkOptions(f)[1]}
+function forkApproachText(f){
+  const m=forkMain(f),b=forkBranch(f);
+  return '前方叉路，主線'+forkSideText(m.side)+' '+m.name+
+    ' 雪道，支線'+forkSideText(b.side)+' '+b.name+' 雪道'}
+function forkCompute(){
+  GPS.forks=[];GPS.forkWait=null;
+  const choice=gpsEl('gpsForkChoice');if(choice)choice.hidden=true;
+  if(!GPS.sim||!GPS.path)return GPS.forks;
+  const p=GPS.path,sm=p.samples;
+  const coarse=[];
+  for(let i=0;i<sm.length;i+=4)coarse.push(sm[i]);
+  if(coarse[coarse.length-1]!==sm[sm.length-1])coarse.push(sm[sm.length-1]);
+  const nearest=(x,y)=>{let bd=1e18,bs=0;
+    for(const q of coarse){const dx=q.x-x,dy=q.y-y,d=dx*dx+dy*dy;
+      if(d<bd){bd=d;bs=q.s}}
+    return{dist:Math.sqrt(bd),s:bs}};
+  const cands=[];
+  gpsRunIndex().forEach(r=>{
+    if(r.name===GPS.run)return;
+    r.segs.forEach(sg=>{
+      const pts=sg.pts;if(pts.length<2)return;
+      const cum=[0];
+      for(let i=1;i<pts.length;i++)
+        cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));
+      const total=cum[cum.length-1];if(total<180)return;
+      const posAt=d=>{d=clamp(d,0,total);
+        let i=1;while(i<cum.length-1&&cum[i]<d)i++;
+        const seg=Math.max(1,cum[i]-cum[i-1]),t=(d-cum[i-1])/seg;
+        return{x:pts[i-1].x+(pts[i].x-pts[i-1].x)*t,
+               y:pts[i-1].y+(pts[i].y-pts[i-1].y)*t}};
+      let cluster=null;
+      const flush=()=>{if(cluster)cands.push(cluster);cluster=null};
+      for(let d=0;d<=total;d+=8){
+        const q=posAt(d),n=nearest(q.x,q.y);
+        if(n.dist<28&&n.s>110&&n.s<p.L-110){
+          if(cluster&&d-cluster.lastD<=24&&Math.abs(n.s-cluster.s)<90){
+            cluster.lastD=d;
+            if(n.dist<cluster.dist){cluster.dist=n.dist;cluster.d=d;
+              cluster.s=n.s;cluster.x=q.x;cluster.y=q.y}
+          }else{flush();cluster={name:r.name,dist:n.dist,d:d,firstD:d,
+            lastD:d,s:n.s,x:q.x,y:q.y,total:total,posAt:posAt}}
+        }else if(cluster&&d-cluster.lastD>24)flush();
+      }
+      flush();
+    })});
+  const forks=[];
+  cands.forEach(c=>{
+    let best=null;
+    [c.d,c.firstD,c.lastD].forEach(d0=>{
+      const q0=c.posAt(d0),n0=nearest(q0.x,q0.y);
+      if(n0.s<=110||n0.s>=p.L-110)return;
+      const at=ridePosAt(p,n0.s);
+      const travel={x:Math.sin(at.heading),y:Math.cos(at.heading)};
+      [130,-130].forEach(off=>{
+        const d2=d0+off;if(d2<0||d2>c.total)return;
+        const remain=off>0?c.total-d0:d0;if(remain<150)return;
+        const q=c.posAt(d2),nd=nearest(q.x,q.y);
+        const vx=q.x-q0.x,vy=q.y-q0.y,vl=Math.hypot(vx,vy)||1;
+        const dir={x:vx/vl,y:vy/vl};
+        const fwd=dir.x*travel.x+dir.y*travel.y;
+        /* 分支必須是下坡：匯入的雪道在彎道處方向看似向前，
+           實際逆向上坡（例如 Silver Paradise 匯入 Rainbow Paradise），
+           不能當叉路選項 */
+        const downhill=elevM(q.x,q.y)<elevM(q0.x,q0.y)-4;
+        if(nd.dist>55&&fwd>0.22&&downhill){
+          const score=nd.dist+fwd*40-n0.dist;
+          if(!best||score>best.score)
+            best={score:score,dir:dir,s:n0.s,dist:n0.dist,
+              div:nd.dist,at:at,travel:travel};
+        }});
+    });
+    if(!best)return;
+    const contQ=ridePosAt(p,Math.min(p.L,best.s+130));
+    const cvx=contQ.x-best.at.x,cvy=contQ.y-best.at.y;
+    const cvl=Math.hypot(cvx,cvy)||1;
+    const contDir={x:cvx/cvl,y:cvy/cvl};
+    /* 正值 = 在行進方向右側；分支與延續方向比左右，兩顆按鈕必分左右 */
+    const rightTurn=dir=>Math.atan2(
+      best.travel.y*dir.x-best.travel.x*dir.y,
+      best.travel.x*dir.x+best.travel.y*dir.y);
+    const branchSide=rightTurn(best.dir)>rightTurn(contDir)?'right':'left';
+    forks.push({s:Math.round(best.s),branch:c.name,branchSide:branchSide,
+      staySide:branchSide==='left'?'right':'left',
+      dist:Math.round(best.dist),div:Math.round(best.div),
+      x:best.at.x,y:best.at.y,announced:false,
+      done:best.s<=GPS.simS+70});
+  });
+  forks.sort((a,b)=>a.s-b.s);
+  const out=[];
+  forks.forEach(f=>{
+    const prev=out[out.length-1];
+    if(prev&&f.s-prev.s<150){
+      if(f.div-prev.div>15||
+         (Math.abs(f.div-prev.div)<=15&&f.dist<prev.dist))
+        out[out.length-1]=f;
+    }else out.push(f)});
+  GPS.forks=out.slice(0,14);
+  return GPS.forks}
+function forkNext(){return GPS.forks.find(f=>!f.done)||null}
+function forkShowChoice(f){
+  const box=gpsEl('gpsForkChoice');if(!box)return;
+  forkOptions(f).forEach(o=>{
+    const btn=gpsEl(o.side==='left'?'gpsForkLeft':'gpsForkRight');
+    const kind=o.stay?'主線':'支線';
+    btn.innerHTML=kind+forkSideText(o.side)+
+      '<small>'+esc(o.name)+' 雪道</small>';
+    btn.classList.remove('rec');
+    btn.setAttribute('aria-label',kind+forkSideText(o.side)+' '+o.name+' 雪道')});
+  box.hidden=false}
+function forkHideChoice(){
+  const box=gpsEl('gpsForkChoice');if(box)box.hidden=true}
+function forkChoose(side,auto){
+  const f=GPS.forkWait;if(!f)return false;
+  const opt=forkOptions(f).find(o=>o.side===side);if(!opt)return false;
+  f.done=true;GPS.forkWait=null;forkHideChoice();
+  if(!opt.stay){
+    const path=buildRidePath(opt.name);
+    if(path&&path.samples.length&&path.L>80){
+      let bi=0,bd=1e18;
+      path.samples.forEach((q,i)=>{
+        const d=(q.x-f.x)*(q.x-f.x)+(q.y-f.y)*(q.y-f.y);
+        if(d<bd){bd=d;bi=i}});
+      GPS.run=opt.name;GPS.path=path;GPS.sheetRun=opt.name;sel=opt.name;
+      document.querySelectorAll('.item').forEach(b=>
+        b.classList.toggle('sel',b.dataset.n===opt.name));
+      GPS.simS=path.samples[bi].s;
+      GPS.switchCooldownUntil=performance.now()+5000;
+      gpsProfileBuild();
+      forkCompute(); /* 新雪道的叉路重算，身後叉路標記已處理 */
+    }
+  }
+  /* 不分對錯：選哪條沿哪條繼續，唸進入主線／支線；
+     口袋自動走主線的語音已先唸，不重複 */
+  if(!auto)forkAnnounce('進入'+(opt.stay?'主線':'支線')+' '+
+    opt.name+' 雪道',true);
+  if(GPS.active&&!window.__pocketOn)gpsHud();
+  requestDraw();
+  return true}
+function forkAdvance(dt){
+  if(GPS.forkWait){
+    if(window.__pocketOn){
+      const c=forkMain(GPS.forkWait);
+      forkAnnounce('口袋模式自動走主線，進入主線 '+c.name+' 雪道',true);
+      forkChoose(c.side,true);
+    }else{
+      GPS.simV+=(0-GPS.simV)*Math.min(1,dt*3); /* 叉路暫停等選擇 */
+      return;
+    }
+  }
+  const f=forkNext();
+  let eff=GPS.simV*GPS.simMult;
+  if(!f){GPS.simS+=eff*dt;return}
+  const dist=f.s-GPS.simS;
+  if(dist<180)eff=Math.min(eff,13); /* 接近叉路放慢，聽完提示再選 */
+  if(dist<=85&&!f.announced){
+    f.announced=true;
+    forkAnnounce(forkApproachText(f),true);
+  }
+  GPS.simS+=eff*dt;
+  if(GPS.simS>=f.s){
+    GPS.simS=f.s;GPS.forkWait=f;
+    if(window.__pocketOn){
+      const c=forkMain(f);
+      forkAnnounce('口袋模式自動走主線，進入主線 '+c.name+' 雪道',true);
+      forkChoose(c.side,true);
+    }else{
+      forkShowChoice(f);
+      const m=forkMain(f),b=forkBranch(f);
+      forkAnnounce('叉路到了，主線'+forkSideText(m.side)+' '+m.name+
+        '，支線'+forkSideText(b.side)+' '+b.name+'，請選擇',false);
+    }
+  }}
+function forkReset(target){
+  GPS.forkTarget=target||null;GPS.forkMsg=null;GPS.forkWait=null;
+  GPS.simS=0; /* 模擬一律從山頂開始，身後叉路判定才正確 */
+  forkHideChoice();
+  if(GPS.sim&&GPS.path)forkCompute();
+  else GPS.forks=[]}
+function forkStop(){
+  GPS.forkWait=null;GPS.forkMsg=null;forkHideChoice();
+  try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+function forkVoiceUi(){
+  const btn=gpsEl('gpsForkVoiceToggle');if(!btn)return;
+  btn.textContent='叉路語音提示：'+(GPS.forkVoice?'開':'關')+
+    '（模擬展示先行，真機 GPS 待驗證）';
+  btn.setAttribute('aria-pressed',String(!!GPS.forkVoice));
+  btn.classList.toggle('on',!!GPS.forkVoice)}
+function forkSetVoice(v){
+  GPS.forkVoice=!!v;forkVoiceUi();
+  if(GPS.forkVoice)forkSpeak('語音提示開啟');
+  else try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+  return GPS.forkVoice}
+function forkState(){
+  return{voice:GPS.forkVoice,target:GPS.forkTarget,run:GPS.run,
+    simS:Math.round(GPS.simS),msg:GPS.forkMsg,
+    wait:GPS.forkWait?{s:GPS.forkWait.s,branch:GPS.forkWait.branch,
+      branchSide:GPS.forkWait.branchSide,
+      mainSide:forkMain(GPS.forkWait).side}:null,
+    choiceShown:!gpsEl('gpsForkChoice').hidden,
+    forks:GPS.forks.map(f=>({s:f.s,branch:f.branch,
+      branchSide:f.branchSide,staySide:f.staySide,dist:f.dist,div:f.div,
+      announced:f.announced,done:f.done})),
+    voiceLog:(window.__forkVoiceLog||[]).slice()}}
 function gpsHud(){
   const f=GPS.fix,n=GPS.near,p=GPS.path;
   gpsEl('gpsBadgeTitle').textContent=resortShort(CUR)+'・'+GPS.run;
@@ -7158,6 +7424,8 @@ function gpsHud(){
   const banner=gpsEl('gpsBanner');
   if(GPS.err){banner.hidden=false;banner.textContent=GPS.err+
     '。長按解鎖後可退出定位。'}
+  else if(GPS.forkMsg&&(GPS.forkWait||performance.now()<GPS.forkMsgUntil)){
+    banner.hidden=false;banner.textContent=GPS.forkMsg}
   else if(GPS.switchNote&&performance.now()<GPS.switchNoteUntil){
     banner.hidden=false;
     banner.textContent='叉路自動切換：已切到「'+GPS.switchNote+'」，剖面同步更新'}
@@ -7273,6 +7541,7 @@ function enterGps(sim){
   GPS.near=null;GPS.err=null;GPS.far=false;GPS.switchCand=null;
   GPS.switchLastCheck=0;GPS.switchCooldownUntil=0;GPS.switchNote=null;
   GPS.dispHeading=null;GPS.snapHeading=false;
+  forkReset(sim?GPS.run:null);
   GPS.saved={yaw:yaw,pitch:pitch,radius:radius,flatK:flatK,
     tx:target.x,ty:target.y,tz:target.z,viewMode:viewMode};
   closeGpsSheet();closeMenus();
@@ -7341,21 +7610,21 @@ function startGps(sim){
     e=>gpsError(e.code===1?'手機未允許定位，請在瀏覽器設定開啟定位後再試':
       e.code===2?'暫時無法取得位置（訊號不足）':'定位逾時，請到戶外再試'),
     {enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
-function startGpsSim(){startGps(true)}
+function startGpsSim(){forkVoicePrime();startGps(true)}
 function gpsSimFrame(t){
   if(!GPS.active||!GPS.sim)return;
   const dt=clamp((t-GPS.simLast)/1000,0,0.1);GPS.simLast=t;
   const p=GPS.path;
   if(!GPS.simPaused){
     if(GPS.simDoneAt){
-      if(t-GPS.simDoneAt>2600){GPS.simDoneAt=0;GPS.simS=0;GPS.simV=0;
+      if(t-GPS.simDoneAt>2600){GPS.simDoneAt=0;GPS.simS=0;GPS.simV=0;forkCompute();
         GPS.snapHeading=true;
         GPS.err=null}
     }else{
       const q0=ridePosAt(p,GPS.simS);
       const targetV=clamp(4+q0.grade*38,3.5,15);
       GPS.simV+=(targetV-GPS.simV)*Math.min(1,dt*0.9);
-      GPS.simS+=GPS.simV*GPS.simMult*dt;
+      forkAdvance(dt);
       if(GPS.simS>=p.L){GPS.simS=p.L;GPS.simDoneAt=t;
         GPS.err='模擬已滑到終點，即將回到山頂重播'}
     }
@@ -7384,6 +7653,7 @@ function gpsSimFrame(t){
   GPS.simRaf=requestAnimationFrame(gpsSimFrame)}
 function exitGps(){
   if(!GPS.active)return;
+  forkStop();
   if(GPS.pocket){GPS.pocket=false;window.__pocketOn=false;setPocketTheme(false);
     clearTimeout(GPS.pocketTimer);clearTimeout(GPS.pocketHintTimer);
     gpsEl('pocketVeil').classList.remove('show','faded','holding')}
@@ -7455,6 +7725,10 @@ gpsEl('gpsResortResults').addEventListener('click',e=>{
 gpsEl('gpsScrim').onclick=closeGpsSheet;
 gpsEl('gpsStartBtn').onclick=()=>startGps(false);
 gpsEl('gpsSimBtn').onclick=startGpsSim;
+gpsEl('gpsForkVoiceToggle').onclick=()=>forkSetVoice(!GPS.forkVoice);
+gpsEl('gpsForkLeft').onclick=()=>forkChoose('left');
+gpsEl('gpsForkRight').onclick=()=>forkChoose('right');
+forkVoiceUi();
 gpsEl('gpsRelockBtn').onclick=()=>setGpsLocked(true);
 gpsEl('gpsPocketBtn').onclick=enterPocket;
 (function(){const veil=gpsEl('pocketVeil');let pid=null,sx=0,sy=0;
@@ -7524,6 +7798,8 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
     return[...gpsEl('gpsResortResults').querySelectorAll('.gpsResortItem')]
       .map(b=>b.dataset.r)},
   setColor:setGpsColor,
+  forkState:forkState,chooseFork:forkChoose,setForkVoice:forkSetVoice,
+  seekSim:s=>{GPS.simS=s},
   state:()=>({active:GPS.active,sim:GPS.sim,locked:GPS.locked,
     follow:GPS.follow,run:GPS.run,resort:CUR.key,color:GPS.color,
     sheetOpen:!gpsEl('gpsSheetWrap').hidden,sheetRun:GPS.sheetRun,
