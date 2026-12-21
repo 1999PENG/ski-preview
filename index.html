@@ -920,7 +920,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-20 房主綁定 v19 · 242 項（修正按住說話時畫面跳動偏移：按鈕尺寸固定、說話標示列預留高度、事件不穿透地圖與面板捲動，按住期間地圖取景不動。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-21 房主綁定 v20 · 242 項（修正多人房間退出後再加入找不到房間：房主信令斷線以同代碼重連、不換代碼，加入失敗自動重試。看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -7974,6 +7974,7 @@ function mpOnMsg(msg,fromId){
     mpSetStatus('房間 <span class="mpCodeShow">'+mpEsc(MP.code)+'</span>・'+
       mpEsc(m.name)+' 已加入，共 '+(Object.keys(MP.members).length+1)+' 人');
   }else if(msg.type==='welcome'){
+    MP._welcomed=true;MP._joinTries=0;clearTimeout(MP._joinTimer);
     if(msg.yourColor)setGpsColor(msg.yourColor);
     if(msg.host)MP.members[msg.host.id]=mpCleanMember(msg.host);
     (msg.members||[]).forEach(m=>{MP.members[m.id]=mpCleanMember(m)});
@@ -8020,15 +8021,22 @@ function mpOnMsg(msg,fromId){
     mpRenderPanel(true);
   }else if(msg.type==='leave'){
     const id=MP.host?fromId:msg.id;
+    if(!MP.host&&id&&MP.hostId&&id===MP.hostId){
+      mpLeaveRoom(true);
+      mpSetStatus('房主已離開，房間結束，雪場鎖定已解除。可重新建立或加入房間。');
+      return}
     if(id&&MP.members[id]){delete MP.members[id];
       pttCloseCall(id);delete PTT.speakers[id];pttRenderSpeakers();
       if(MP.host)mpBroadcast({type:'leave',id:id},fromId);
       mpRenderPanel(true)}
   }}
 function mpSetupConn(conn,isHostSide){
+  const prev=MP.conns[conn.peer];
   MP.conns[conn.peer]=conn;
+  if(prev&&prev!==conn){try{prev.close()}catch(_){}}
   conn.on('data',d=>mpOnMsg(d,conn.peer));
   conn.on('close',()=>{
+    if(MP.conns[conn.peer]!==conn)return; /* 舊連線的 close 不清新連線 */
     delete MP.conns[conn.peer];
     pttCloseCall(conn.peer);delete PTT.speakers[conn.peer];pttRenderSpeakers();
     if(MP.members[conn.peer]){const nm=MP.members[conn.peer].name;
@@ -8039,6 +8047,10 @@ function mpSetupConn(conn,isHostSide){
           (Object.keys(MP.members).length+1)+' 人')}
       else{mpLeaveRoom(true);
         mpSetStatus('房主已離開，房間結束，雪場鎖定已解除。可重新建立或加入房間。')}}
+    else if(!MP.host&&MP._welcomed&&MP.hostId&&conn.peer===MP.hostId){
+      /* 房主連線斷了但成員紀錄已先被 leave 訊息清掉，仍要結束房間 */
+      mpLeaveRoom(true);
+      mpSetStatus('房主已離開，房間結束，雪場鎖定已解除。可重新建立或加入房間。')}
     mpRenderPanel(true)});
   conn.on('error',()=>{})}
 function mpPeerId(code){return 'ski-yu-lan-'+code.toLowerCase()}
@@ -8054,45 +8066,109 @@ function mpStartPeer(host,code){
     return}
   mpLeaveRoom(true);if(MP.meet&&MP.meet.sim)MP.meet=null;
   MP.host=host;MP.code=code;MP.members={};MP.conns={};MP.hostId=null;
+  MP._opened=false;MP._welcomed=false;MP._joinTries=0;MP._reTries=0;
   MP.roomResort=host?CUR.key:null;if(host)GPS.boundResort=CUR.key;
   mpSetStatus(host?'建立房間中…':'加入房間 '+mpEsc(code)+' 中…');
+  mpMakePeer();mpStartWatchdog()}
+function mpMakePeer(){
+  const host=MP.host,code=MP.code;
   let peer;
   try{peer=host?new Peer(mpPeerId(code),{debug:0}):new Peer({debug:0})}
   catch(_){mpSetStatus('連線初始化失敗，此瀏覽器可能不支援 WebRTC。');return}
   MP.peer=peer;
-  peer.on('open',id=>{MP.myId=id;
+  peer.on('open',id=>{if(MP.peer!==peer)return;MP.myId=id;
+    const first=!MP._opened;MP._opened=true;MP._reTries=0;
     if(host){mpEl('mpCode').value=code;
-      mpSetStatus('房間已建立，代碼 <span class="mpCodeShow">'+mpEsc(code)+
-        '</span>，綁定雪場 '+mpEsc(resortShort(CUR))+
-        '，朋友加入後會強制切到此雪場。開始定位後即時互看位置。')}
-    else{const conn=peer.connect(mpPeerId(code),{reliable:true});
-      mpSetupConn(conn,false);
-      conn.on('open',()=>{mpSend(conn,{type:'hello',name:mpName(),
-        resort:GPS.boundResort||CUR.key,run:GPS.sheetRun});
-        mpSetStatus('已連上房主，等待房間資料…')});
-      setTimeout(()=>{if(MP.peer===peer&&!Object.keys(MP.members).length)
-        mpSetStatus('尚未連上房間 '+mpEsc(code)+
-          '：請確認代碼正確、房主已建立房間且雙方網路允許 WebRTC。')},9000)}});
-  peer.on('connection',conn=>{if(MP.host)mpSetupConn(conn,true)});
-  peer.on('call',call=>{if(typeof pttOnCall==='function')pttOnCall(call)});
-  peer.on('error',e=>{
+      mpSetStatus(first?('房間已建立，代碼 <span class="mpCodeShow">'+
+        mpEsc(code)+'</span>，綁定雪場 '+mpEsc(resortShort(CUR))+
+        '，朋友加入後會強制切到此雪場。開始定位後即時互看位置。'):
+        ('房間連線已恢復，代碼 <span class="mpCodeShow">'+mpEsc(code)+
+        '</span> 不變，朋友可繼續用同一代碼加入。'))}
+    else mpJoinConnect(peer)});
+  peer.on('connection',conn=>{if(MP.peer===peer&&MP.host)mpSetupConn(conn,true)});
+  peer.on('call',call=>{if(MP.peer===peer&&typeof pttOnCall==='function')pttOnCall(call)});
+  peer.on('error',e=>{if(MP.peer!==peer)return;
     const t=e&&e.type?e.type:'';
-    if(t==='unavailable-id'&&host){ /* code collision: mint another */
-      const nc=mpGenCode();mpLeaveRoom(true);mpStartPeer(true,nc);return}
-    if(t==='peer-unavailable')
-      mpSetStatus('找不到房間 '+mpEsc(code)+'：請確認代碼，或請朋友先建立房間。');
-    else if(t==='network'||t==='server-error'||t==='socket-error')
-      mpSetStatus('連線信令失敗（網路問題），請稍後再試；單人定位不受影響。');
-    else mpSetStatus('連線錯誤（'+mpEsc(t||'unknown')+'），請重新建立或加入房間。');
-    if(t==='peer-unavailable'||t==='network'){
-      const keep=MP.status;mpLeaveRoom(true);mpSetStatus(keep)}
+    if(t==='unavailable-id'&&host){
+      if(!MP._opened&&!Object.keys(MP.members).length){
+        /* 還沒建立成功就撞代碼：換一組新代碼重建（此時還沒人知道舊代碼） */
+        const nc=mpGenCode();mpLeaveRoom(true);mpStartPeer(true,nc);return}
+      /* 房間已建立後信令重連被舊註冊占用：代碼絕不更換，等舊註冊
+         過期以同 id 重試；沒有成員連線時多次失敗才重建 peer（同代碼） */
+      MP._reTries=(MP._reTries||0)+1;
+      mpSetStatus('房間信令重新註冊中，代碼 <span class="mpCodeShow">'+
+        mpEsc(code)+'</span> 不變，朋友稍等再加入即可。');
+      clearTimeout(MP._reTimer);
+      MP._reTimer=setTimeout(()=>{if(MP.peer!==peer)return;
+        if(MP._reTries>4&&!Object.keys(MP.conns).length){
+          MP.peer=null;try{peer.destroy()}catch(_){}
+          if(MP.host&&MP.code)mpMakePeer()}
+        else{try{peer.reconnect()}catch(_){}}},
+        Math.min(3000*MP._reTries,12000));
+      return}
+    if(!host&&(t==='peer-unavailable'||t==='network'||
+      t==='server-error'||t==='socket-error')){mpJoinRetry();return}
+    if(host&&MP._opened&&(t==='network'||t==='server-error'||
+      t==='socket-error'||t==='disconnected')){
+      mpSetStatus('房間信令暫時中斷，代碼 <span class="mpCodeShow">'+
+        mpEsc(code)+'</span> 不變，自動重連中（已加入成員不受影響）。');
+      clearTimeout(MP._reTimer);
+      MP._reTimer=setTimeout(()=>{if(MP.peer===peer){
+        try{peer.reconnect()}catch(_){}}},3000);
+      return}
+    mpSetStatus('連線錯誤（'+mpEsc(t||'unknown')+'），請重新建立或加入房間。');
     mpRenderPanel(true)});
-  peer.on('disconnected',()=>{try{peer.reconnect()}catch(_){}})}
+  peer.on('disconnected',()=>{if(MP.peer!==peer)return;
+    if(host&&MP._opened)mpSetStatus('與信令伺服器斷線，房間代碼 '+
+      '<span class="mpCodeShow">'+mpEsc(code)+'</span> 不變，重新連線中…'+
+      '（已加入成員位置不受影響，新朋友暫時加入不了）');
+    try{peer.reconnect()}catch(_){}
+    clearTimeout(MP._reTimer);
+    MP._reTimer=setTimeout(()=>{if(MP.peer===peer&&peer.disconnected){
+      try{peer.reconnect()}catch(_){}}},6000)})}
+function mpJoinConnect(peer){
+  const code=MP.code;
+  let conn;
+  try{conn=peer.connect(mpPeerId(code),{reliable:true})}catch(_){mpJoinRetry();return}
+  mpSetupConn(conn,false);
+  conn.on('open',()=>{if(MP.peer!==peer)return;
+    mpSend(conn,{type:'hello',name:mpName(),
+      resort:GPS.boundResort||CUR.key,run:GPS.sheetRun});
+    mpSetStatus('已連上房主，等待房間資料…')});
+  clearTimeout(MP._joinTimer);
+  MP._joinTimer=setTimeout(()=>{if(MP.peer===peer&&!MP._welcomed)
+    mpJoinRetry()},9000)}
+function mpJoinRetry(){
+  if(MP.host||MP._welcomed||!MP.code)return;
+  MP._joinTries=(MP._joinTries||0)+1;
+  if(MP._joinTries<=4){
+    mpSetStatus('尚未連上房間 '+mpEsc(MP.code)+'，自動重試中（第 '+
+      MP._joinTries+' 次）…房主若剛斷線重連，稍等即可，不用重打代碼。');
+    clearTimeout(MP._joinTimer);
+    MP._joinTimer=setTimeout(()=>{if(MP.host||MP._welcomed||!MP.code)return;
+      if(!MP.peer||MP.peer.destroyed){MP.peer=null;mpMakePeer()}
+      else mpJoinConnect(MP.peer)},2500);
+  }else{
+    const keep='找不到房間 '+mpEsc(MP.code)+'：已自動重試多次仍連不上。'+
+      '請確認代碼正確、房主還在房裡且手機有網路；房主若已離開，'+
+      '房間即結束，請朋友重新建立房間給新代碼。';
+    mpLeaveRoom(true);mpSetStatus(keep)}}
+function mpStartWatchdog(){
+  clearInterval(MP._watch);
+  MP._watch=setInterval(()=>{const p=MP.peer;if(!p)return;
+    if(p.destroyed){if(MP.host&&MP.code){MP.peer=null;mpMakePeer()}
+      else if(!MP.host&&MP.code&&!MP._welcomed)mpJoinRetry();
+      return}
+    if(p.disconnected){try{p.reconnect()}catch(_){}}},15000)}
 function mpLeaveRoom(silent){
   if(typeof pttDisable==='function')pttDisable(true);
+  clearTimeout(MP._joinTimer);clearTimeout(MP._reTimer);
+  clearInterval(MP._watch);
   if(MP.peer){try{mpRelay({type:'leave',id:MP.myId})}catch(_){}
+    Object.values(MP.conns).forEach(c=>{try{c.close()}catch(_){}});
     try{MP.peer.destroy()}catch(_){}}
   MP.peer=null;MP.host=false;MP.code=null;MP.myId=null;
+  MP._opened=false;MP._welcomed=false;MP._joinTries=0;MP._reTries=0;
   MP.roomResort=null;MP.hostId=null;
   MP.conns={};MP.members={};MP.meet=null;
   if(!silent)mpSetStatus('已離開房間（單人定位不受影響）');
@@ -8400,6 +8476,9 @@ window.__mpTest={state:()=>({peer:!!MP.peer,host:MP.host,code:MP.code,
     meet:MP.meet,simOn:MP.simOn,status:MP.status,roomResort:MP.roomResort,locked:mpLocked(),cur:CUR.key,
     panelShown:mpEl('mpPanel').classList.contains('show')}),
   create:()=>mpStartPeer(true,mpGenCode()),
+  debug:()=>({myId:MP.myId,opened:!!MP._opened,
+    welcomed:!!MP._welcomed,joinTries:MP._joinTries||0,
+    conns:Object.keys(MP.conns)}),
   join:c=>mpStartPeer(false,mpNormCode(c)),
   leave:()=>mpLeaveRoom(false),
   setSim:v=>{if(MP.simOn!==!!v)mpEl('mpSimToggle').click()},
