@@ -929,7 +929,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-21 房主綁定 v21 · 242 項（新增加入／離開房間文字提示與即時人數、對講機即時通話／按住通話切換。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-22 房主綁定 v22 · 242 項（安全修正：對講機只接房內成員來電、成員顏色白名單驗證。看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -7898,6 +7898,9 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
    room code can join and see positions, so the code is the only key.
    Simulated members are opt-in, labelled 模擬, and only in sim mode. */
 const MP_COLORS=GPS_COLORS.map(c=>c[1]);
+/* 安全：成員顏色只接受 10 色白名單，非法值（CSS 注入蓋全螢幕等）改預設色 */
+function mpSafeColor(c,fb){const v=String(c||'').toLowerCase();
+  return MP_COLORS.indexOf(v)>=0?v:(MP_COLORS.indexOf(String(fb||'').toLowerCase())>=0?String(fb).toLowerCase():MP_COLORS[0])}
 const MP={peer:null,host:false,code:null,myId:null,conns:{},members:{},roomResort:null,hostId:null,_forcing:false,_toastT:0,
   meet:null,simOn:false,simMembers:[],status:'尚未加入房間（單人定位不受影響）',
   lastSend:0,lastList:0,markerEls:{},profEls:{}};
@@ -7930,7 +7933,7 @@ function mpMyMember(){return{id:mpMyId()||'me',name:mpName(),color:GPS.color,
    itself and the marker layer filters m.me out (list shows, dot never
    drawn). Receivers also strip me for old-version senders. */
 function mpWireMember(){const m=mpMyMember();delete m.me;return m}
-function mpCleanMember(m){if(m)delete m.me;return m}
+function mpCleanMember(m){if(m){delete m.me;m.color=mpSafeColor(m.color)}return m}
 /* Host-bound resort: the host's selected resort is the room resort.
    Joiners are forced onto it on join and locked there until they leave;
    when the host switches, the binding updates and joiners follow. */
@@ -8023,7 +8026,7 @@ function mpOnMsg(msg,fromId){
       '・共 '+mpCount()+' 人');
   }else if(msg.type==='welcome'){
     MP._welcomed=true;MP._joinTries=0;clearTimeout(MP._joinTimer);
-    if(msg.yourColor)setGpsColor(msg.yourColor);
+    if(msg.yourColor)setGpsColor(mpSafeColor(msg.yourColor,GPS.color));
     if(msg.host)MP.members[msg.host.id]=mpCleanMember(msg.host);
     (msg.members||[]).forEach(m=>{MP.members[m.id]=mpCleanMember(m)});
     MP.meet=msg.meet||null;
@@ -8046,7 +8049,7 @@ function mpOnMsg(msg,fromId){
       '・共 '+mpCount()+' 人');
     mpRenderPanel(true);requestDraw();
   }else if(msg.type==='pos'&&msg.member){
-    const m=mpCleanMember(msg.member);m.id=MP.host?fromId:m.id;m.t=Date.now();
+    const m=msg.member;m.id=MP.host?fromId:m.id;m.color=mpSafeColor(m.color,MP.members[m.id]&&MP.members[m.id].color);mpCleanMember(m);m.t=Date.now();
     MP.members[m.id]=m;
     if(MP.host)mpBroadcast({type:'pos',member:m},fromId);
     else if(MP.hostId&&m.id===MP.hostId&&m.resort&&
@@ -8364,6 +8367,9 @@ function pttConnectAll(){
   if(MP.hostId)pttConnectTo(MP.hostId)}
 function pttOnCall(call){
   const id=call.peer;
+  /* 安全：只接房內成員的來電。知道代碼但沒加入的人不得偷聽或播聲音進房 */
+  if(!MP.peer||(!MP.members[id]&&id!==MP.hostId)){
+    try{call.close()}catch(_){}return}
   const existing=PTT.calls[id];
   if(existing&&existing.call!==call){
     /* 雙方同時撥叫（glare）：peer id 較小者保留自己的撥出，
