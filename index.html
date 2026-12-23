@@ -929,7 +929,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-23 房主綁定 v23 · 242 項（交通／票價／住宿試點 5 座：二世古、龍平、白馬・八方尾根、野澤溫泉、藏王溫泉，在雪道清單面板上方；含 v22 安全修正。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-23 房主綁定 v24 · 242 項（交通／票價／住宿擴韓國 13 座全數，另試點二世古、白馬・八方尾根、野澤溫泉、藏王溫泉，在雪道清單面板上方；含 v22 安全修正。看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -4705,10 +4705,59 @@ function bldgSubText(){const vis=ALL_BLDGS.filter(b=>!b.dupHidden);
     (CALIB.genVol?'＋生成量體 '+CALIB.genVol+' 棟':'')+
     ' · 高度皆估計 · 外觀細節生成示意 · 點選定位，點地圖建築看裡面有什麼'}
 
-/* 交通／票價／住宿試點 v23（2026-12-23 查證）：只試點 5 座，
+/* 交通／票價／住宿 v24（2026-12-23 查證）：韓國 13 座＋試點日本 4 座，
    數字附官方來源連結；「適合」為依官方區域描述之推定建議，
    查不到官方寫法者明寫留空，不以第三方湊數；不含即時房價。 */
 const TRAVEL_INFO={
+ phoenix:{rows:[
+  ['交通','首爾搭京江線 KTX 至平昌站約 1 小時 30 分，官網未列平昌站接駁班次，抵站後需另行安排；首爾地區接駁巴士預約單程 ₩12,000、來回 ₩24,000，未預約單程 ₩15,000，建議事先預約。','https://www.phoenixhnr.co.kr/en/static/pyeongchang/guide/traffic/bus'],
+  ['纜車票價','留空：官方票價頁金額為動態欄位，查證時未取得可核實數字，不以第三方湊數；券種有上午／下午／夜間／日間（08:30–16:30）等，出發前查官網。','https://phoenixhnr.co.kr/static/pyeongchang/guide/price/snowpark'],
+  ['住宿區域','度假村內鳳凰公園飯店、藍棟／綠棟／橘棟公寓式住宿、別墅棟與青年旅舍；藍棟 2022 年全室整修（推定適合家庭團體）。不含即時房價。','https://www.phoenixhnr.co.kr/static/pyeongchang/guide/intro']]},
+ alpensia:{rows:[
+  ['交通','KTX 珍富（五臺山）站→度假村住客免費接駁約 20 分（珍富 11:00／14:10 發，先到先得不站位）；首爾接駁明洞 09:30／綜合運動場 10:00 發，來回成人 ₩34,000、兒童 ₩26,000，須預約不售單程。東首爾市外巴士至橫溪約 2 小時 30 分轉計程車約 15 分。','https://www.alpensia.com/guide/directions-public.do'],
+  ['纜車票價','留空：官方票價頁金額未以文字呈現，查證時未取得可核實數字，不以第三方湊數；2026-27 營運至 2027-03-07，券種有上午／下午／夜間／日間 8 小時／全日 11 小時，出發前查官網。','https://www.alpensia.com/guide/total-use-cost-ski.do'],
+  ['住宿區域','洲際度假酒店、Holiday Inn Resort 兩間飯店，另公寓式 Holiday Inn & Suites（含韓式地暖房型，推定適合家庭團體）。不含即時房價。','https://www.alpensia.com/reservation/accomm/index.do']]},
+ vivaldi:{rows:[
+  ['交通','2026-27 首爾及首都圈接駁巴士（2026-11-27–2027-03-01）成人單程 ₩10,000、兒童 ₩8,000，原則前一天 16:00 前預約；東首爾市外巴士至洪川轉市內巴士約 50 分、至陽德院約 25 分。','https://www.sonohotelsresorts.com/felice_vp/location'],
+  ['纜車票價','2026-27 成人平日 5 小時 ₩75,000／6 小時 ₩79,000／7 小時 ₩83,000，週末假日 ₩91,000／₩95,000／₩99,000；兒童 7 小時平日 ₩75,000、週末 ₩89,000（折扣前一般價，查證 2026-12-23）。','https://www.sonohotelsresorts.com/skiboard/discount'],
+  ['住宿區域','Sono Belle／Sono Calm／Sono Felice 公寓式度假住宿，Sono Belle 亦有飯店房型，含可炊事房型（推定適合家庭多人）。不含即時房價。','https://www.sonohotelsresorts.com/complex_vp/roomsviewall']]},
+ elysian:{rows:[
+  ['交通','京春線白楊里站（백양리역）就在雪場內，下車轉度假村免費內部循環接駁；ITX-青春號至加平／江村站轉京春線至白楊里，官網稱約一小時多抵達雪場一帶。','https://www.elysian.co.kr/about-gangchon/way-to-come'],
+  ['纜車票價','2026-27 成人平日 3 小時 ₩70,000／4 小時 ₩75,000／6 小時 ₩85,000，週末假日 ₩86,000／₩91,000／₩101,000；兒童 6 小時平日 ₩69,000、週末 ₩81,000（折扣前一般價，查證 2026-12-23）。','https://www.elysian.co.kr/about-gangchon/ski'],
+  ['住宿區域','伊利希安江村公寓（엘리시안 강촌 콘도）公寓式住宿，鄰近白楊里站與雪場，免費循環接駁往返（推定適合無車短住）。不含即時房價。','https://elysian.co.kr/about-gangchon/condo']]},
+ jisan:{rows:[
+  ['交通','首爾市廳站 2 號出口、綜合運動場站 1 號出口有度假村接駁巴士，官網標 2026 年 12 月起營運期間行駛，本季班次票價未公布留空（2025-26 官方 FAQ 為付費預約制單程 ₩20,000、來回 ₩38,000，僅供對照）；首爾高速巴士客運站至利川約 1 小時轉 12 號市內巴士至芝山超市入口步行約 15 分。','https://www.jisanresort.co.kr/w/ski/use/map.asp'],
+  ['纜車票價','官網現行表未標雪季，成人兒童同價：6 小時平日 ₩81,000／週末 ₩99,000，4 小時平日 ₩77,000／週末 ₩94,000（查證 2026-12-23）。','https://jisanresort.co.kr/m2/ski/use/member.asp'],
+  ['住宿區域','메이플 콘도（Maple Condo）公寓型與飯店型客房，均 17 坪房型。不含即時房價。','https://www.jisanresort.co.kr/w/condo/info01.asp']]},
+ oakvalley:{rows:[
+  ['交通','最近 KTX 萬鍾站（만종역）／西原州站（서원주역）；2026-12-25–2027-02-21 接駁 07:40 萬鍾發、07:55 經西原州、08:25 抵 Hills Village，回程 18:45，另 14:10 萬鍾發一班，票價與預約規定官網未註明留空；自駕西原州 IC 至度假村約 3 分。','https://oakvalley.co.kr/overview/location'],
+  ['纜車票價','2026-27 官方正常價：單一時段券 ₩66,000，複合券 ₩80,000（複合日間券 09:00–17:00 共 8 小時）；官方表未分成人兒童（查證 2026-12-23）。','https://oakvalley.co.kr/ski/introduction/charge-info'],
+  ['住宿區域','Valley Village 與 Hills Village 兩大公寓式住宿區，另 Villa A·B／S／N 等棟別。不含即時房價。','https://oakvalley.co.kr/room']]},
+ high1:{rows:[
+  ['交通','首爾至古汗舍北公營巴士客運站官網估約 2 小時 40 分；清涼里站火車至古汗站約 3 小時 30 分，度假村循環接駁停靠古汗站與舍北站（是否免費官網未列留空）；冬季首爾／京畿滑雪巴士由合作業者營運須向業者購票，本季班次票價未列留空。','https://www.high1.com/www/contents.do?key=948'],
+  ['纜車票價','官網現行表未標雪季，成人兒童同價：全日券 ₩111,000（官網首頁標旺季全日正常價）、7 小時 ₩88,000、4 小時 ₩73,000（查證 2026-12-23）。','https://m.high1.com/ski/contents.do?key=750'],
+  ['住宿區域','High1 Grand Hotel、High1 Palace Hotel 兩間飯店，及 Mountain／Valley／Hill Condo 公寓式住宿。不含即時房價。','https://www.high1.com/hotelncondo/tnrummanage/RumList.do?key=2042']]},
+ wellihilli:{rows:[
+  ['交通','最近 KTX 屯內站（둔내역）；2026-12-11–2027-02-28 免費屯內接駁往返度假村，屯內站 07:20／09:40／11:35／13:15／16:00／17:55／20:00／22:10 發，約 10 分抵達，滿載可能無法搭乘；官網簡介稱首爾出發約 1 小時 30 分（未區分自駕或 KTX）。','https://www.wellihillipark.com/home/guide/map/ktx'],
+  ['纜車票價','官網現行表未標雪季，成人兒童同價：4 小時 ₩76,000、7 小時 ₩91,000、夜間券 ₩56,000，另纜車卡押金 ₩1,000 可退（查證 2026-12-23）。','https://www.wellihillipark.com/home/guide/pay/snowpark'],
+  ['住宿區域','公寓式住宿為主（本館／西館／東館等，官網簡介列 766 間），另青年旅舍 82 間。不含即時房價。','https://access.visitkorea.or.kr/acm/detail.do?cotId=b0d41b40-27e3-40a1-bce1-0affc5222122']]},
+ muju:{rows:[
+  ['交通','首爾自駕經茂朱 IC 約 206 公里、2 小時 30 分；首爾站 KTX 至大田站約 1 小時轉巴士至茂朱客運站 50 分再計程車約 20 分。度假村免費接駁往返茂朱邑／九千洞，官網表自 2023-12-02 起，出發前再確認。','https://www.mdysresort.com/guide/way_search.asp'],
+  ['纜車票價','官網現行表未標雪季：成人 6 小時平日 ₩83,000／週末 ₩97,000，兒童平日 ₩66,000／週末 ₩77,000；含滑雪纜車（곤도라）6 小時成人平日 ₩98,000／週末 ₩112,000，另押金 ₩1,000 可退（查證 2026-12-23）。','http://m.mdysresort.com/price/price_01.asp'],
+  ['住宿區域','家族飯店（가족호텔）、國民飯店（국민호텔）、青年鎮（유스타운）、蒂羅爾飯店（호텔티롤）；家族飯店含廚房浴室，蒂羅爾為雙人飯店客房。不含即時房價。','https://www.mdysresort.com/accom/room_status_kook.asp']]},
+ konjiam:{rows:[
+  ['交通','江南站新盆唐線至板橋約 15 分轉京江線至昆池岩站（곤지암역）約 25 分，再計程車約 10 分或廣州 9 號村巴士；私人業者付費接駁往返蠶室站 4 號出口（08:00／11:00／14:30 發）單程 ₩20,000、來回 ₩38,000，官網預約，運行至雪季結束。','https://www.konjiamresort.co.kr/contact/trainComeway.dev'],
+  ['纜車票價','2026-27 官方表：6 小時平日 ₩87,000／週末 ₩105,000，4 小時平日 ₩81,000／週末 ₩96,000；未另列兒童價（查證 2026-12-23）。','https://m.konjiamresort.co.kr/ski/skiInfo.dev'],
+  ['住宿區域','精品飯店型公寓（콘도）472 間，E/W Village 與 L Village，Prime／Deluxe／Noble／Royal／Suite 房型含客廳廚房浴室。不含即時房價。','https://www.konjiamresort.co.kr/condo/condoInfo.dev']]},
+ edenvalley:{rows:[
+  ['交通','梁山 IC 至度假村約 25 分，釜山／蔚山／金海機場／大邱出發約 1 小時內；梁山站轉乘中心搭 1000 號巴士。官方巴士頁列老圃站、梁山站路線共 4 班，時刻費用未取得留空；首爾出發車程官方未載留空。','https://www.yangsan.go.kr/tour/contents.do?mid=0301030301'],
+  ['纜車票價','留空：官方冬季票價頁查證時未取得票價數字，不以第三方湊數，出發前查官網。','https://edenvalley.co.kr/Ski/View.asp?location=01-2'],
+  ['住宿區域','伊甸谷度假村公寓（에덴밸리리조트 콘도）16／23／32／46 型，基準入住 4／4／6／8 人。不含即時房價。','https://edenvalley.co.kr/Condo/01.asp']]},
+ o2:{rows:[
+  ['交通','最近太白站（태백역），官方接駁太白站 09:00／12:55 前往雪場，雪場 12:45／21:50 返回（夜間班次僅夜間營運時），公寓與雪場間亦有多班；接駁費用與預約規定、首爾出發車程官方未載留空；自駕經堤川 38 號國道至太白，冬季備雪胎雪鏈。','https://www.o2resort.com/mobile/traffic'],
+  ['纜車票價','官網現行表未標雪季：全日券（上午＋下午）成人平日 ₩72,000／週末 ₩82,000，兒童平日 ₩50,000／週末 ₩60,000；半日券成人平日 ₩55,000／週末 ₩65,000（查證 2026-12-23）。','https://www.o2resort.com/GDE/totalPrice_skiLift.jsp'],
+  ['住宿區域','塔樓公寓（타워콘도）咸白棟與太白棟，Silver 20 型／Gold 30 型／Diamond 40 型，基準入住 4–6 人含廚房浴室。不含即時房價。','https://www.o2resort.com/LDG/towerCondo.jsp']]},
+
  niseko:{rows:[
   ['交通','新千歲機場約 2.5–3 小時（視天候路況）：機場巴士（直達需預約）／私人接送／鐵路／租車。鐵路：新千歲機場站→小樽快速約 72 分→二世古普通車約 90 分，俱知安站／二世古站轉巴士或計程車（班次有限）。2026-27 機場巴士班次與票價官方尚未更新，留空待查。','https://www.niseko.ne.jp/en/news/first-time-in-niseko-everything-you-need-to-know-before-you-go/'],
   ['纜車票價','2026-27 四區共通 All Mountain 成人一日券：旺季 ¥13,500（12/24–2/28）、一般季 ¥12,600、早季／春季 ¥8,800、末季 ¥6,300（JPY，查證 2026-12-23）。','https://www.niseko.ne.jp/en/lift/'],
@@ -4733,7 +4782,7 @@ const TRAVEL_INFO={
 function travelInfoHtml(){
   const info=TRAVEL_INFO[CUR.key];if(!info)return '';
   const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  return '<h5>交通・票價・住宿（試點）</h5><div class="note">'+
+  return '<h5>交通・票價・住宿</h5><div class="note">'+
     info.rows.map(r=>'<b>'+e(r[0])+'</b>：'+e(r[1])+
       ' <a href="'+e(r[2])+'" target="_blank" rel="noopener noreferrer">來源</a>').join('<br>')+
     '<br>數字為官方來源已驗證（查證 2026-12-23）；「推定適合」為建議、非官方宣稱；查不到者留空。</div>';
