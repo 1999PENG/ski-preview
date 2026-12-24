@@ -929,7 +929,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主離開房間即結束，網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-24 房主綁定 v27 · 242 項（真實感優化全場：天空遠山、森林層次、雪面與試滑雪花；交通／票價／住宿日本 105 項全數＋韓國 13 座，在雪道清單面板上方；含 v22 安全修正。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-24 房主綁定 v28 · 242 項（交通／票價／住宿 242 項全數，在雪道清單面板上方；含 v27 真實感優化與 v22 安全修正。看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -4731,10 +4731,507 @@ function bldgSubText(){const vis=ALL_BLDGS.filter(b=>!b.dupHidden);
     (CALIB.genVol?'＋生成量體 '+CALIB.genVol+' 棟':'')+
     ' · 高度皆估計 · 外觀細節生成示意 · 點選定位，點地圖建築看裡面有什麼'}
 
-/* 交通／票價／住宿 v26（2026-12-23 查證）：日本 105 項全數＋韓國 13 座，
+/* 交通／票價／住宿 v28（2026-12-24 查證）：242 項全數（日本 105＋韓國 13＋中國 40＋加拿大 13＋美國 31＋歐洲 40），
    數字附官方來源連結；「適合」為依官方區域描述之推定建議，
    查不到官方寫法者明寫留空，不以第三方湊數；不含即時房價。 */
 const TRAVEL_INFO={
+jikepulin:{rows:[
+  ['交通','飛布爾津喀納斯機場或阿勒泰雪都機場後包車／拼車前往禾木；火車至北屯站或阿勒泰站再轉線路車或包車，阿勒泰市至禾木中巴約 5–8 小時。禾木村至雪場有擺渡中巴，約每小時一班。','https://mp.weixin.qq.com/s/ZINWPezPiB7hdlyMlmHKYQ'],
+  ['纜車票價','2026-27 成人全天自帶板：中高級雪道平日與週末同價人民幣 399 元、節假日 499 元；初級魔毯區 280 元、節假日 380 元。阿爾泰旅遊發展集團公布價目，烏魯木齊本地寶轉載，未在雪場官網逐項核對。','https://news.qq.com/rain/a/20261004A09VTX00'],
+  ['住宿區域','雪場內喀納斯禾木假日度假酒店與雪場直連、可滑進滑出；多數人住禾木村老村／新村民宿，搭擺渡車往返雪場。不含即時房價。','https://www.ihg.com/holidayinnresorts/hotels/cn/zh/xinjiang/bavxc/hoteldetail']]},
+ keketuohai:{rows:[
+  ['交通','最近機場富蘊可可托海機場，烏魯木齊直飛約 1 小時 20 分，雪季有機場直達雪場班車；火車至富蘊站再轉公路接駁至可可托海鎮與雪場，也可飛阿勒泰機場再轉車。','https://www.thepaper.cn/newsDetail_forward_34590152'],
+  ['纜車票價','2026-27 成人全天自帶板，平日與週末同價：中高級區優享期（2026/11/1–12/22、2027/1/4–2/4）人民幣 360 元、黃金季（10 月、2027/2/12 至雪季末）440 元、節假日（2026/12/23–2027/1/3、2027/2/5–2/11）470 元；初級魔毯區依序 260／360／370 元。阿爾泰旅遊發展集團公布價目，烏魯木齊本地寶轉載。','https://news.qq.com/rain/a/20261004A09VTX00'],
+  ['住宿區域','度假區內西街 48 號、芳華・可可可滑進滑出；可可托海鎮芳華・故事里等住宿有往返雪場免費直通大巴。不含即時房價。','https://www.thepaper.cn/newsDetail_forward_29982961']]},
+ jiangjunshan:{rows:[
+  ['交通','雪場就在阿勒泰市區，飛阿勒泰雪都機場或火車至阿勒泰站後進市區，轉雪場專線公交：解放路商圈出發經泊客陽光、山麓、泰熙等酒店至雪場入口，每半小時一班、票價 2 元，運行至夜場結束。','http://www.altxw.com/tj/202511/t20251125_31721468.html'],
+  ['纜車票價','2026-27 成人日場全天自帶板：全山通滑平日人民幣 310 元、週末 360 元、節假日 460 元；初級區平日 260 元、週末 310 元、節假日 410 元。阿爾泰旅遊發展集團公布價目，烏魯木齊本地寶轉載。','https://news.qq.com/rain/a/20261004A09VTX00'],
+  ['住宿區域','住阿勒泰市區，雪場專線沿途泊客陽光酒店、山麓酒店、泰熙酒店等可直接搭專線到雪場入口。不含即時房價。','http://www.altxw.com/tj/202511/t20251125_31721468.html']]},
+ 'tianshan-tianchi':{rows:[
+  ['交通','雪場在阜康市天山天池景區，距烏魯木齊市約 90 公里；2026-27 雪季烏魯木齊、昌吉設免費雪場直通車，須提前預約，阜康亦有發車點。','http://cjxww.cn/new/cjwnews/cjwplay/202612/t20261207_37536621.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季，查證日 2026-12-24）。','http://www.cjxww.cn/new/cjwnews/cjwcnNews/202611/t20261110_37156349.html'],
+  ['住宿區域','雪場配套客房、運動員公寓與戶外運動俱樂部，可容納約 400 人住宿；也可住阜康市區或烏魯木齊當日往返。不含即時房價。','http://cjxww.cn/new/cjwnews/cjwplay/202612/t20261207_37536621.html']]},
+ 'silk-road-xinjiang':{rows:[
+  ['交通','雪場在烏魯木齊縣水西溝鎮，距烏魯木齊市區約 38 公里、車程約 1 小時；烏魯木齊天山國際機場有滑雪快線直達度假區，市區另有多點直通車。','https://mp.weixin.qq.com/s/0QfyHr-QbwTubs_kP5GJ7g'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季正式全天票價未公布；2026/12/12–12/17 試滑票人民幣 158 元含雪板，查證日 2026-12-24）。','https://www.xjmty.com/sh/2026/12-11/nav-42-V1Q8G3ek.html'],
+  ['住宿區域','度假區內有山頂艾文文化酒店、中華文化酒店及房車酒店等配套住宿；也可住烏魯木齊市區當日往返。不含即時房價。','https://wlt.xinjiang.gov.cn/wlt/5sjhxc/202506/9d14f10ff11c46a1b261adaa791ae3f5.shtml']]},
+ 'qinggeli-langshan':{rows:[
+  ['交通','雪場在青河縣青格里狼山景區，距青河縣城約 12 公里；飛富蘊可可托海機場後轉車，青河曾開可可托海機場、可可托海雪場至青格里狼山車輛專線，班次以當季公告為準；也可由阿勒泰市包車前往。','http://www.altxw.com/tj/202411/t20241120_25095719.html'],
+  ['纜車票價','2026-27 成人全天自帶板：B 區平日人民幣 258 元、週末 300 元、節假日 350 元；A 區中級道 180／200／240 元、A 區初級道 140／160／200 元。阿爾泰旅遊發展集團公布價目，烏魯木齊本地寶轉載。','https://news.qq.com/rain/a/20261004A09VTX00'],
+  ['住宿區域','住青河縣城酒店民宿或雪場周邊民宿，縣城距雪場約 12 公里，雪季住宿資訊見青河縣政府住宿頁。不含即時房價。','https://xjqh.gov.cn/zjqh/003007/003007002/secondpage.html']]},
+ beidahu:{rows:[
+  ['交通','距吉林市區 53 公里、長春龍嘉機場約 126 公里；雪季 T979 路機場巴士由龍嘉機場 T1／T2 直達北大湖，進度假區停靠山湖居、假日酒店等站；高鐵至吉林站再轉接駁巴士或包車約 1 小時。','https://jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261117_3686608.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季，查證日 2026-12-24）。','https://www.beidahu.com/'],
+  ['住宿區域','度假區內吉林北大湖假日酒店、山湖居／雪湖居／樂湖居、北美時光、星空營等酒店，部分可滑進滑出，區內有免費擺渡巴士。不含即時房價。','https://www.beidahu.com/hotel.html']]},
+ songhuahu:{rows:[
+  ['交通','中旅松花湖度假區距吉林主城區 15 公里、長春龍嘉機場 86 公里；雪季龍嘉機場與吉林站均開冰雪直通車，吉林站西廣場 313 路，停靠青山公寓、瞻雲酒店、王子酒店等站。','https://jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261116_3686321.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季，查證日 2026-12-24）。','https://www.ctg.cn/article/20181'],
+  ['住宿區域','度假區內西武王子大飯店、瞻雲 Salomon 酒店、VSKI 青山公寓等自營酒店與公寓、民宿。不含即時房價。','https://www.ctg.cn/article/19415']]},
+ 'changbaishan-wanda':{rows:[
+  ['交通','長白山機場距度假區約 18 公里，官網提供免費機場往返巴士直達度假區酒店；高鐵至長白山西站約 18 公里，或白河站／長白山站下車轉出租車或景區直通車約 90 公里、1.5 小時。','https://www.wandaresorts.com/cn/route/resort.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季多為住滑套餐含票，單獨成人全天票公開數字未查得，查證日 2026-12-24）。','https://www.wandaresorts.com/cn/snow/'],
+  ['住宿區域','度假區內柏悅、凱悅、喜來登、威斯汀、萬達錦華、錦華套房、智選假日、萬達悅華等約 10 家酒店，多數套餐含滑雪權益。不含即時房價。','https://www.wandaresorts.com/cn/snow/']]},
+ 'wanfeng-tonghua':{rows:[
+  ['交通','度假區距通化三源浦機場約 43 公里、通化市區約 4 公里；瀋白高鐵通化站至雪場約 20 分鐘，雪季機場與高鐵站至度假區有專線或中轉接駁。','https://www.tonghua.gov.cn/zwgk/thlb/thdt/202512/t20251202_757456.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季，查證日 2026-12-24）。','http://www.wanfengtonghuaski.com/nd.jsp?id=16'],
+  ['住宿區域','度假區內五洲皇冠酒店步行至山地運動服務中心約 5 分鐘，另有萬峰假日酒店、觀山公寓。不含即時房價。','http://www.wanfengtonghuaski.com/nd.jsp?id=13']]},
+ 'changbaishan-huamei':{rows:[
+  ['交通','飛長白山機場或高鐵至長白山西站，撫松縣開長白山西站至華美勝地定制旅遊專線，約每半小時至一小時一班；度假區酒店另有機場與高鐵站接送服務，須提前預約。','https://jtyst.jl.gov.cn/ygj/jtyw_5912/202511/t20251127_9361407.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季，查證日 2026-12-24）。','http://jlrbszb.dajilin.com/pc/paper/c/202412/22/content_1003411.html'],
+  ['住宿區域','度假區內長白山瑞士酒店度假村、原鄉民俗酒店、松果里度假俱樂部及 Club Med 長白山度假村等，區內有擺渡車。不含即時房價。','http://jlrbszb.dajilin.com/pc/paper/c/202412/22/content_1003411.html']]},
+ tiandingshan:{rows:[
+  ['交通','距長春市區約 15 分鐘車程、長春站 20 公里、長春龍嘉國際機場 15 公里；雪季 666 路冰雪直通車由霧開河大街地鐵站經冰雪新天地至天定山，間隔約 20–30 分鐘。','https://www.thepaper.cn/newsDetail_forward_32052410'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季，查證日 2026-12-24）。','http://www.j-j-w-t.com/resort/18.html'],
+  ['住宿區域','天定山民宿距雪場約 3 分鐘車程，89 棟獨立院落；也可住長春市區當日往返。不含即時房價。','http://www.j-j-w-t.com/resort/18.html']]},
+ yabuli:{rows:[
+  ['交通','哈爾濱站／哈爾濱西站乘動車至亞布力西站約 1 小時 10 分，出站轉公交約 5 元或打車至陽光度假村、新體委等雪場，公交運行約 7:30–16:40；飛哈爾濱太平機場或牡丹江海浪機場再轉高鐵。','https://www.hlj.gov.cn/hlj/c111004b/202502/c00_31807865.shtml'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季，查證日 2026-12-24）。','http://www.yabuliski.com/secret/118.html'],
+  ['住宿區域','度假區內 Club Med 亞布力度假村一價全包含滑雪通行證，2026-27 雪季住客可預約哈爾濱太平機場／亞布力西站免費接送；另有陽光度假村、雅旺斯等酒店。不含即時房價。','https://www.clubmed.com.cn/r/%E9%BB%91%E9%BE%99%E6%B1%9F-%E4%BA%9A%E5%B8%83%E5%8A%9B/w']]},
+ 'shengjie-yaolanshan':{rows:[
+  ['交通','雪場在寶清縣小城子鎮梨樹林場一帶，距寶清縣城約 17 公里；寶清縣距雙鴨山高鐵站約 110 公里，下高鐵後轉公路客運、包車或自駕前往，公開接駁班次未查得，出發前先向雪場確認。','https://hlbaoqing.gov.cn/bq/1233/yxbq2026.shtml'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（2026-27 雪季已於 2026/12/5 開板，票價公開數字未查得，查證日 2026-12-24）。','https://www.hljnews.cn/ljxw/content/2026-12/07/content_919778.html'],
+  ['住宿區域','寶清冰雪溫泉假日酒店在知青小鎮旁，距聖潔搖籃山滑雪景區不足 2 公里；也可住寶清縣城。不含即時房價。','http://www.shuangyashan.gov.cn/sys/d83a395e787241e0a02a9528a12ed5ea/202510/c07_236074.shtml']]},
+ maoershan:{rows:[
+  ['交通','距哈爾濱市區 90 公里；高鐵至帽兒山西站，出站打車約 10 分鐘，哈爾濱另有雪場直通車。','https://www.messki.cn/'],
+  ['纜車票價','官方票價未查得公開數字，留空待補（官網票務頁仍為 2025-26 雪季公示價並註明新雪季價格以現場與小程序公示為準，2026-27 數字未公布，查證日 2026-12-24）。','https://www.messki.cn/tickets/#lift'],
+  ['住宿區域','雪場綜合樓酒店 76 間客房；也可住哈爾濱市區當日往返。不含即時房價。','https://www.messki.cn/']]},
+ wanlong:{rows:[
+  ['交通','北京北站／清河站乘京張高鐵至太子城站或崇禮站（約 1 小時），出站至接駁中心乘雪場接駁車，萬龍居中兩站皆可下車，接駁約 15 分鐘；北京機場與北京南站雪季另有直達巴士。','https://news.qq.com/rain/a/20251107A052UW00'],
+  ['纜車票價','2026-27 成人自帶板 1 天門市價：平日人民幣 600 元、週末 700 元、假日（元旦、春節）850 元，分時段優惠價較低。崇禮滑雪旅遊接待中心轉載萬龍價目表，未在雪場官網逐項核對。','https://www.chonglihuaxue.com/info.asp?id=230'],
+  ['住宿區域','萬龍度假天堂六大酒店集群，龍宮酒店、雙龍酒店、國際公寓、盛龍公寓等，官方標示所有酒店滑進滑出。不含即時房價。','https://www.wlski.com/stay']]},
+ 'yunding-chongli':{rows:[
+  ['交通','北京北站／清河站乘京張高鐵至太子城站（約 1 小時），出站至接駁中心乘雲頂接駁車，班次與高鐵時刻匹配，約 5–10 分鐘到雪場。','https://news.qq.com/rain/a/20251107A052UW00'],
+  ['纜車票價','2026-27 成人自帶板 1 天門市價：平時人民幣 580 元、假日（元旦、春節）710 元，分時段優惠價依開板、爽滑、暢滑、樂滑季與節假日區分。崇禮滑雪旅遊接待中心轉載雲頂價目表，未在雪場官網逐項核對。','https://www.chonglihuaxue.com/info.asp?id=229'],
+  ['住宿區域','密苑雲頂大酒店及北翼／南翼公寓、密苑太子酒店等，酒店滑雪大廳與雪道相鄰。不含即時房價。','https://www.secretgardenresorts.com/jdcy/?lang=zh-cn']]},
+ thaiwoo:{rows:[
+  ['交通','北京北站／清河站乘京張高鐵至太子城站（約 1 小時），出站至接駁中心乘太舞免費接駁巴士至小鎮，約數分鐘車程。','https://news.qq.com/rain/a/20251107A052UW00'],
+  ['纜車票價','2026-27 成人自帶板 1 天門市價：平日人民幣 470 元、週末 590 元、假日（元旦、春節）790 元，分時段優惠價較低。崇禮滑雪旅遊接待中心轉載太舞價目表，未在雪場官網逐項核對。','https://www.chonglihuaxue.cn/info.asp?id=228'],
+  ['住宿區域','太舞小鎮內太舞酒店、威斯汀源宿、凱悅嘉軒、雪麓居溫泉酒店、帕思頓酒店、鷹巢國際青年酒店等。不含即時房價。','https://www.thaiwoo.com/hotel/olist']]},
+ fulong:{rows:[
+  ['交通','北京北站／清河站乘京張高鐵至崇禮站（約 1 小時），出站乘富龍免費接駁車直達雪場，約 5–10 分鐘；富龍在崇禮城區邊。','https://whly.hebei.gov.cn/c/2024-11-26/579003.html'],
+  ['纜車票價','2026-27 成人自帶板 1 天分時段門市價：2026/11 與 2027/3 平日人民幣 261 元、週末 320 元；12 月至 2 月主要旺季平日 525 元、週末 639 元；元旦、春節 764 元。崇禮滑雪旅遊接待中心轉載富龍價目表，未在雪場官網逐項核對。','https://www.chonglihuaxue.com/info.asp?id=227'],
+  ['住宿區域','富龍四季小鎮內富龍度假酒店、風鈴樂谷煥活酒店、晴山小築民宿、湯印溫泉假日酒店、湯印公寓。不含即時房價。','https://www.chonglihuaxue.cn/info.asp?id=217']]},
+ xueruyi:{rows:[
+  ['交通','北京北站／清河站乘京張高鐵至太子城站（約 1 小時），出站通道右側直行約 3 分鐘至接駁中心，乘雪如意接駁車約 15 分鐘到雪場。','https://xinwen.bjd.com.cn/content/s690de764e4b02424b0c2aa15.html'],
+  ['纜車票價','2026-27 成人全域票 1 天門市價（自帶板）：平日人民幣 550 元、週末 635 元、假日（元旦、春節）770 元，分時段優惠價較低。崇禮滑雪旅遊接待中心轉載雪如意價目表，未在雪場官網逐項核對。','https://www.chonglihuaxue.cn/info.asp?id=225'],
+  ['住宿區域','雪如意維景酒店、睿景酒店在雙奧場館群內，另有冬奧村度假公寓；酒店至雪場多需班車接送，非滑進滑出。不含即時房價。','https://xueruyi-zhangjiakou.metroparkhotels.cn/cn']]},
+'cuiyunshan-yinhe':{rows:[
+  ['交通','京張高鐵崇禮站出站即達度假區，配套免費接駁擺渡車；北京北站或清河站乘高鐵約1小時15分到崇禮站，自駕由首都環線G95崇禮北口出數百米入園。最近機場為張家口寧遠機場，需再轉地面交通。','http://www.zjkchina.com.cn/index.php?c=show&id=4226'],
+  ['纜車票價','2026-2027雪季自帶板全山1天票：2026年12月6日至12月31日及2027年1月4日至1月8日期間平日299元、週末369元（崇禮接待中心轉載翠雲山銀河價目表）。','https://www.chonglihuaxue.com/info.asp?id=226'],
+  ['住宿區域','度假區內有翠雲山皇冠假日度假酒店、智選假日酒店、雲臻金陵翠雲山酒店、星辰谷公寓，可滑進滑出；亦可住崇禮城區。不含即時房價。','https://www.chonglihuaxue.cn/info.asp?id=216']]},
+duolemeidi:{rows:[
+  ['交通','位於張家口崇禮四台嘴鄉喜鵲梁，距北京約226公里，自駕京藏高速轉張承高速崇禮南出口下，再行約15公里；高鐵到崇禮站或太子城站後需轉計程車或包車前往，無查得固定免費接駁。','https://s.visitbeijing.com.cn/attraction/119241'],
+  ['纜車票價','2026-2027雪季1天自帶板票分時段定價：2026年12月21日至2027年1月11日聖誕元旦期平日149元、週末189元；寒假期間平日199元、週末229元（崇禮接待中心轉載多樂美地價目表）。','https://www.chonglihuaxue.cn/info.asp?id=223'],
+  ['住宿區域','雪場內有沐蘭湯溫泉酒店、多樂美苑假日酒店，套餐含住宿滑雪；亦可住崇禮城區。不含即時房價。','https://www.chonglihuaxue.cn/info.asp?id=203']]},
+shixuechuan:{rows:[
+  ['交通','位於崇禮西灣子鎮四道溝村萬龍路，京張高鐵崇禮站出站乘小鎮免費大巴可達阿那亞崇禮小鎮；張家口寧遠機場曾開通至拾雪川等雪場免費接駁車（約93公里），班次以當季公告為準。','https://baike.baidu.com/item/%E6%8B%BE%E9%9B%AA%E5%B7%9D%E6%BB%91%E9%9B%AA%E5%9C%BA/69522280'],
+  ['纜車票價','2026-2027雪季自帶板全天票：2026年11月21日至2027年3月14日平日350元、週末420元、假日550元（崇禮接待中心轉載拾雪川價目表）。','https://www.chonglihuaxue.com/info.asp?id=224'],
+  ['住宿區域','阿那亞崇禮小鎮內有萬怡酒店（滑進滑出）、隱廬酒店、A.HOTEL；亦可住崇禮城區。不含即時房價。','https://www.chonglihuaxue.cn/info.asp?id=214']]},
+jinshanling:{rows:[
+  ['交通','位於承德滦平縣，緊鄰大廣高速滦平出口，距北京約165公里、京承轉大廣高速自駕約2小時；承德高鐵南站有10路公交快線直達雪場滑雪大廳，北京有宋家庄、芍藥居直通車（班次以當季公告為準）。','https://www.chengde.gov.cn/art/2024/1/2/art_360_978839.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://huaxue.me/zh/resorts/jinshanling'],
+  ['住宿區域','雪場自營酒店（約107間客房）及山腳長山峪鎮民宿，常見住滑套餐；亦可住滦平縣城。不含即時房價。','http://www.92chengde.com/m/view.php?aid=591']]},
+'guojia-gaoshan':{rows:[
+  ['交通','位於北京延慶張山營鎮西大庄科村延慶奧林匹克園區，京張高鐵延慶站有園區接駁車；北京國貿、劉家窯設直通雪場巴士專線，六里橋客運主樞紐每日一班直達園區；自駕導航延慶奧林匹克園區停車場。','https://www.beijing.gov.cn/renwen/zt/cjyjc/ldzn/xltj/202501/t20250117_3992095.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://huaxue.me/zh-hant/resorts/beijing-yanqing-olympic'],
+  ['住宿區域','園區內北京延慶冬奧村度假酒店（原冬奧村），有住滑套餐；亦可住延慶城區或張山營鎮民宿。不含即時房價。','https://xinwen.bjd.com.cn/content/s678e7df9e4b08edd28f41182.html']]},
+'nanshan-beijing':{rows:[
+  ['交通','位於北京密雲河南寨鎮聖水頭村，京承高速自駕約45分鐘；高鐵至密雲站轉雪場接駁車或計程車約10分鐘；三元橋、五道口、磁器口設滑雪直通巴士（需提前預訂）。','https://nanshanresort.com/hzns'],
+  ['纜車票價','2026-2027雪季自帶板1天票門市價平日280元、週末406元，官方公眾號提前一天預訂平日190元、週末330元（依南山官網價目表轉錄）。','https://www.nanshanresort.com/hxpjyd'],
+  ['住宿區域','雪場內雪頓木屋、挪威別墅；周邊聖水頭村及密雲城區民宿酒店，距密雲站約4公里。不含即時房價。','https://www.nanshanresort.com/zzns']]},
+yuyang:{rows:[
+  ['交通','位於北京平谷東高村鎮大旺務村，距市區約60公里，京平高速自駕約40至55分鐘；國貿、東直門、五道口、通州、惠新西街設直通班車，往返50元（需提前預訂）。','http://www.yuyangski.com.cn/index/skiservice/ser_show?id=2'],
+  ['纜車票價','北京旅遊網公布門市價：自帶雪具全天票（含日場夜場）平日278元、週末428元（來源頁未註明雪季年份，出行前請向雪場確認）。','https://s.visitbeijing.com.cn/attraction/117305'],
+  ['住宿區域','漁陽國際度假村內歐式山景木屋別墅及度假會所住宿；亦可住平谷城區酒店。不含即時房價。','https://s.visitbeijing.com.cn/hotel/101009925']]},
+huaibei:{rows:[
+  ['交通','位於北京懷柔懷北鎮河防口村，東直門乘916快至懷柔區中醫院站，原地換乘H58至九谷口站即到；自駕京承高速懷柔出口經雁栖湖約5公里。最近機場為北京首都國際機場。','https://www.beijing.gov.cn/renwen/zt/cjyjc/ldzn/xltj/202501/t20250117_3992095.html'],
+  ['纜車票價','北京旅遊網公布門市價：全天票含雪具平日220元、週末360元，自帶雪具6折，另門票20元（來源頁未註明雪季年份，出行前請向雪場確認）。','https://s.visitbeijing.com.cn/attraction/117309'],
+  ['住宿區域','雪場內芬蘭木屋別墅及綜合樓客房；周邊河防口村、雁栖湖一帶民宿農家院。不含即時房價。','https://www.huairouxing.com/scenic/hbhx/201309/121091.html']]},
+meilingu:{rows:[
+  ['交通','位於赤峰喀喇沁旗美林谷度假區，距赤峰市區約110公里，自駕約1小時30分（206省道經錦山、王爺府、旺業甸，或G45大廣高速美林出口）；赤峰站下車後租車包車最方便，無查得固定班車。北京方向京承轉赤承高速經茅荊壩隧道。','https://sight.qunar.com/2563665299'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://huaxue.me/zh/resorts/meilingu'],
+  ['住宿區域','美林谷度假區內酒店（如四季山酒店、美林谷大酒店）及小美林村民宿；亦可住喀喇沁旗錦山鎮或赤峰市區。不含即時房價。','https://www.alibtrip.com/travel-detail/661494346015?utm=%5C%22-pbqlonz%3B%2F%2F']]},
+jinlongshan:{rows:[
+  ['交通','扎蘭屯金龍山位於臥牛河鎮，距扎蘭屯市區西北約8公里，火車到扎蘭屯站後打車約25分鐘，市區三角地廣場曾設雪場班車；最近機場為扎蘭屯成吉思汗機場。','https://baike.baidu.com/item/%E9%87%91%E9%BE%99%E5%B1%B1%E6%BB%91%E9%9B%AA%E5%9C%BA/7846559'],
+  ['纜車票價','2025-2026雪季全天票平日299元、週末399元、節日499元（呼倫貝爾景區春節開放清單公布口徑）。','https://news.qq.com/rain/a/20260212A035VB00'],
+  ['住宿區域','金龍山休閒度假旅遊區內住宿及溫泉酒店；亦可住扎蘭屯市區，距雪場約8公里。不含即時房價。','https://news.qq.com/rain/a/20260212A035VB00']]},
+mazongshan:{rows:[
+  ['交通','位於呼和浩特賽罕區榆林鎮石門溝村，距市中心約30公里自駕約35至40分鐘；呼和浩特東站（火車東客站地下樞紐站）設公交專線直達雪場，途經壩堰機場站、馬鬃山民宿，票價10元，每日8時首班、17時雪場末班。','https://finance.sina.com.cn/jjxw/2026-11-22/doc-inizqmrn9057123.shtml'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://hu.bendibao.com/jingdian/mazongshanhuaxuechang/'],
+  ['住宿區域','度假區馬鬃山庭院酒店及37處院落式民宿，緊鄰雪場，專線停靠馬鬃山民宿；亦可住呼和浩特市區。不含即時房價。','https://feng.ifeng.com/c/8yGWSR7qbpJ']]},
+tianqiaogou:{rows:[
+  ['交通','位於丹東寬甸雙山子鎮天橋溝景區，距寬甸縣城約58至60公里車程約1小時，距丹東市區約141至159公里自駕約2至2.5小時；2026-2027雪季開通瀋陽、丹東至天橋溝滑雪旅遊直通車，班次以公告為準。','https://feng.ifeng.com/c/8yzSGPIuX0e'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','http://dd.bendibao.com/tour/2023125/6109.shtm'],
+  ['住宿區域','天橋溝景區內楓葉會館、楓葉飯店一帶住宿；亦可住寬甸縣城。不含即時房價。','https://www.hotelincn.com/683536']]},
+dongbeiya:{rows:[
+  ['交通','位於瀋陽沈北新區馬剛鄉瀋陽國家森林公園內，地鐵2號線至航空航天大學站換乘383路公交到瀋陽國家森林公園站；雪場設市區直通車（奧體中心、鐵西雲峰北街等站，需提前預約）；最近機場為瀋陽桃仙國際機場，高鐵瀋陽北站自駕約40分鐘。','https://www.ln.gov.cn/web/ywdt/tpxx/2025120209273731690/index.shtml'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://sy.bendibao.com/jingdian/dongbeiyahuaxuechang/'],
+  ['住宿區域','以瀋陽市區及沈北新區酒店為主，雪場周邊住宿較少，多為當日往返；可搭配周邊溫泉住宿。不含即時房價。','https://travelnews.qunar.com/ugc/shenyang-two-day-family-ski']]},
+gongchangling:{rows:[
+  ['交通','位於遼陽弓長嶺區湯河鎮紅花峪村，瀋陽至弓長嶺溫泉景區直通車2026年11月14日開通，人民廣場、瀋陽師範大學、瀋陽市骨科醫院三線始發，往返40元，可預約接駁至溫泉滑雪場；遼陽站前乘519路至滑雪場站。','https://epaper.lnd.com.cn/lnrbepaper/pc/con/202612/11/content_347304.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','http://epaper.lnd.com.cn/lnrbepaper/pc/con/202612/06/content_346693.html'],
+  ['住宿區域','湯河溫泉區酒店為主，如新碧湖酒店、嶺秀山湯泉谷文旅住宿、箱根溫泉藝術主題酒店，距雪場約5至9公里；弓長嶺區內亦有旅館民宿。不含即時房價。','https://hotels.ctrip.com/hotel/Liaoyang351/zone13000']]},
+'datong-wanlong-baidengshan':{rows:[
+  ['交通','位於大同雲州區周士莊鎮白登山森林公園，距市中心約15公里；雪場開通大同南站經綠地繽紛匯、大同古城方向接駁（班次以當季公告為準）；最近機場為大同雲岡機場，高鐵大同南站轉計程車或接駁。','http://epaper.dtnews.cn/dtwb/html/2025-12/30/content_52_277774.htm'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://huaxue.me/zh/resorts/datong-wanlong-baideng'],
+  ['住宿區域','以大同市區及古城、御東新區酒店為主，距雪場約15公里，多為當日往返。不含即時房價。','http://www.dt.gov.cn/dtszf/tzggnr/202611/b0ef6b091d6a436986f2903d12ad061e.shtml']]},
+aoshan:{rows:[
+  ['交通','位於寶雞太白縣咀頭鎮塘口村，距寶雞市64公里、西安市180公里、西安咸陽國際機場130公里；西安設雪場直通車（城南旅遊集散中心、音樂學院北門、電視塔等站，需提前預約），寶雞方向亦有直通車。','http://www.aoshanski.com/'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://huaxue.me/zh/resorts/taibai-aoshan'],
+  ['住宿區域','鰲山滑雪度假區內酒店及太白縣城住宿，有住滑套票；亦可住眉縣一帶。不含即時房價。','https://www.iwanshow.com/goods/1678.html']]},
+'xiling-xueshan':{rows:[
+  ['交通','位於成都大邑西嶺雪山滑雪場景區，距成都約95至110公里；成都茶店子客運站每日9時、9時30分直達滑雪場，大邑車站每日多班直達；自駕成溫邛高速大邑南出口經花水灣、西嶺鎮。最近機場為成都天府或雙流機場，需進市區轉乘。','https://www.xiling.cn/website/survey/traffic'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://www.xiling.cn/website/survey/dynamic/detail?id=1518'],
+  ['住宿區域','景區內映雪、楓葉、陽光、雪花、斯堪的納等酒店（需乘鴛鴦池索道上山），山下索道旁有奧萊星悅酒店；亦可住花水灣溫泉區或西嶺鎮民宿。不含即時房價。','https://www.xiling.cn/website/survey/stay']]},
+'jiudingshan-taiziling':{rows:[
+  ['交通','位於茂縣南新鎮九鼎山風景區青龍坪，距成都約160公里自駕約2.5小時直達雪場免換乘；成都設直通車（火車南站、文化宮等站，約3.5小時，需提前預訂）；川青鐵路茂縣站下車打車約30分鐘。','https://www.taiziling.com/'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','http://cd.bendibao.com/tour/2016119/82251.shtm'],
+  ['住宿區域','景區內鶴鳴莊假日酒店（雪具大廳樓上）及周邊民宿；亦可住茂縣縣城古羌城一帶。不含即時房價。','https://chengdu.cncn.com/hotel/74137489222']]},
+songding:{rows:[
+  ['交通','位於鄭州鞏義夾津口鎮公川村嵩北森林公園，鄭州至嵩頂滑雪場旅遊直通車約90分鐘直達（紫荊山、綠城廣場站，班次票價以當季公告為準）；自駕鄭少洛或連霍高速轉焦桐高速涉村出口經夾津口鎮。最近機場為鄭州新鄭國際機場。','https://wap.zzwb.cn/news/349060.html'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://gy.jiceng.zhengzhou.gov.cn/029002001/9954380.jhtml'],
+  ['住宿區域','以鞏義市區及夾津口鎮民宿為主，鄭州市區酒店亦可當日往返。不含即時房價。','https://m.zz.bendibao.com/jingdian/tanluzhesongdinghuaxuedujiaqu/']]},
+'lanzhou-longshan':{rows:[
+  ['交通','位於蘭州皋蘭縣什川鎮大奔頭山，距市中心約15至26公里，自駕沿雁白黃河大橋、鹽什公路約30分鐘；市內曾設免費直通車（盤旋路、雁白大橋地鐵站等站，需預約），505路公交至打磨溝站步行約2.3公里。最近機場為蘭州中川國際機場，需進市區轉乘。','http://lz.bendibao.com/tour/2019126/44481.shtm'],
+  ['纜車票價','官方票價未查得公開數字，留空待補','https://huaxue.me/zh-hant/resorts/lanzhou-longshan'],
+  ['住宿區域','以蘭州市區酒店為主，雪場周邊什川鎮民宿較少，多為當日往返。不含即時房價。','https://lz.bendibao.com/jingdian/lanzhoulongshanguojihuaxuechang/']]},
+'whistler-mountain':{rows:[
+  ['交通','最近國際機場溫哥華YVR，接駁巴士至Whistler約2.5至3小時，溫哥華市區出發約1小時45分至2小時','https://www.whistler.com/getting-here/road/shuttle/'],
+  ['纜車票價','成人一日券CAD依日期浮動、官網查價，提前線上購買較便宜；與Blackcomb共用Whistler Blackcomb票券與通行證，Epic Pass適用','https://www.whistlerblackcomb.com/plan-your-trip/lift-access/season-passes'],
+  ['住宿區域','Whistler Village最方便，另有Creekside與Village North。不含即時房價。','https://www.whistlerblackcomb.com/plan-your-trip/stay/whistler-blackcomb-lodging.aspx']]},
+ 'blackcomb-mountain':{rows:[
+  ['交通','最近國際機場溫哥華YVR，接駁巴士至Whistler約2.5至3小時，溫哥華市區出發約1小時45分至2小時','https://www.whistler.com/getting-here/road/shuttle/'],
+  ['纜車票價','成人一日券CAD依日期浮動、官網查價，提前線上購買較便宜；與Whistler共用Whistler Blackcomb票券與通行證，Epic Pass適用','https://www.whistlerblackcomb.com/plan-your-trip/lift-access/season-passes'],
+  ['住宿區域','Upper Village位於Blackcomb山腳，另可住Whistler Village。不含即時房價。','https://www.whistlerblackcomb.com/plan-your-trip/stay/whistler-blackcomb-lodging.aspx']]},
+ revelstoke:{rows:[
+  ['交通','最近主要機場Kelowna YLW，車程約2.5小時，冬季有機場接駁至Revelstoke','https://www.revelstokemountainresort.com/discover/getting-here/getting-to-revelstoke/'],
+  ['纜車票價','2026-27成人19至64歲一日券CAD旺季229、淡季207，窗口價，稅另計；Ikon Pass適用（天數依通行證等級）','https://www.revelstokemountainresort.com/tickets-passes/winter-tickets/'],
+  ['住宿區域','雪場山腳ski-in/ski-out住宿，或Revelstoke市區。不含即時房價。','https://www.revelstokemountainresort.com/discover/lodging/stay/']]},
+ 'kicking-horse':{rows:[
+  ['交通','最近國際機場Calgary YYC，至Golden約3小時車程，雪場距Golden約14公里，有Calgary機場接駁','https://www.tourismgolden.com/winter-shuttle-bus-services'],
+  ['纜車票價','成人一日券CAD依日期與提前購買浮動、官網查價，提前14天以上線上最高省15%；Epic Pass有限天數適用','https://kickinghorseresort.com/purchase/lift-tickets/'],
+  ['住宿區域','山上lodge與公寓，或Golden鎮上。不含即時房價。','https://www.kickinghorselodging.com/']]},
+ fernie:{rows:[
+  ['交通','最近機場Cranbrook YXC車程約1.25小時，Calgary YYC約3至3.5小時，有機場接駁','https://skifernie.com/discover-fernie/getting-here-by-air/'],
+  ['纜車票價','成人一日券CAD依日期與提前購買浮動、官網查價，提前14天以上線上最高省15%；Epic Pass有限天數適用','https://skifernie.com/purchase/lift-tickets/'],
+  ['住宿區域','山上ski-in/ski-out住宿，或Fernie鎮上。不含即時房價。','https://tourismfernie.com/lodging-listings']]},
+ 'big-white':{rows:[
+  ['交通','最近機場Kelowna YLW，距Kelowna約56公里、車程約55分鐘，有機場接駁','https://www.bigwhite.com/stay/get-big-white'],
+  ['纜車票價','2026-27成人19至64歲全日券CAD線上價平日124、週末139、旺季189，窗口價159至239，稅與10元卡費另計','http://www.bigwhite.com/just-test-page'],
+  ['住宿區域','Village中心ski-in/ski-out公寓、飯店與度假屋。不含即時房價。','https://www.bigwhite.com/plan-your-trip/accommodations/buildings']]},
+ 'sun-peaks':{rows:[
+  ['交通','最近機場Kamloops YKA車程約45分鐘，Kelowna YLW約2小時45分，有機場接駁需預約','https://www.sunpeaksresort.com/explore/how-to-get-to-sun-peaks'],
+  ['纜車票價','2026-27成人19至64歲一日券CAD 209，線上提前購買最高省40%，稅另計，另需5元Mountain Card；Ikon Pass適用','https://www.sunpeaksresort.com/ski-ride/tickets-passes/compare-ticket-pass-options'],
+  ['住宿區域','步行村中心ski-in/ski-out飯店、公寓與度假屋。不含即時房價。','https://www.sunpeaksresort.com/places-to-stay']]},
+ 'red-mountain':{rows:[
+  ['交通','主要機場Spokane GEG車程約2.5小時，另有Trail YZZ與Castlegar YCG等鄰近小機場','https://www.redresort.com/getting-here/'],
+  ['纜車票價','成人一日券CAD依日期浮動、官網查價，線上購買每人每日省20元；Ikon Pass 7天、Ikon Base 5天（有封鎖日）','https://www.redresort.com/ikon-pass/'],
+  ['住宿區域','RED山邊公寓與小屋，或Rossland鎮上。不含即時房價。','https://www.redresort.com/lodging/']]},
+ cypress:{rows:[
+  ['交通','飛溫哥華YVR後經Lions Gate Bridge與Cypress Bowl Road上山，有Cypress Coach Lines接駁需線上預約','https://www.cypressmountain.com/getting-here'],
+  ['纜車票價','成人全日券CAD 119，線上提前購買價，稅另計；Ikon Pass適用','https://WWW.CYPRESSMOUNTAIN.COM/downhill-tickets'],
+  ['住宿區域','官方未列山上住宿，以溫哥華市區或北岸West Vancouver、North Vancouver為基地（住宿區域未查證）。不含即時房價。','https://www.cypressmountain.com/getting-here']]},
+ 'banff-sunshine':{rows:[
+  ['交通','最近國際機場Calgary YYC，雪場在Banff以西約8公里，Banff鎮與雪場間有免費接駁，需Banff國家公園通行證','https://www.skibanff.com/plan-stay/getting-here/getting-here'],
+  ['纜車票價','成人18歲以上一日券CAD窗口價淡季175、一般185、旺季195，另加GST，依日期分級；Ikon Pass以SkiBig3合計天數適用','https://www.skibanff.com/tickets-passes/lift-tickets/lift-tickets'],
+  ['住宿區域','山上Sunshine Mountain Lodge，或住Banff、Canmore搭接駁。不含即時房價。','https://www.skibanff.com/plan/lodging/sunshine-mountain-lodge-in-resort']]},
+ 'lake-louise':{rows:[
+  ['交通','最近國際機場Calgary YYC車程約2小時，距Banff約40分鐘，冬季有Banff與Lake Louise飯店接駁','https://www.skilouise.com/getting-here/'],
+  ['纜車票價','2026-27成人18至64歲全日券CAD 160起，依日期浮動、官網查價；Ikon Pass以SkiBig3合計天數適用','https://passes.skilouise.com/en/catalogue/category/winter-lift-tickets/winter-full-day-tickets_266/'],
+  ['住宿區域','雪場無山上住宿，住Lake Louise村或Banff。不含即時房價。','https://www.skilouise.com/faq/']]},
+ tremblant:{rows:[
+  ['交通','最近國際機場Montréal-Trudeau YUL車程約90分鐘，冬季有直達接駁需預約，鎮內有免費巴士','https://www.tremblant.ca/plan/getting-here'],
+  ['纜車票價','2026-27成人18至69歲一日券CAD淡季139起、一般156、旺季164至195，稅與royalty另計；Ikon Pass適用','https://www.tremblant.ca/plan/tickets-and-passes/winter-lift-tickets'],
+  ['住宿區域','山腳步行村為主，另有山邊與高爾夫球場側住宿。不含即時房價。','https://content.tremblant.ca/plan/hotels-condos/perks-lodging-tremblant']]},
+ 'le-massif':{rows:[
+  ['交通','最近機場Québec City YQB，距Québec City約60分鐘車程、Baie-Saint-Paul約20分鐘，有接駁與計程車','https://www.lemassif.com/en/the-mountain/winter/getting-here'],
+  ['纜車票價','成人18至69歲一日券CAD提前48小時線上價週一至週四129、週五與週日145、週六153、旺季160，稅另計；Ikon Pass適用','https://www.lemassif.com/en/tickets-passes/winter/lift-tickets'],
+  ['住宿區域','山腳Club Med與公寓、山頂小屋，或Baie-Saint-Paul鎮上。不含即時房價。','https://www.lemassif.com/en/accommodations-charlevoix']]},
+ vail:{rows:[
+  ['交通','最近機場Eagle County EGE約30英里，Denver DEN約119英里，有Epic Mountain Express接駁，鎮內巴士免費','https://www.vail.com/explore-the-resort/about-the-resort/getting-here'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價；Epic Pass適用，Epic Local天數與旺季受限','https://www.vail.com/plan-your-trip/lift-access/tickets.aspx'],
+  ['住宿區域','Vail Village與Lionshead為主，另有Golden Peak、East Vail、West Vail。不含即時房價。','https://www.vail.com/plan-your-trip/stay/vail-lodging']]},
+ 'beaver-creek':{rows:[
+  ['交通','最近機場Eagle County EGE，Denver DEN亦可搭Epic Mountain Express接駁，村間有免費Village Connect','https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價；Epic Pass適用，Epic Local天數與旺季受限','https://www.beavercreek.com/explore-the-resort/about-the-resort/beaver-creek-basecamp'],
+  ['住宿區域','Beaver Creek Village、Bachelor Gulch、Arrowhead，或Avon。不含即時房價。','https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here']]},
+ breckenridge:{rows:[
+  ['交通','主要機場Denver DEN，官網載自Denver約97英里，有Epic Mountain Express機場接駁，鎮內巴士免費','https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價；Epic Pass與Epic Local適用','https://www.breckenridge.com/explore-the-resort/about-the-resort/breck-basecamp.aspx'],
+  ['住宿區域','Breckenridge鎮上Main Street，或Peak 7、Peak 8、Peak 9山腳。不含即時房價。','https://www.breckenridge.com/travel-guide/perfect-winter-itinerary']]},
+ 'aspen-snowmass':{rows:[
+  ['交通','最近機場Aspen-Pitkin County ASE距Aspen市區約3英里，Eagle County EGE約70英里，免費RFTA巴士連接四山','https://www.aspensnowmass.com/discover/experiences/guides/your-first-visit'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價，一張票通四山；Ikon Pass四山合計7天，Ikon Base僅Snowmass 5天且有封鎖日','https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets'],
+  ['住宿區域','Aspen市區或Snowmass Village，Snowmass多為ski-in/ski-out。不含即時房價。','https://www.aspensnowmass.com/visit/lodging/properties/search']]},
+ telluride:{rows:[
+  ['交通','主要機場Montrose MTJ約65英里、車程約75分鐘，Telluride TEX約15分鐘，有機場接駁，免費纜車連接鎮上與Mountain Village','https://tellurideskiresort.com/travel/'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價；完整Epic Pass含7天，Epic Local不適用','https://tellurideskiresort.com/epic/'],
+  ['住宿區域','Telluride鎮上或Mountain Village，兩地以免費纜車連接。不含即時房價。','https://tellurideskiresort.com/stay/']]},
+ steamboat:{rows:[
+  ['交通','最近機場Yampa Valley Regional HDN，有共乘與私人接駁至Steamboat，Denver DEN亦有私人接駁，需提前預約','https://www.steamboat.com/plan-your-trip/getting-here-and-around/airport-shuttle'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價；Ikon Pass無限天數，Ikon Base最多5天且有封鎖日','https://www.steamboat.com/plan-your-trip/lift-tickets-ski-pass'],
+  ['住宿區域','雪場山腳base area，或Steamboat Springs市區。不含即時房價。','https://www.steamboat.com/plan-your-trip/pre-arrival-guide']]},
+ 'winter-park':{rows:[
+  ['交通','主要機場Denver DEN車程約90英里，有預約制機場接駁，冬季Amtrak Winter Park Express由Denver Union Station直達雪場','https://www.winterparkresort.com/plan-your-trip/getting-here'],
+  ['纜車票價','成人一日券USD 113起，依日期浮動、官網查價；Ikon Pass與Ikon Base適用','https://www.winterparkresort.com/plan-your-trip/deals-and-packages'],
+  ['住宿區域','雪場山腳村，或Winter Park鎮上與Fraser。不含即時房價。','https://www.winterparkresort.com/plan-your-trip/deals-and-packages']]},
+ copper:{rows:[
+  ['交通','距Denver DEN約100英里、Frisco以西7英里，有機場接駁，Summit Stage免費巴士連接Frisco等地','https://www.coppercolorado.com/copper-cup/plan-your-visit/transportation/airport/'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價，線上提前購買較窗口便宜；Ikon Pass適用','https://buy.coppercolorado.com/s/lift-tickets'],
+  ['住宿區域','Center Village、West Village、East Village三村，或Frisco、Silverthorne。不含即時房價。','https://www.coppercolorado.com/lodging-amenities/lodging-overview/']]},
+ 'park-city-side':{rows:[
+  ['交通','最近機場Salt Lake City SLC車程約35分鐘，有機場接駁至住宿，Park City免費巴士連接兩山腳','https://www.parkcitymountain.com/explore/winter-in-park-city.aspx'],
+  ['纜車票價','成人一日券USD依日期與提前購買浮動、官網查價；一張票通Park City Mountain Village與Canyons Village兩側，Epic Pass適用','https://www.parkcitymountain.com/explore/products'],
+  ['住宿區域','Park City Mountain Village、Canyons Village，或Park City Main Street老城區。不含即時房價。','https://www.parkcitymountain.com/explore/winter-in-park-city.aspx']]},
+'canyons-side':{rows:[
+  ['交通','最近機場為 Salt Lake City International Airport，官方稱約 35 分鐘車程；Park City 免費公車系統可到 Mountain Village 與 Canyons Village 兩座基地。','https://news.vailresorts.com/the-2026-27-guide-to-a-larger-than-life-winter-at-park-city-mountain'],
+  ['纜車票價','官方未公布固定成人一日價，查證日留空；採依日期浮動的動態定價，提前線上購票較便宜。Epic Pass 適用。','https://www.parkcitymountain.com/explore/products'],
+  ['住宿區域','Canyons Village 雪進雪出住宿與 Grand Summit Hotel 最方便；也可住 Mountain Village 或 Old Town，再搭免費公車。不含即時房價。','https://news.vailresorts.com/the-2026-27-guide-to-a-larger-than-life-winter-at-park-city-mountain']]},
+ 'deer-valley':{rows:[
+  ['交通','距 Salt Lake City International Airport 38 英里，官方稱約 38 至 45 分鐘車程；Park City 有免費交通，住宿客人另有市區與度假村接送。','https://www.deervalley.com/plan-your-trip/getting-here'],
+  ['纜車票價','滑雪專用，單板禁止。一般成人一日價官方未公布固定值，查證日留空；單日票須預購且每日限量，價格依日期在官方訂票日曆顯示。成人為 13 至 64 歲，Ikon Pass 適用且須預約。','https://www.deervalley.com/plan-your-trip/tickets-and-passes/lift-tickets'],
+  ['住宿區域','Snow Park、Silver Lake、Empire 與 Montage 一帶為山邊住宿區，也可住 Park City 市區再搭免費交通。不含即時房價。','https://www.deervalley.com/plan-your-trip/getting-here']]},
+ snowbird:{rows:[
+  ['交通','位於 Little Cottonwood Canyon 的 SR-210 上行 6 英里，官方稱距鹽湖城市中心約 45 分鐘；可搭 UTA Ski Bus、Cottonwood Connect 或機場接送，雪天須注意 Traction Law 與峽谷封路。','https://www.snowbird.com/the-mountain/visitors-guide/getting-here/'],
+  ['纜車票價','成人全日票依日期浮動，官方日曆範例約 215 至 239 美元，提前 2 週以上購買較便宜。Ikon Pass 適用。','https://pass.snowbird.com/l/lift-access/c/full-day-winter-lift-ticket'],
+  ['住宿區域','Snowbird Village 山邊住宿最方便，包括 The Cliff Lodge、The Lodge at Snowbird、The Inn 與 Iron Blosam。不含即時房價。','https://www.snowbird.com/lodging-amenities/lodging/lodging-overview/']]},
+ alta:{rows:[
+  ['交通','距 Salt Lake City International Airport 32 英里、鹽湖城市中心 26 英里、Park City 42 英里；機場與 Park City 有私人接駁，也可搭 UTA Ski Bus，住宿客人多不需租車。','https://www.alta.com/first-time-skiing-alta'],
+  ['纜車票價','滑雪專用，單板禁止。2026-27 成人全日窗台價非尖峰 203 美元、尖峰 224 美元，提前線上購買可較便宜。Ikon Pass 適用，Ikon Base Pass 不適用 Alta。','https://www.alta.com/tickets-and-passes'],
+  ['住宿區域','Town of Alta 雪進雪出山莊最方便，如 Alta Lodge、Rustler Lodge、Goldminers Daughter 與 Snowpine；也可住 Snowbird 或峽谷口。不含即時房價。','https://www.alta.com/lodging/alta-lodge']]},
+ 'jackson-hole':{rows:[
+  ['交通','Jackson Hole Airport 距 Jackson 鎮約 15 分鐘、距度假村約 20 至 30 分鐘車程，可搭接駁或租車前往 Teton Village。','https://www.jacksonhole.com/first-timers-guide'],
+  ['纜車票價','2026-27 成人單日票 85 美元起，依日期與庫存浮動；成人為 19 至 64 歲。Ikon Pass 與 Mountain Collective 持有人須預約。','https://www.jacksonhole.com/lift-tickets'],
+  ['住宿區域','Teton Village 雪邊住宿最方便；Town of Jackson 選擇較多，需搭車或公車到 Teton Village。不含即時房價。','https://www.jacksonhole.com/lodging-packages']]},
+ 'big-sky':{rows:[
+  ['交通','Bozeman Yellowstone International Airport（BZN）以南約 1 小時車程；官方提醒共乘車不可靠，須預訂接駁或租車，鎮內 Skyline Bus 連 Town Center 與 Mountain Village。','https://www.bigskyresort.com/getting-here'],
+  ['纜車票價','纜車票 84 美元起，含 Lone Peak Tram，依日期浮動且越早買越便宜。Ikon Pass 適用。','https://www.bigskyresort.com/winter-tickets'],
+  ['住宿區域','Mountain Village 雪邊飯店與公寓最方便；Town Center 與 Meadow Village 餐飲購物較多，可搭 Skyline Bus，Madison Base 多為度假租賃。不含即時房價。','https://www.bigskyresort.com/lodging/hotels']]},
+ 'sun-valley-bald':{rows:[
+  ['交通','Friedman Memorial Airport（SUN，Hailey）距度假村約 25 分鐘；Sun Valley Resort 住宿客人有免費機場接送，須至少提前 48 小時預約，Mountain Rides 免費公車連 Sun Valley Village、Bald Mountain、Dollar Mountain 與 Ketchum。','https://www.sunvalley.com/lodging/get-ready-for-your-sun-valley-stay'],
+  ['纜車票價','一般成人一日價官方未公布固定值，查證日留空；Bald Mountain 票可滑 Bald 與 Dollar 兩座山。官方另列 Sun Valley Lodge 與 Inn 住宿客人在櫃台買成人票 139 美元，屬住宿客人折扣口徑，不是一般票價。Ikon Pass 適用。','https://www.sunvalley.com/tickets-passes/Lift-Tickets'],
+  ['住宿區域','Sun Valley Village 的 Lodge、Inn、公寓與小木屋，或 Ketchum 市區；Bald Mountain 基地為 River Run 與 Warm Springs。不含即時房價。','https://www.sunvalley.com/lodging/amenities-overview']]},
+ 'sun-valley-dollar':{rows:[
+  ['交通','Friedman Memorial Airport（SUN，Hailey）距度假村約 25 分鐘；Sun Valley Resort 住宿客人有免費機場接送，須至少提前 48 小時預約，Mountain Rides 免費公車連 Sun Valley Village、Dollar Mountain、Bald Mountain 與 Ketchum。','https://www.sunvalley.com/lodging/get-ready-for-your-sun-valley-stay'],
+  ['纜車票價','一般成人一日價官方未公布固定值，查證日留空；Dollar Mountain 票只可滑 Dollar，不可滑 Bald，Bald Mountain 票才涵蓋兩座山。官方另列住宿客人在 Lodge 與 Inn 櫃台買成人票 139 美元，屬住宿客人折扣口徑。Ikon Pass 適用。','https://www.sunvalley.com/tickets-passes/Lift-Tickets'],
+  ['住宿區域','Dollar Mountain 靠近 Sun Valley Village，住 Lodge、Inn 或村內公寓最方便，也可住 Ketchum 市區搭免費公車。不含即時房價。','https://www.sunvalley.com/lodging/amenities-overview']]},
+ mammoth:{rows:[
+  ['交通','Mammoth Yosemite Airport（MMH）距鎮約 15 至 20 分鐘，冬季有半私人包機；Bishop Airport（BIH）約 45 分鐘，United 連 SFO 與 DEN，鎮內免費公車連 Village 與三個基地。','https://www.mammothmountain.com/discover-mammoth/getting-around'],
+  ['纜車票價','官方成人單日窗台票比較基準為每張 149 至 269 美元，依日期浮動。Ikon Pass 無封鎖日，Ikon Base Pass 有封鎖日。','https://www.mammothmountain.com/plan-your-trip/deals-and-packages/quad-pack-winter'],
+  ['住宿區域','The Village at Mammoth、Canyon Lodge 周邊、Eagle Lodge 與 Juniper Springs、Main Lodge 對面 Mammoth Mountain Inn，或 Mammoth Lakes 鎮上。不含即時房價。','https://www.mammothmountain.com/plan-your-trip/mammoth-hotels/the-village-lodge']]},
+ 'palisades-olympic':{rows:[
+  ['交通','Reno-Tahoe International Airport（RNO）約 45 分鐘車程，官方無自營機場接駁，建議 North Lake Tahoe Express；TART 公車可到兩座山，兩基地間有免費接駁，Base to Base Gondola 約 16 分鐘。','https://www.palisadestahoe.com/plan-your-visit/travel-here/navigate-nlt-guide'],
+  ['纜車票價','單日票可進 Palisades 與 Alpine 兩座山，依日期與購買時機浮動，提前線上最多省 35%，當日窗台價最高；官方曾列季初特定日 99 美元起，未公布全季固定成人一日價。Ikon Pass 適用。','https://www.palisadestahoe.com/plan-your-visit/deals-and-packages/lift-ticket-deals'],
+  ['住宿區域','The Village at Palisades Tahoe 雪邊公寓式住宿可步行到纜車；也可住 Tahoe City 或 Truckee 再搭公車。不含即時房價。','https://www.palisadestahoe.com/plan-your-visit/lodging']]},
+ 'palisades-alpine':{rows:[
+  ['交通','Reno-Tahoe International Airport（RNO）約 45 分鐘車程，官方無自營機場接駁，建議 North Lake Tahoe Express；TART 公車可到兩座山，兩基地間有免費接駁，Base to Base Gondola 約 16 分鐘。','https://www.palisadestahoe.com/plan-your-visit/travel-here/navigate-nlt-guide'],
+  ['纜車票價','與 Olympic Valley 共用同一張單日票，可進 Palisades 與 Alpine 兩座山，依日期與購買時機浮動，提前線上最多省 35%；官方曾列季初特定日 99 美元起，未公布全季固定成人一日價。Ikon Pass 適用。','https://www.palisadestahoe.com/plan-your-visit/deals-and-packages/lift-ticket-deals'],
+  ['住宿區域','Alpine Meadows 一帶住宿較少，多住 Olympic Valley 的 Village，或 Tahoe City、Truckee，再搭免費接駁或 Base to Base Gondola。不含即時房價。','https://www.palisadestahoe.com/plan-your-visit/lodging']]},
+ heavenly:{rows:[
+  ['交通','主要經 South Lake Tahoe 與 Stateline 進入，Reno 一帶約 1 小時車程；Heavenly Village、California Lodge、Stagecoach、Boulder 四個入口間有免費接駁。','https://www.skiheavenly.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx'],
+  ['纜車票價','官方未公布固定成人一日價，查證日留空；採依日期浮動的動態定價，提前 7 天以上線上購票較便宜。Epic Pass 適用。','https://www.skiheavenly.com/explore/experience-heavenly'],
+  ['住宿區域','Heavenly Village 與 Stateline 靠 Gondola 最方便，也可住 South Lake Tahoe 湖畔或 California Lodge 周邊。不含即時房價。','https://www.skiheavenly.com/travel-guide/first-time-skiing-lake-tahoe.aspx']]},
+ northstar:{rows:[
+  ['交通','Reno-Tahoe International Airport（RNO）約 45 分鐘車程，有接駁與租車；Truckee 與 Lake Tahoe 岸邊約 15 分鐘車程。','https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx'],
+  ['纜車票價','官方未公布固定成人一日價，查證日留空；採依日期浮動的動態定價，提前線上購票較便宜。Epic Pass 適用。','https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx'],
+  ['住宿區域','Northstar Village 公寓、Timber Creek Lodge、半山 Ritz-Carlton，或 Truckee 市區。不含即時房價。','https://www.northstarcalifornia.com/travel-guide/lake-tahoe-family-ski-resorts.aspx']]},
+ 'mt-bachelor':{rows:[
+  ['交通','Redmond Municipal Airport（RDM）在 40 英里內；Bend 市中心距雪場 22 英里，Bend 與 Sunriver 到雪場約 30 分鐘，Cascades East Transit 從 Bend Park and Ride 每日接駁。','https://www.mtbachelor.com/the-mountain/getting-to-around-mt-bachelor/getting-here/driving/'],
+  ['纜車票價','成人單日全山票線上 74 至 199 美元，依日期浮動，線上比窗台省 25 美元。Ikon Pass 適用。','https://www.mtbachelor.com/fast-buy/'],
+  ['住宿區域','雪場本身主要為 RV 營地，一般住宿在 Bend 或 Sunriver，約 20 至 30 分鐘車程，部分飯店有免費雪場接駁。不含即時房價。','https://www.mtbachelor.com/amenities-groups/lodging/lodging-deals/']]},
+ crystal:{rows:[
+  ['交通','距 Seattle 約 105 分鐘、Tacoma 約 90 分鐘車程，經 Enumclaw、Greenwater 與 WA-410；週末與假日中午前停車須預約。','https://www.crystalmountainresort.com/discover-crystal/getting-here'],
+  ['纜車票價','一般成人全日票官方未公布固定區間，查證日留空；依日期浮動且越早買越便宜，每月第 2 與第 4 個週二另有 62 美元優惠票。Ikon Pass 適用。','https://www.crystalmountainresort.com/plan-your-trip/tickets-and-passes/day-tickets/winter-lift-tickets'],
+  ['住宿區域','Crystal 不自營住宿，基地有 Crystal Mountain Hotels、Silver Skis Chalet 與 Crystal Chalets；LOGE Alta Crystal 約 15 分鐘並有免費接駁，也可住 Enumclaw。不含即時房價。','https://www.crystalmountainresort.com/plan-your-trip/lodging']]},
+ 'stevens-pass':{rows:[
+  ['交通','距 Seattle 78 英里、Everett 65 英里，位於 US Highway 2 喀斯喀特山口；2026-27 週末與假日上午停車多須預約。','https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx'],
+  ['纜車票價','官方未公布固定成人一日價，查證日留空；採依日期浮動的動態定價，提前線上購票且票量有限。Epic Pass 適用。','https://www.stevenspass.com/explore/experience-stevens-pass.aspx'],
+  ['住宿區域','雪場無一般山上飯店住宿，官方合作住宿在 Skykomish Valley、Leavenworth 與 Snohomish County；Leavenworth 在雪場以東約 35 英里。不含即時房價。','https://www.stevenspass.com/explore-the-resort/during-your-stay/explore-lodging.aspx']]},
+ alyeska:{rows:[
+  ['交通','位於 Girdwood，Anchorage 以南 40 英里，主要機場為 Ted Stevens Anchorage International Airport，可租車或預訂接駁南下。','https://alyeskaresort.com/llms.txt'],
+  ['纜車票價','一般成人一日價官方票價表未擷取到固定值，查證日留空；官方稱價格可變，平日為週一至週四，另有假日價，全日票含夜滑。Ikon Pass 適用。','https://www.alyeskaresort.com/lift-tickets'],
+  ['住宿區域','The Hotel Alyeska 位於 Girdwood 雪場基地，鎮上另有小型住宿。不含即時房價。','https://alyeskaresort.com/llms.txt']]},
+ stowe:{rows:[
+  ['交通','Burlington International Airport（BTV）距 Stowe 約 40 英里、約 40 分鐘車程；Stowe Village 與 Mountain Road 有免費 Mountain Road Shuttle 到雪場。','https://www.stowe.com/explore-the-resort/about-the-resort/getting-here.aspx'],
+  ['纜車票價','官方未公布固定成人一日價，查證日留空；採依日期浮動的動態定價，須提前預訂且假日票量有限。Epic Pass 適用。','https://www.stowe.com/explore/experience-stowe.aspx'],
+  ['住宿區域','Spruce Peak 的 Lodge at Spruce Peak 為雪進雪出；Mountain Road 沿線旅館與 Stowe Village 市區住宿可搭免費接駁。不含即時房價。','https://www.stowe.com/plan-your-trip/stay/stowe-lodging.aspx']]},
+ killington:{rows:[
+  ['交通','Rutland Regional Airport（RUT）約 35 分鐘，Lebanon Municipal Airport（LEB）約 55 分鐘，Burlington（BTV）約 1 小時 45 分鐘，Albany（ALB）約 2 小時 15 分鐘；Amtrak 到 Rutland 後搭 The Bus。','https://killington.com/transportation-parking-and-shuttles'],
+  ['纜車票價','成人一日票依日期浮動，官方表列最高每日價 225 美元。Ikon Pass 適用。','https://killington.com/bring-a-friend-vouchers'],
+  ['住宿區域','Killington Grand Hotel 為山邊全服務飯店；Killington Road 沿線與周邊地區有公寓、旅館與民宿。不含即時房價。','https://killington.com/area-lodging']]},
+ sugarloaf:{rows:[
+  ['交通','Portland International Jetport（PWM）約 2.5 小時車程，Bangor International Airport（BGR）約 2 小時，Augusta State Airport 約 1.5 小時；Portland 與 Bangor 有當地接駁。','https://www.sugarloaf.com/experience/directions'],
+  ['纜車票價','成人一日票 63 美元起，依日期與提前購買浮動。Ikon Pass 與 Mountain Collective 適用。','https://www.sugarloaf.com/lift-tickets'],
+  ['住宿區域','Sugarloaf Village 的 Sugarloaf Mountain Hotel、Gondola Village、Mountainside 與 Snowbrook 等雪邊公寓，及 Carrabassett Valley 一帶。不含即時房價。','https://www.sugarloaf.com/lodging/vacation-rentals']]},
+ whiteface:{rows:[
+  ['交通','Plattsburgh International Airport（PBG）在 Lake Placid 以北約 1 小時；Albany（ALB）、Burlington（BTV）與 Montreal（YUL）機場距 Lake Placid 約 2 小時車程，Mountain Valley Shuttle 免費往返 Lake Placid、Wilmington 與 Whiteface。','https://www.lakeplacid.com/explore/getting-here'],
+  ['纜車票價','一般成人一日價官方未直接公布，查證日留空；官方 Frequent Skier Card 成人折扣票平日 67 美元、週末與假日 101 美元，屬折扣卡口徑，不是一般票價。屬 SKI3，未見 Epic 或 Ikon 適用資料。','https://whiteface.com/frequent-skier-cards/'],
+  ['住宿區域','Lake Placid 市區與湖畔住宿選擇最多，Wilmington 較近雪場；兩地都有免費 Mountain Valley Shuttle 到 Whiteface。不含即時房價。','https://whiteface.com/plan-your-visit/']]},
+ taos:{rows:[
+  ['交通','Taos Regional Airport 有 JSX 與 Contour 航班，住 The Blake 且搭該兩家航空可免費機場接駁；Albuquerque 距雪場 152 英里約 3 小時，Santa Fe 89 英里約 2 小時，Taos 無 Uber 與 Lyft，須租車或用當地交通。','https://www.skitaos.com/getting-here'],
+  ['纜車票價','2026-27 纜車票提前至少 72 小時線上買 75 美元起，依日期浮動，最多省 33%。Ikon Pass 適用。','https://www.skitaos.com/tickets'],
+  ['住宿區域','The Blake 與 The Blake Residences 在基地、距 Lift 1 僅數步；也可住 Taos 鎮上再開車上山。不含即時房價。','https://www.skitaos.com/stay']]},
+'val-thorens':{rows:[
+ ['交通','最近車站 Moûtiers-Salins-Brides-les-Bains，S63巴士約1小時15分上山；日內瓦機場約201公里、里昂與尚貝里機場亦有冬季接駁巴士，車程約2.5至3小時','https://www.valthorens.com/en/sejour/venir-a-val-thorens/comment-venir/'],
+ ['纜車票價','成人一日券 EUR 73.50（Val Thorens-Orelle，2026/12/19至2027/5/2）；聯滑 Les 3 Vallées 一日 EUR 84.20（旺季至2027/4/9）','https://www.valthorens.com/en/ski/forfaits/forfait-journee/'],
+ ['住宿區域','Val Thorens本村（2,300公尺，多為滑進滑出公寓與飯店）；山下較平價可住 Les Menuires 或 Saint-Martin-de-Belleville。不含即時房價。','https://www.valthorens.com/en/sejour/venir-a-val-thorens/comment-venir/']]},
+courchevel:{rows:[
+ ['交通','最近車站 Moûtiers，巴士或計程車約30至45分；日內瓦機場約179公里、里昂機場約176公里，車程約2至2.5小時，冬季有 Altibus 接駁','https://courchevel.com/en/nos-villages/'],
+ ['纜車票價','成人一日券 EUR 77（Courchevel Valley，旺季2026/12/19至2027/4/9）；聯滑 Les 3 Vallées 一日 EUR 84.20','https://www.skipasscourchevel.com/en/courchevel-skipass-prices'],
+ ['住宿區域','Courchevel 1850最熱鬧高檔；Moriond（1650）與 Village（1550）較親民；Le Praz與 La Tania較安靜傳統。不含即時房價。','https://courchevel.com/en/hebergements/']]},
+meribel:{rows:[
+ ['交通','最近車站 Moûtiers-Salins-Brides-les-Bains，巴士約30至50分；日內瓦與里昂機場車程約2小時，冬季有直達接駁','https://www.meribel.net/en/practical-information/access/'],
+ ['纜車票價','成人一日券 EUR 71.20（Méribel Valley，旺季2026/12/19至2027/4/2）；聯滑 Les 3 Vallées 一日 EUR 84.20（至2027/4/9）','https://www.skipassmeribelmottaret.com/en/meribel-skipass-prices'],
+ ['住宿區域','Méribel Centre最方便；Mottaret滑進滑出、近聯滑纜車；Méribel Village較安靜。不含即時房價。','https://www.meribel.net/en/winter-resort/']]},
+'val-disere':{rows:[
+ ['交通','最近車站 Bourg-Saint-Maurice，巴士約40分至 La Daille；日內瓦與里昂機場車程約3小時，冬季有直達巴士','https://www.valdisere.com/en/prepare-for-your-stay/how-do-i-get-there/'],
+ ['纜車票價','成人一日券 EUR 78（Tignes–Val d’Isère 聯滑區，舊稱 Espace Killy，2026/12/12至2027/4/23）；單區約 EUR 70','https://www.valdisere.com/en/prepare-for-your-stay/buy-my-skipass/'],
+ ['住宿區域','Val d’Isère 村中心最熱鬧；La Daille 近纜車與巴士站；Le Fornet 較安靜。不含即時房價。','https://www.valdisere.com/en/prepare-for-your-stay/how-do-i-get-there/']]},
+tignes:{rows:[
+ ['交通','最近車站 Bourg-Saint-Maurice，S83巴士約30至45分；日內瓦、里昂、格勒諾布爾機場有冬季接駁，車程約2.5至3小時','https://en.tignes.net/resort-guide/mobility/go-tignes/come-by-bus'],
+ ['纜車票價','成人一日券 EUR 78（Tignes–Val d’Isère 聯滑區，舊稱 Espace Killy，旺季2026/12/12至2027/4/23）；Tignes單區 EUR 70','https://www.valdisere.com/en/prepare-for-your-stay/buy-my-skipass/'],
+ ['住宿區域','Tignes Le Lac與 Val Claret 最方便近纜車；Tignes 1800較新；Les Brévières較低較安靜。不含即時房價。','https://en.tignes.net/resort-guide/mobility/go-tignes/come-by-train']]},
+'les-arcs':{rows:[
+ ['交通','最近車站 Bourg-Saint-Maurice，站旁纜索鐵路7分至 Arc 1600，再搭免費接駁至各村；日內瓦與里昂機場車程約2.5小時','https://www.lesarcs.com/en/getting-les-arcs'],
+ ['纜車票價','成人一日券 EUR 71（Les Arcs/Peisey-Vallandry Classic，旺季2026/12/19至2027/4/16）；聯滑 Paradiski（Essential）EUR 78','https://www.lesarcs-peiseyvallandry.com/en/forfaits_offre'],
+ ['住宿區域','Arc 1800最熱鬧；Arc 1950與 Arc 2000滑進滑出；Arc 1600近纜索鐵路；Peisey-Vallandry較傳統。不含即時房價。','https://www.lesarcs.com/en/getting-les-arcs']]},
+'la-plagne':{rows:[
+ ['交通','最近車站 Aime-la-Plagne，S71巴士約45分上高山村；日內瓦機場約149公里、車程約2.5小時，里昂機場有冬季接駁','https://en.la-plagne.com/discover/practical/how-to-get-there/getting-to-la-plagne'],
+ ['纜車票價','成人一日券 EUR 72（La Plagne，旺季2026/12/19至2027/4/16）；聯滑 Paradiski（加 Les Arcs）EUR 78','https://www.skipass-laplagne.com/en/public-prices'],
+ ['住宿區域','Plagne Centre與 Aime 2000最方便；Belle Plagne與 Plagne Bellecôte滑進滑出；Montchavin、Montalbert、Champagny較傳統低海拔。不含即時房價。','https://en.la-plagne.com/discover/practical/how-to-get-there/getting-to-la-plagne']]},
+chamonix:{rows:[
+ ['交通','日內瓦機場約88公里，接駁巴士約1小時15分；火車經 Saint-Gervais-les-Bains-Le Fayet 轉 Mont-Blanc Express 至 Chamonix，約2.5小時','https://en.chamonix.com/things-to-see-and-do/sports-and-outdoor/skiing-in-the-chamonix-mont-blanc-valley/list-of-ski-areas/domaine-skiable-brevent-flegere'],
+ ['纜車票價','成人一日券 EUR 76.50（Chamonix Le Pass，旺季2026/12/19至2027/4/9，含 Brévent-Flégère、Grands Montets、Balme）；Mont-Blanc Unlimited 約 EUR 104','https://en.chamonix.com/things-to-see-and-do/sports-and-outdoor/skiing-in-the-chamonix-mont-blanc-valley/list-of-ski-areas/domaine-skiable-brevent-flegere'],
+ ['住宿區域','Chamonix鎮中心最方便；Les Houches較安靜親民；Argentière近 Grands Montets。不含即時房價。','https://en.chamonix.com/things-to-see-and-do/sports-and-outdoor/skiing-in-the-chamonix-mont-blanc-valley/list-of-ski-areas/ski-area-balme-vallorcine']]},
+'alpe-dhuez':{rows:[
+ ['交通','最近車站 Grenoble，冬季直達巴士約1小時45分（或經 Bourg-d’Oisans 轉車）；Grenoble機場約100公里、約1.5小時，里昂機場約2至2.5小時','https://skipass.alpedhuez.com/en/winter/lift-pass/daily-ski-pass/'],
+ ['纜車票價','成人一日券 EUR 68（Espace Alpe d’Huez 主季，含 Alpe d’Huez、Oz、Vaujany、Auris、Villard-Reculas 等聯滑村）','https://skipass.alpedhuez.com/en/winter/lift-pass/daily-ski-pass/'],
+ ['住宿區域','Alpe d’Huez本村（Les Bergers、Grandes Rousses一帶）最方便；Oz-en-Oisans與 Vaujany較安靜、纜車上山。不含即時房價。','https://skipass.alpedhuez.com/en/winter/lift-pass/daily-ski-pass/']]},
+zermatt:{rows:[
+ ['交通','無車村：火車直達 Zermatt；蘇黎世機場火車約3.5小時、日內瓦機場約4小時；自駕停 Täsch 再搭接駁火車12分','https://zermatt.swiss/en/plan-book/arrival/train-stations'],
+ ['纜車票價','成人一日券動態定價 CHF 89起（Zermatt區）；旺季約 CHF 100；International（含義大利 Cervinia）CHF 104起、旺季約 CHF 116，Matterhorn Ski Paradise','https://www.matterhornparadise.ch/en/information/tickets-prices/ski-passes'],
+ ['住宿區域','Zermatt村內（Bahnhofstrasse與河邊一帶）步行至纜車；Winkelmatten較安靜；Täsch較平價但需搭接駁火車。不含即時房價。','https://zermatt.swiss/en/plan-book/arrival/train-stations']]},
+verbier:{rows:[
+ ['交通','火車至 Le Châble 再搭纜車上 Verbier；日內瓦機場火車約2.5至2小時40分、開車約1小時50分至2小時','https://verbier4vallees.ch/en/useful-information/getting-to-verbier'],
+ ['纜車票價','成人一日券 CHF 94（4 Vallées聯滑區，櫃檯價，2026/12/12至2027/4/18）；Verbier-La Tzoumaz單區 CHF 86，線上提早買較便宜','https://verbier4vallees.ch/en/useful-information/prices-winter'],
+ ['住宿區域','Verbier村中心與 Médran纜車一帶最方便；Le Châble在山下較平價、纜車上山；La Tzoumaz較安靜。不含即時房價。','https://verbier4vallees.ch/en/useful-information/getting-to-verbier']]},
+'crans-montana':{rows:[
+ ['交通','火車至 Sierre 再搭纜索鐵路13分上山；日內瓦機場火車至 Sierre 約2小時15分，蘇黎世約2小時40分至3小時','https://www.crans-montana.ch/en/funicular'],
+ ['纜車票價','成人一日券 CHF 94（櫃檯價，2026/27全季固定）；前一晚午夜前線上 CHF 79、當天線上 CHF 89','https://www.crans-montana.ch/en/?idcmt=Partenaire_news_47f7300bb9fdfc841926030553e98639'],
+ ['住宿區域','Crans與 Montana兩中心近纜車與商店；Aminona較安靜。不含即時房價。','https://www.crans-montana.ch/en/funicular']]},
+'st-moritz':{rows:[
+ ['交通','火車至 St. Moritz站（蘇黎世出發經 Chur 或 Landquart 轉 RhB，約3小時至3小時15分）；蘇黎世機場先搭火車進市區再轉乘','https://www.engadin.ch/en/snow-deal-shop/'],
+ ['纜車票價','成人一日券動態定價 Snow-Deal CHF 55起（Upper Engadin聯滑區，含 Corviglia、Corvatsch、Diavolezza等）；旺季實際價明顯較高，依日期與訂票時間，查無固定旺季價','https://www.engadin.ch/en/snow-deal-shop/'],
+ ['住宿區域','St. Moritz Dorf最熱鬧高檔；St. Moritz Bad較安靜近湖；Celerina與 Pontresina較親民、火車巴士可達。不含即時房價。','https://www.engadin.ch/en/snow-deal-shop/']]},
+'davos-klosters':{rows:[
+ ['交通','蘇黎世機場或市區火車經 Landquart 轉 RhB 至 Davos或 Klosters，約2.5小時；開車蘇黎世約2小時','https://www.davos.ch/en/information/guest-information/getting-there'],
+ ['纜車票價','成人一日券 CHF 94（Davos Klosters區域聯滑票，主季2026/12/18至2027/3/29，含 Parsenn、Jakobshorn、Rinerhorn、Pischa、Madrisa）；Parsenn+Jakobshorn單區 CHF 87','https://www.davosklostersmountains.ch/en/mountains/winter/rates-tickets/ski-regional-tickets'],
+ ['住宿區域','Davos Platz最熱鬧近 Jakobshorn；Davos Dorf近 Parsenn纜車；Klosters較安靜傳統。不含即時房價。','https://www.davos.ch/en/information/guest-information/getting-there']]},
+'grindelwald-wengen':{rows:[
+ ['交通','火車經 Interlaken Ost 轉 BOB：至 Grindelwald Terminal約29分、村站約36分；至 Wengen經 Lauterbrunnen轉齒軌火車約37分，Wengen無車村；蘇黎世機場火車約3小時','https://www.jungfrau.ch/en-gb/jungfrau-ski-region/buy-skipass/'],
+ ['纜車票價','成人一日券 CHF 83（Jungfrau Ski Region旺季2026/12/19至2027/1/3及2027/1/30至2/28，含 Grindelwald-Wengen、Grindelwald-First、Mürren-Schilthorn）；淡季 CHF 79','https://www.jungfrau.ch/en-gb/jungfrau-ski-region/buy-skipass/'],
+ ['住宿區域','Grindelwald村中心與 Terminal一帶最方便；Wengen無車、安靜近 Männlichen纜車；Lauterbrunnen較平價但需轉車。不含即時房價。','https://www.jungfrau.ch/en-gb/jungfrau-ski-region/buy-skipass/']]},
+'engelberg-titlis':{rows:[
+ ['交通','Lucerne火車直達 Engelberg約43至47分，站前免費巴士至 Titlis纜車站；蘇黎世火車經 Lucerne約1小時45分','https://www.titlis.ch/en/information/prices'],
+ ['纜車票價','成人一日券動態定價（Engelberg-Titlis，線上依日期與需求）；官方商店 CHF 51起，查無固定旺季櫃檯價，旺季實際價以官網選日為準','https://www.titlis.ch/en/information/prices'],
+ ['住宿區域','Engelberg村中心步行至車站與纜車接駁；Klostermatte一帶近初學區。不含即時房價。','https://www.titlis.ch/en/activities/skiing']]},
+'st-anton':{rows:[
+ ['交通','St. Anton am Arlberg火車站就在村內，Innsbruck火車約1小時至1小時10分、蘇黎世約2小時45分；Innsbruck機場開車約1小時至1小時15分','https://www.skiarlberg.at/en/tickets-season-times/prices-tickets-winter'],
+ ['纜車票價','成人一日券 EUR 85（Ski Arlberg聯滑區主季2026/12/19至2027/4/2，含 St. Anton、St. Christoph、Stuben、Lech、Zürs、Warth-Schröcken）；淡季 EUR 80.50','https://www.skiarlberg.at/en/tickets-season-times/prices-tickets-winter'],
+ ['住宿區域','St. Anton村中心近 Galzigbahn與車站最熱鬧；Nasserein較安靜近纜車；St. Christoph高海拔滑進滑出。不含即時房價。','https://www.skiarlberg.at/en/tickets-season-times/prices-tickets-winter']]},
+kitzbuhel:{rows:[
+ ['交通','Kitzbühel有三站，Hahnenkamm站緊鄰纜車；Salzburg機場約81公里、Innsbruck機場約96公里，開車約1.5小時，火車多經 Wörgl轉乘','https://www.kitzski.at/media/preise-26-27-hp-en.pdf'],
+ ['纜車票價','成人一日券 EUR 83（KitzSki聯滑區 Premium旺季2026/12/20至2027/3/13，含 Kitzbühel、Kirchberg、Jochberg、Mittersill等）；淡季 EUR 69至76','https://www.kitzski.at/media/preise-26-27-hp-en.pdf'],
+ ['住宿區域','Kitzbühel老城最熱鬧；Kirchberg較親民、纜車與巴士可達；近 Hahnenkamm纜車一帶最方便。不含即時房價。','https://www.kitzski.at/media/preise-26-27-hp-en.pdf']]},
+ischgl:{rows:[
+ ['交通','Innsbruck機場約100公里、開車約1小時20分；火車至 Landeck-Zams 再搭260巴士約53分至 Ischgl','https://www.ischgl.com/en/winter/operating-times-prices/skipass-prices-silvretta'],
+ ['纜車票價','成人一日券 EUR 83（Silvretta Arena Ischgl/Samnaun，2026/27；Silvretta票另含 Galtür、Kappl、See，VIP票限 Ischgl與 Mathon住宿客，演唱會日價格另計）','https://www.ischgl.com/en/winter/operating-times-prices/skipass-prices-silvretta'],
+ ['住宿區域','Ischgl村中心近三座纜車最熱鬧；Mathon較安靜平價、巴士可達。不含即時房價。','https://www.ischgl.com/en/winter/operating-times-prices/skipass-prices-silvretta']]},
+solden:{rows:[
+ ['交通','Innsbruck機場約83公里、開車約1小時15分；火車至 Ötztal站再搭巴士上 Ötztal谷至 Sölden','https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/winter'],
+ ['纜車票價','成人一日券 EUR 86.50（Sölden旺季櫃檯價）；主季 EUR 84.50、季初 EUR 81，線上提早買較便宜；3天以上自動為 Ötztal Super Ski Pass聯滑票','https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/winter'],
+ ['住宿區域','Sölden村中心近 Giggijoch與 Gaislachkogl纜車最熱鬧；Hochsölden滑進滑出；Zwieselstein較安靜。不含即時房價。','https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/winter']]},
+mayrhofen:{rows:[
+ ['交通','最近機場為Innsbruck，另可由Munich或Salzburg前往；火車到Jenbach後轉Zillertalbahn支線直達Mayrhofen站。','https://www.mayrhofen.at/en/pages/arrival-parking-and-barrier-free'],
+ ['纜車票價','2026/27成人一日券EUR 82，限Mayrhofen雪區；2天起自動為Zillertaler Superskipass，涵蓋全Zillertal四雪區含Hintertux，2天EUR 163.50。','https://www.mayrhofen.at/en/mountopolis/winter/ski-pass'],
+ ['住宿區域','以Mayrhofen市中心Penkenbahn與Ahornbahn山麓站周邊為主，鄰近Hippach較安靜，靠滑雪巴士連接。不含即時房價。','https://www.mayrhofen.at/en/pages/arrival-parking-and-barrier-free']]},
+obergurgl:{rows:[
+ ['交通','最近機場Innsbruck約100公里、開車約1.5小時；火車到Ötztal Bahnhof後轉320路巴士上Ötztal谷至Obergurgl。','https://www.oetztal.com/en/regions-villages/getting-here/shuttle-transfers-taxis/oetzi-taxi-foerg.i-d9eaadef-9827-4bd5-8aea-77fe527b1f66'],
+ ['纜車票價','2026/27動態定價，成人一日券起價淡季EUR 64、高季EUR 69.50、旺季EUR 75.50；1至2天限Gurgl，3天起為Ötztal Superskipass，涵蓋Gurgl、Sölden、Vent、Gries、Niederthai與Hochötz-Kühtai。','https://www.gurgl.com/en/activities/winter/skiing-snowboarding/ski-passes-prices/ski-pass-prices'],
+ ['住宿區域','分Obergurgl村與海拔更高的Hochgurgl兩區，兩者以纜車相連，多為滑進滑出飯店。不含即時房價。','https://www.oetztal.com/en/regions-villages/getting-here/shuttle-transfers-taxis/oetzi-taxi-foerg.i-d9eaadef-9827-4bd5-8aea-77fe527b1f66']]},
+saalbach:{rows:[
+ ['交通','最近機場Salzburg約90公里，有機場接駁直達住宿；火車到Zell am See或Maishofen-Saalbach後轉680路巴士，約33至40分鐘到Saalbach。','https://www.saalbach.com/en/service/arrival'],
+ ['纜車票價','2026/27 Ski ALPIN CARD成人一日券旺季EUR 82（2026-12-19至2027-03-12），季初季末EUR 74；涵蓋Skicircus Saalbach Hinterglemm Leogang Fieberbrunn、Zell am See Schmittenhöhe、Kaprun Kitzsteinhorn與Maiskogel。','https://www.saalbach.com/en/winter/skitickets/peak-season'],
+ ['住宿區域','分Saalbach與Hinterglemm兩村，皆在雪道與纜車站旁，Hinterglemm較集中熱鬧。不含即時房價。','https://www.saalbach.com/en/service/arrival']]},
+schladming:{rows:[
+ ['交通','最近機場Salzburg約90公里、約1.5小時；Schladming火車站步行約5分鐘到Planai West山麓站。','https://www.schladming-dachstein.at/en/info-and-service/arrival'],
+ ['纜車票價','2026/27成人一日券主季EUR 81.50、季初季末EUR 76，限Schladming-Dachstein本地雪區；2天起為Ski amadé全區券。','https://www.skiamade.com/en/ski-areas/schladming-dachstein'],
+ ['住宿區域','以Schladming鎮中心為主，Rohrmoos在Planai雪道旁，Ramsau am Dachstein較安靜、靠滑雪巴士連接。不含即時房價。','https://www.schladming-dachstein.at/en/info-and-service/arrival']]},
+cortina:{rows:[
+ ['交通','Cortina d’Ampezzo最近機場為Venice Marco Polo約162公里，有直達巴士；最近車站Calalzo di Cadore約35公里、Dobbiaco約31公里，均需轉巴士。','https://cortina.dolomiti.org/en/winter/info/'],
+ ['纜車票價','2026/27本地Cortina券成人一日旺季EUR 84、淡季EUR 76；Dolomiti Superski一日旺季EUR 89、淡季EUR 80，涵蓋12個雪區。','https://www.dolomitisuperski.com/en/plan-and-book/skipassandprices'],
+ ['住宿區域','以Cortina鎮中心Corso Italia周邊為主，各山麓站分散，靠滑雪巴士連Faloria與Socrepes、Tofane等區。不含即時房價。','https://cortina.dolomiti.org/en/winter/info/']]},
+'alta-badia':{rows:[
+ ['交通','最近車站Brunico/Bruneck距Alta Badia 30多公里，轉巴士進谷；最近機場Bolzano，另可由Verona、Venice或Treviso機場接駁。','https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility'],
+ ['纜車票價','2026/27 Dolomiti Superski成人一日旺季EUR 89、一般季EUR 80，涵蓋12個雪區，含Alta Badia與Sellaronda沿線。','https://www.altabadia.org/en/ski/slopes-of-the-dolomites/ski-pass-rates'],
+ ['住宿區域','主要村落為Corvara、Colfosco、San Cassiano、La Villa與Badia，Corvara與Colfosco最貼近Sellaronda纜車。不含即時房價。','https://www.altabadia.org/en/ski/slopes-of-the-dolomites/ski-pass-rates']]},
+'madonna-di-campiglio':{rows:[
+ ['交通','冬季Flyski Shuttle接駁Verona、Bergamo、Milano機場與Trento車站；Trento站距Madonna di Campiglio約70公里，轉巴士經Val Rendena進山。','https://www.campigliodolomiti.it/en/how-to-arrive/by-flyski-shuttle'],
+ ['纜車票價','2026/27 Skiarea券成人一日櫃檯價淡季EUR 75、高季EUR 87、極旺季EUR 89，線上動態定價且櫃檯價為上限；涵蓋Madonna di Campiglio、Pinzolo、Folgarida-Marilleva與Pejo。','https://www.campigliodolomiti.it/en/skiarea/inverno/skipass/skipass-skiarea'],
+ ['住宿區域','以Madonna di Campiglio鎮中心為主，Pinzolo與Folgarida-Marilleva在同一雪區兩端、住宿較平價。不含即時房價。','https://www.campigliodolomiti.it/en/plan/hotels-where-to-stay']]},
+'val-gardena':{rows:[
+ ['交通','最近機場Bolzano約40公里，另有Innsbruck、Verona等機場；火車到Bolzano後轉區域巴士或FRECCIALink直達Ortisei、Santa Cristina與Selva。','https://www.valgardena.it/en/holidays-dolomites/arrival/by-train/'],
+ ['纜車票價','2026/27本地Val Gardena/Alpe di Siusi成人一日旺季EUR 83、一般季EUR 75；完整Sellaronda需Dolomiti Superski一日旺季EUR 89、一般季EUR 80，涵蓋12個雪區。','https://www.dolomitisuperski.com/en/plan-and-book/skipassandprices'],
+ ['住宿區域','三村Ortisei、Santa Cristina、Selva di Val Gardena沿谷分布，Selva最貼近Sellaronda入口，Ortisei生活機能最全。不含即時房價。','https://www.valgardena.it/en/holidays-dolomites/arrival/by-train/']]},
+cervinia:{rows:[
+ ['交通','最近國際機場Turin-Caselle約118公里，另有Milan Malpensa約160公里；最近車站Châtillon/Saint-Vincent，轉巴士約28公里到Breuil-Cervinia。','https://www.lovevda.it/en/coming/by-plane/airport-transfers'],
+ ['纜車票價','2026/27成人一日義大利側Breuil-Cervinia加Valtournenche EUR 64，含瑞士Zermatt的國際券EUR 88，全季同一價；本地券另涵蓋Torgnon與Chamois。','https://drive.google.com/file/d/1mXQHehvBzR39FtN9t_5SFMKihn1bmam4/view?usp=sharing'],
+ ['住宿區域','以Breuil-Cervinia鎮中心與纜車站周邊為主，Valtournenche在山下較安靜、靠纜車上山。不含即時房價。','https://www.lovevda.it/en/coming/by-plane/airport-transfers']]},
+livigno:{rows:[
+ ['交通','義大利側最近車站Tirano，轉Perego巴士經Bormio到Livigno；瑞士側最近車站Zernez轉巴士。冬季Livigno Express接駁Milan與Bergamo機場，車程約4小時40分。','https://www.livigno.eu/en/arrive-by-train-bus-plane-taxi'],
+ ['纜車票價','2026/27成人一日促銷期EUR 51.50、一般期EUR 66、旺季EUR 74.50，一票涵蓋全Livigno含Mottolino與Carosello 3000兩側。','https://www.livigno.eu/en/skipass-online'],
+ ['住宿區域','住宿沿Livigno鎮中心長街分布，分Mottolino側與Carosello 3000側，鎮內免費巴士連接兩側山麓站。不含即時房價。','https://www.livigno.eu/en/arrive-by-train-bus-plane-taxi']]},
+'garmisch-partenkirchen':{rows:[
+ ['交通','Munich機場約123公里；Munich市區區域火車每小時一班直達Garmisch-Partenkirchen站，車站就在鎮中心，週末另有ICE直達班次。','https://www.gapa-tourismus.de/en/Service/Arrival%20-%20Visitor%20Guidance'],
+ ['纜車票價','2026/27 Garmisch-Classic成人一日櫃檯EUR 72、線上EUR 69；Zugspitze冰川雪區另售，一日櫃檯EUR 78、線上EUR 70.50，兩區不共用一日券。','https://zugspitze.de/prices'],
+ ['住宿區域','以Garmisch-Partenkirchen鎮中心與車站周邊為主，Grainau在Zugspitze纜車與齒軌站旁較安靜。不含即時房價。','https://www.gapa-tourismus.de/en/Service/Arrival%20-%20Visitor%20Guidance']]},
+oberstdorf:{rows:[
+ ['交通','Oberstdorf車站就在鎮中心，火車可由Munich、Augsburg、Ulm、Stuttgart直達或一轉；Memmingen機場有FlixBus直達Oberstdorf與Kleinwalsertal，住Kleinwalsertal者自Oberstdorf站轉Walserbus。','https://ski-ok.com/en/journey/'],
+ ['纜車票價','2026/27 Oberstdorf-Kleinwalsertal全區成人一日EUR 72.90，涵蓋德奧邊境全區48部纜車；Söllereck單區一日EUR 58.50。','https://www.ok-bergbahnen.com/en/ski-oberstdorf-kleinwalsertal/'],
+ ['住宿區域','Oberstdorf鎮中心生活機能全、近Nebelhorn纜車；Kleinwalsertal的Riezlern、Hirschegg、Mittelberg更貼近雪道。不含即時房價。','https://ski-ok.com/en/journey/']]},
+'baqueira-beret':{rows:[
+ ['交通','最近機場Lleida-Alguaire約160公里、車程約2小時，Toulouse約270公里、約2.5小時，Barcelona約410公里、約4小時；火車到Lleida後轉巴士經Vielha，或Toulouse直達巴士到Vielha再轉本地線。','https://www.baqueira.es/en/como-llegar-baqueira-bereting'],
+ ['纜車票價','2026/27成人一日BaqueiraTICKET EUR 74，記名BaqueiraPASS EUR 70，涵蓋Baqueira、Beret與Bonaigua全區。','https://www.baqueira.es/en/tarifas'],
+ ['住宿區域','雪場邊為Baqueira 1500、1700、1800與Val de Ruda，滑進滑出；Val d’Aran村落如Vielha、Salardú、Arties選擇多、需開車或巴士上山。不含即時房價。','https://reservas.baqueira.es/en/alojamientos-en-baqueira']]},
+'sierra-nevada':{rows:[
+ ['交通','由Granada沿A-395約31公里到Pradollano，Granada市區與機場需轉巴士或接駁上山；Pradollano區內有市區巴士連接住宿區與廣場纜車站。','https://sierranevada.es/en/invierno/the-station/parking/parking-covered-square-andalusia/'],
+ ['纜車票價','2026/27依日期定價，成人一日櫃檯價主要區間EUR 56至72，旺季EUR 72，含VAT與強制旅客保險；官方條款明載票價可為動態定價、以購票日曆為準。','https://centrocomercio.sierranevada.es/en/liftpasses-tickets'],
+ ['住宿區域','住宿集中在Pradollano，Plaza Andalucía廣場與纜車站周邊最方便，上層Los Peñones區靠市區巴士或Virgen de las Nieves纜椅進雪道。不含即時房價。','https://sierranevada.es/en/invierno/the-station/services/other-services/bus-urban-sierra-nevada/']]},
+grandvalira:{rows:[
+ ['交通','最近機場Andorra-La Seu d’Urgell約27公里，Toulouse約195公里、Barcelona約200公里，均有巴士到Andorra la Vella再轉本地巴士至各雪區；Barcelona機場直達巴士約3至3.5小時。','https://www.grandvalira.com/en/resort/how-to-arrive-park'],
+ ['纜車票價','2026/27官方動態定價，成人一日櫃檯參考EUR 72，聖誕至新年期間EUR 75，線上提前購買最高省15%，實際價格依日期變動；涵蓋Grandvalira全部七個相連雪區。','https://www.grandvalira.com/en/ski-pass/day'],
+ ['住宿區域','主要住宿村為Soldeu、El Tarter、Canillo、Encamp與Pas de la Casa，Grau Roig以雪場邊住宿為主；Soldeu與El Tarter最集中。不含即時房價。','https://www.grandvalira.com/en/resort/how-to-arrive-park']]},
+trysil:{rows:[
+ ['交通','最近機場Scandinavian Mountains Airport約40公里，預約接駁約40分鐘；Oslo機場與Oslo市區有Trysilekspressen巴士經Elverum直達Trysil山區，Trysil本身無火車站。','https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/travelling-here/'],
+ ['纜車票價','2026/27 SkiStar官方動態定價、無固定價表，成人一日範例約NOK 803，依日期與購票時點變動，提前線上購買較便宜。','https://www.skistar.com/en/winter/skipass/buy-skipass/lift-pass-trysil/'],
+ ['住宿區域','住宿分Turistsenteret與Høyfjellssenteret兩大山麓區及Fageråsen一帶，靠SkiStar滑雪巴士連接各雪區。不含即時房價。','https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/travelling-here/']]},
+are:{rows:[
+ ['交通','Åre火車站就在村中心，可由Stockholm搭火車直達；最近機場Åre Östersund約80公里，冬季接駁巴士約1小時，Trondheim機場約130公里。','https://www.skistar.com/en/ski-destinations/are/winter-in-are/travelling-here/'],
+ ['纜車票價','2026/27 SkiStar官方動態定價，成人一日全Åre目的地券範例SEK 715（聖誕週），Duved與Tegefjäll區域券範例SEK 495，依日期變動。','https://www.skistar.com/en/winter/skipass/buy-skipass/lift-pass-are/'],
+ ['住宿區域','以Åre By村中心與車站周邊最熱鬧，Björnen偏家庭，Duved與Tegefjäll較安靜、靠滑雪巴士與纜車連接主區。不含即時房價。','https://www.skistar.com/en/ski-destinations/are/winter-in-are/travelling-here/']]},
+levi:{rows:[
+ ['交通','最近機場Kittilä，車程約15分鐘，有機場巴士與接駁；火車可到Kolari或Rovaniemi再轉巴士到Levi。','https://www.levi.fi/en/info/general/arrival-at-levi/'],
+ ['纜車票價','2026/27成人（12至64歲）一日櫃檯EUR 60、線上EUR 58.80、提前14天線上EUR 57；本季起雪票含Ski Bus。','https://www.levi.fi/en/ski/'],
+ ['住宿區域','Levi中心在Front Slopes山麓Zero Point周邊最方便，South Point在南坡，Sirkka村與周邊小木屋區靠Ski Bus連接。不含即時房價。','https://www.levi.fi/en/ski/levi-ski-resort-services/ski-bus/']]},
+'kranjska-gora':{rows:[
+ ['交通','Ljubljana機場開車不到1小時，Klagenfurt機場約40分鐘；最近車站Jesenice約20公里，轉巴士約30分鐘到Kranjska Gora，另有Ljubljana直達巴士。','https://kranjska-gora.si/en/how-to-reach-us'],
+ ['纜車票價','2026/27成人一日EUR 50，涵蓋Kranjska Gora主雪區；Velika dolina另售一日EUR 36，只限該區三部纜車。','https://www.ski-kranjska-gora.com/storage/doc/202610/1-price-list-winter-26-27-ang.pdf'],
+ ['住宿區域','以Kranjska Gora鎮中心與雪道山麓為主，Podkoren村在雪區邊較安靜，冬季滑雪巴士連接Gozd Martuljek至Planica一線。不含即時房價。','https://kranjska-gora.si/en/how-to-reach-us']]},
+bansko:{rows:[
+ ['交通','最近機場Sofia，距Bansko約150公里，巴士或接駁約2.5至3小時；保加利亞主要城市均有定期巴士到Bansko。','https://www.banskoski.com/en/page/getting-there'],
+ ['纜車票價','2026/27成人一日EUR 62，自2026-12-21起適用，官方以EUR標示、含VAT與山岳保險；開季初期（12-19）曾為EUR 45。','https://www.banskoski.com/en/page/ceni'],
+ ['住宿區域','纜車站周邊飯店最方便上山，舊城區餐廳與傳統建築集中、步行至纜車站約10至15分鐘。不含即時房價。','https://www.banskoski.com/en/page/getting-there']]},
+
  sahoro:{rows:[
   ['交通','最近車站 JR 新得駅（特急おおぞら・とかち停車），住宿者限定免費送迎巴士約 15 分、須前日 17:00 前預約；帶廣市開車約 60 分、とかち帯広空港約 80 分、新千歲機場約 1 小時 50 分，冬季另有機場直行巴士（住宿者限定、付費）。','https://sahoro-resort.com/access'],
   ['纜車票價','2026-27 成人一日券 ¥9,300、兒童（4 歲–小學生）與 60 歲以上 ¥7,400；官網未分平假日或旺季。','https://sahoro-resort.com/winter/ski/price'],
@@ -5216,7 +5713,7 @@ function travelInfoHtml(){
   return '<h5>交通・票價・住宿</h5><div class="note">'+
     info.rows.map(r=>'<b>'+e(r[0])+'</b>：'+e(r[1])+
       ' <a href="'+e(r[2])+'" target="_blank" rel="noopener noreferrer">來源</a>').join('<br>')+
-    '<br>數字為官方來源已驗證（查證 2026-12-23）；「推定適合」為建議、非官方宣稱；查不到者留空。</div>';
+    '<br>數字為官方來源（查證 2026-12-23／24）；「推定適合」為建議、非官方宣稱；查不到者留空。</div>';
 }
 function renderSide(){const sideSt=side.scrollTop;side.innerHTML='<h2>雪道清單</h2><div class="sub">'+CUR.sideSub+'</div>'+travelInfoHtml()+
   ZONES.map(z=>'<h5>'+z[0]+'</h5>'+z[1].map(n=>
