@@ -716,8 +716,11 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
 #mpManage .mpOff{color:#b8860b;font-weight:800}
 #mpManage .mpKick{margin-left:auto;height:34px;padding:0 12px;border-radius:9px;
   border:1.5px solid #c62828;background:transparent;color:#c62828;font-weight:800}
-.mpMarker.offline{opacity:.55}
-.mpMarker.offline .mpName{border-style:dashed}
+.mpMarker.offline .mpP{opacity:.55}
+.mpMarker.offline .mpName{border-style:dashed;border-radius:12px;text-align:center;
+  background:rgba(10,20,35,.72);border-color:#ffd166}
+.mpMarker .mpOffTag{display:none;color:#ffd166;font-size:10.5px;font-weight:800}
+.mpMarker.offline .mpOffTag{display:block}
 #mpMarkers{position:absolute;inset:0;z-index:43;pointer-events:none;overflow:hidden}
 .mpMarker{position:absolute;left:0;top:0;width:0;height:0;display:none}
 .mpMarker .mpP{position:absolute;left:-12px;top:-12px;width:24px;height:24px;
@@ -939,7 +942,7 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-28 網狀互連 v31 · 242 項（房主只管建立／刪除／踢人，定位與對講機成員直連；鎖屏不斷房、解鎖自動連回。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-28 網狀互連 v32 · 242 項（房主只管建立／刪除／踢人，定位與對講機成員直連；鎖屏不斷房、解鎖自動連回。看不到這行就是舊版，請關掉頁面重開）。</p>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -9083,7 +9086,7 @@ function mpToast(t){const el=mpEl('mpToast');if(!el)return;
     MP._toastT2=setTimeout(()=>{el.hidden=true;
       el.classList.remove('fade')},480)},3000)}
 function mpIsOnline(m){return !!(m&&(m.me||(MP.conns[m.id]&&MP.conns[m.id].open&&
-  Date.now()-(m.lastSeen||0)<25000)))}
+  Date.now()-(m.lastSeen||0)<15000)))}
 function mpCount(){return MP.code?1+Object.keys(MP.members).length:0}
 function mpOnlineCount(){return MP.code?1+Object.values(MP.members)
   .filter(mpIsOnline).length:0}
@@ -9482,8 +9485,20 @@ function mpJoinDoor(){
     mpSetStatus('尚未連上房間 '+mpEsc(MP.code)+'，自動重試中（第 '+
       MP._joinTries+' 次）…成員若全員鎖屏，等有人解鎖就會連上，不用重打代碼。');
     mpJoinDoor()},4000)}
+function mpOfflineTick(){
+  if(!MP.code)return;
+  let anyOff=false,changed=false;
+  Object.values(MP.members).forEach(m=>{
+    if(mpIsOnline(m)){if(m._offNotified){m._offNotified=false;changed=true}}
+    else{anyOff=true;
+      if(!m._offNotified&&(m.lastSeen||m.t)){m._offNotified=true;changed=true;
+        mpNotifyOnce('off:'+m.id,m.name+' 暫時離線（鎖屏或斷網），解鎖後自動回來')}}});
+  if(anyOff||changed){mpRenderPanel(true);mpRenderManage();mpRenderCount();
+    /* 直接更新地圖名牌離線文字，不重繪整個 3D 畫面 */
+    if(typeof mpDrawMarkers==='function')mpDrawMarkers()}}
 function mpStartWatchdog(){
-  clearInterval(MP._watch);
+  clearInterval(MP._watch);clearInterval(MP._uiTick);
+  MP._uiTick=setInterval(mpOfflineTick,1000);
   MP._watch=setInterval(()=>{if(!MP.code)return;
     const p=MP.peer;
     if(!p||p.destroyed){MP.peer=null;mpMakePeer();return}
@@ -9567,7 +9582,7 @@ function mpRenderManage(){
   const el=mpEl('mpManage');if(!el)return;
   if(!MP.code){el.innerHTML='';el.hidden=true;return}
   el.hidden=false;
-  const rows=mpAllMembers().filter(m=>!m.sim).map(m=>{
+  const rows=mpAllMembers().filter(m=>!m.fake).map(m=>{
     const on=m.me||mpIsOnline(m);
     const tag=m.me?(MP.host?'房主・我':'我'):
       (m.id===MP.hostUid?'房主':'成員');
@@ -9802,9 +9817,9 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden)pttHoldEnd(PTT.holding)});
 function mpInitSimMembers(){
   MP.simMembers=[
-    {id:'sim1',name:'小明（模擬）',color:'#1f7ae0',off:420,lat:null,lon:null,sim:true},
-    {id:'sim2',name:'阿哲（模擬）',color:'#2e9e5b',off:1200,lat:null,lon:null,sim:true},
-    {id:'sim3',name:'小安（模擬）',color:'#8b46c7',off:-650,lat:null,lon:null,sim:true}];
+    {id:'sim1',name:'小明（模擬）',color:'#1f7ae0',off:420,lat:null,lon:null,sim:true,fake:true},
+    {id:'sim2',name:'阿哲（模擬）',color:'#2e9e5b',off:1200,lat:null,lon:null,sim:true,fake:true},
+    {id:'sim3',name:'小安（模擬）',color:'#8b46c7',off:-650,lat:null,lon:null,sim:true,fake:true}];
   if(!MP.meet&&GPS.path){const q=ridePosAt(GPS.path,GPS.path.L);
     MP.meet={name:(mpEl('mpMeetName').value||'山腳餐廳').trim()||'山腳餐廳',
       lat:CUR.centerLat+q.y/111000,lon:CUR.centerLon+q.x/LON_M,
@@ -9839,12 +9854,12 @@ function mpRenderPanel(force){
     if(m.me)d='0 m';
     else if(me&&m.lat!=null)d=gpsFmtDist(mpHav(me,m));
     else if(m.lat==null)d='等待定位';
-    const stale=!m.me&&!m.sim&&!mpIsOnline(m);
+    const stale=!m.me&&!m.fake&&!mpIsOnline(m);
     const other=m.resort&&m.resort!==CUR.key?'・不同雪場':'';
     const speaking=!!(m.me?PTT.speaking:PTT.speakers[m.id]);
     return '<div class="mpM'+(speaking?' speaking':'')+'"><span class="mpDot" style="background:'+
       mpEsc(m.color)+'"></span><span>'+mpEsc(m.me?m.name+'（我）':
-      m.name+((m.sim&&!/（模擬）$/.test(m.name))?'（模擬）':''))+
+      m.name+((m.fake&&!/（模擬）$/.test(m.name))?'（模擬）':''))+
       other+(m.id===MP.hostUid&&!m.me?'・房主':'')+'</span>'+(stale?'<span class="mpStale">暫時離線・'+
       mpAgo(m.lastSeen||m.t||now)+'</span>':'')+
       '<span class="mpDist">'+d+'</span></div>'}).join('');
@@ -9857,11 +9872,11 @@ function mpRenderPanel(force){
 function mpMarkerEl(m){
   let el=MP.markerEls[m.id];
   if(!el){el=document.createElement('div');el.className='mpMarker';
-    el.innerHTML='<div class="mpP"></div><span class="mpName"></span>';
+    el.innerHTML='<div class="mpP"></div><span class="mpName"><span class="mpNameTxt"></span><span class="mpOffTag"></span></span>';
     mpEl('mpMarkers').appendChild(el);MP.markerEls[m.id]=el}
   el.querySelector('.mpP').style.background=m.color;
-  el.querySelector('.mpName').textContent=
-    m.name+((m.sim&&!/（模擬）$/.test(m.name))?'（模擬）':'');
+  el.querySelector('.mpNameTxt').textContent=
+    m.name+((m.fake&&!/（模擬）$/.test(m.name))?'（模擬）':'');
   return el}
 function mpDrawMarkers(){
   mpUpdateSimMembers();
@@ -9880,7 +9895,11 @@ function mpDrawMarkers(){
         if(Math.abs(mx-o[0])<28&&Math.abs(my-o[1])<28){mx+=30;my-=24}}
       const el=mpMarkerEl(m);seen.add(m.id);
       el.classList.toggle('speaking',!!PTT.speakers[m.id]);
-      el.classList.toggle('offline',!m.sim&&!mpIsOnline(m));
+      const off=!m.fake&&!mpIsOnline(m);
+      el.classList.toggle('offline',off);
+      const tag=el.querySelector('.mpOffTag');
+      const tagTxt=off?('暫時離線・'+mpAgo(m.lastSeen||m.t||Date.now())):'';
+      if(tag&&tag.textContent!==tagTxt)tag.textContent=tagTxt;
       el.style.display='block';
       el.style.transform='translate('+mx+'px,'+my+'px)'});
     const mm=mpEl('mpMeetMarker');
