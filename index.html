@@ -735,27 +735,191 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   white-space:nowrap;background:transparent;border:1.5px solid rgba(255,209,102,.95);color:#ffd166;text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8);border-radius:999px;
   padding:1px 8px;font-size:11px;font-weight:800}
 @media (max-width:640px){#mpPanel{font-size:12px}}
+
+/* ===== v33 UI/UX 整理：固定兩列、等寬格、說明收合 =====
+   原則：不跳動、不重疊、不跑框；定位中全螢幕＋全透明按鈕不變。 */
+#top{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px}
+.topRow{display:grid;gap:6px;pointer-events:none}
+.topRow>*{pointer-events:auto;min-width:0}
+.topRow1{grid-template-columns:minmax(0,1fr) 104px}
+.topRow2{grid-template-columns:repeat(4,minmax(0,1fr))}
+#resortBtn{height:44px;min-height:44px;width:100%}
+#resortTitle{min-width:0}
+.topRow .group{height:44px;padding:3px;gap:3px}
+.topRow .dimGroup .pill{flex:1;min-height:0;height:100%;padding:0 4px}
+#listBtn,#layerBtn,#styleBtn,#moreBtn{display:flex;align-items:center;justify-content:center;gap:4px;
+  width:100%;height:44px;min-height:44px;padding:0 6px;background:var(--panel);
+  border:1px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:700;
+  box-shadow:var(--shadow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  touch-action:manipulation}
+#styleBtn .chev,#moreBtn .chev{flex:none;color:var(--muted);font-size:13px;transition:transform .18s}
+#styleBtn[aria-expanded="true"] .chev,#moreBtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.menuWrap{min-width:0}
+#styleMenu,#moreMenu{position:absolute;right:0;top:calc(100% + 6px);z-index:32;width:196px;
+  background:var(--panel-solid);border:1px solid var(--border);border-radius:16px;
+  box-shadow:var(--shadow);padding:8px}
+#styleMenu[hidden],#moreMenu[hidden]{display:none!important}
+#layerMenu{left:0;right:auto;top:calc(100% + 6px);width:min(252px,calc(100vw - 16px))}
+.menuCheck{flex:none;width:22px;text-align:center;font-weight:800;color:var(--accent);visibility:hidden}
+.layerRow.style.on .menuCheck{visibility:visible}
+.layerRow.style.on{background:var(--sel);font-weight:800}
+#bottomBar{position:absolute;left:10px;right:10px;z-index:30;display:grid;
+  grid-template-columns:1fr 1fr;gap:8px;pointer-events:none;
+  bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#bottomBar button{pointer-events:auto;height:48px;min-height:48px;border-radius:999px;
+  font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  touch-action:manipulation;box-shadow:var(--shadow)}
+#gpsBtn{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);
+  padding:0 10px;justify-content:center}
+#mpBtn{background:var(--panel);border:1px solid var(--border);color:var(--accent);padding:0 10px}
+#app:has(#side.open) #bottomBar{display:none}
+#app.gpsOn #bottomBar{display:none!important}
+@media (min-width:900px){
+  #bottomBar{right:310px}
+  #compass{top:calc(116px + env(safe-area-inset-top,0px))}
+  #resortMenu{top:calc(116px + env(safe-area-inset-top,0px));
+    max-height:calc(100dvh - 128px - env(safe-area-inset-top,0px)
+      - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #card{bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (max-width:899px){
+  #compass{top:calc(110px + env(safe-area-inset-top,0px))}
+  #resortMenu{top:calc(110px + env(safe-area-inset-top,0px));
+    max-height:calc(100dvh - 122px - env(safe-area-inset-top,0px)
+      - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #layerMenu{position:absolute;left:0;right:auto;top:calc(100% + 6px);
+    width:min(252px,calc(100vw - 16px));max-height:calc(100dvh - 140px)}
+  #card{bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #bottomBar{left:8px;right:8px}
+}
+/* 操作提示：首次顯示或點「更多／操作說明」，不常駐 */
+#hint{display:none;left:50%;transform:translateX(-50%);white-space:nowrap;
+  max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis;z-index:29;
+  bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#hint.show{display:block}
+#app:has(#card.show) #hint,#app:has(#side.open) #hint{display:none}
+/* 尺寸統一：主 48／次 44／chip ≥40，間距 6/8/12 */
+.chip{min-height:40px;padding:6px 12px}
+#profBtn{min-height:40px}
+details.more summary{min-height:40px;display:flex;align-items:center}
+#rideMapHead button,#rideMapBtns button{min-height:40px}
+.item{min-height:44px}
+.item>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resortItem .rName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* GPS 面板：三分頁、內容區固定高、各自捲動 */
+#gpsSheet{height:min(680px,92dvh);overflow:hidden;padding:14px 16px
+  calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (max-width:899px){
+  #gpsSheet{height:min(680px,calc(100% - 16px
+    - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),92px)))}}
+.gpsTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px;flex:none}
+.gpsTabs button{height:44px;min-height:44px;border-radius:999px;border:1px solid var(--border);
+  background:transparent;font-size:15px;font-weight:800;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+.gpsTabs button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.gpsTabBody{flex:1;min-height:0;position:relative}
+.gpsPane{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;
+  touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:2px 2px 12px}
+.gpsPane[hidden]{display:none!important}
+.gpsPane .gpsStep{margin:12px 0 6px}
+.gpsPane .gpsStep:first-child{margin-top:6px}
+#gpsBoundRow{min-height:52px}
+.gpsBoundName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gpsChangeResort{height:44px}
+.gpsSelect{height:52px;min-height:52px}
+#gpsStartBtn{height:52px;margin-top:14px;font-size:19px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+#gpsSimBtn{height:48px;margin-top:8px;font-size:15.5px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.gpsDetails{margin-top:8px;border:1px solid var(--border);border-radius:14px;padding:0 12px}
+.gpsDetails summary{font-size:13.5px;color:var(--ink)}
+.gpsDetails .moreBody{padding:2px 0 10px}
+.gpsSheetNote.inDetails{margin-top:8px;overflow:visible}
+.mpBox{margin-top:0}
+.mpRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mpRow input{height:48px;min-width:0;width:100%}
+.mpRow button{height:48px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpStatus{height:44px;min-height:44px;overflow:hidden;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#mpLeave{height:48px}
+#mpPttToggle,#gpsForkVoiceToggle,#mpSimToggle{height:48px;min-height:48px;width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+#gpsForkVoiceToggle{margin-top:6px}
+.pttModeRow{margin-top:8px}
+#mpPttHold{height:64px;margin-top:8px}
+#mpPttHold:disabled{opacity:.45}
+.gpsShortNote{height:20px;line-height:20px;margin:8px 0 0;font-size:12.5px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 成員列固定列高：色點／名字截斷／狀態固定欄／踢除固定寬 */
+#mpManage{margin-top:6px}
+#mpManage .mpManageTitle{display:block;height:24px;line-height:24px;font-size:13px}
+#mpManage .mpManageRow{display:grid;grid-template-columns:12px minmax(0,1fr) 118px 56px;
+  align-items:center;gap:8px;height:48px;border-top:1px solid var(--border)}
+#mpManage .mpManageName{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpManage .mpManageState{width:118px;text-align:right;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+#mpManage .mpKick{width:56px;height:40px;min-height:40px;padding:0;margin:0}
+/* 名牌：預留離線第二行、名字截斷，出現/離線不改尺寸 */
+.mpMarker .mpName{display:block;max-width:118px;border-radius:14px;padding:3px 8px;text-align:center}
+.mpMarker .mpNameTxt{display:block;max-width:102px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;line-height:15px}
+.mpMarker .mpOffTag{display:block;height:14px;line-height:14px;visibility:hidden;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpMarker.offline .mpOffTag{visibility:visible}
+.mpMarker.offline .mpName{border-radius:14px}
+#mpMeetMarker .mpMeetName{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#gpsMarker .gpsYou{max-width:124px;overflow:hidden;text-overflow:ellipsis}
+/* 通知：固定底部動作列上方、單行截斷、浮層不推擠 */
+#mpToast{position:fixed;left:50%;top:auto;transform:translateX(-50%);z-index:47;
+  bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(13,28,42,.88);border:1px solid rgba(255,255,255,.35)}
+#app.gpsOn #mpToast{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* v33 修正：舊 order/flex 規則不得反轉底部列或壓扁分頁內容區 */
+#bottomBar button{order:0}
+#gpsSheet>.gpsTabBody{flex:1 1 auto;min-height:0}
+#gpsSheet h2{min-height:44px;display:flex;align-items:center}
+
+/* v33 修正2：裁切/截斷/桌面清單開關 */
+.gpsPane{padding:2px 6px 12px}
+#mpStatus{height:38px;min-height:38px}
+.mpRowFull{grid-template-columns:1fr}
+#mpPanel{overflow:hidden}
+#mpMembers .mpM{max-width:100%}
+#mpMembers .mpM>span:nth-child(2){max-width:112px;overflow:hidden;text-overflow:ellipsis}
+.gpsProfRow{white-space:nowrap;overflow:hidden}
+@media (min-width:900px){
+  #side{display:none}
+  #side.open{display:block}
+  #stage{right:0}
+  #top{right:0}
+  #bottomBar{right:10px}
+  #compass{right:12px}
+  #app:has(#side.open) #stage{right:300px}
+  #app:has(#side.open) #top{right:300px}
+  #app:has(#side.open) #bottomBar{right:310px}
+  #app:has(#side.open) #compass{right:312px}
+}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="stage"><canvas id="cv"></canvas><div id="fadeVeil" aria-hidden="true"></div></div>
   <div id="top">
-    <button id="resortBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="resortMenu"
-      aria-label="選擇國家、縣市與雪場，目前日本北海道二世古"><span id="resortCountry">日本</span><span id="resortTitle">二世古</span><span
-      id="resortTag" class="statusTag" hidden></span><span class="chev" aria-hidden="true">▾</span></button>
-    <div class="group" role="group" aria-label="模型風格">
-      <button class="pill style on" data-s="model">模型感</button>
-      <button class="pill style" data-s="real">寫實地形</button>
-      <button class="pill style" data-s="map">雪道圖</button>
+    <div class="topRow topRow1">
+      <button id="resortBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="resortMenu"
+        aria-label="選擇國家、縣市與雪場，目前日本北海道二世古"><span id="resortCountry">日本</span><span id="resortTitle">二世古</span><span
+        id="resortTag" class="statusTag" hidden></span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="group dimGroup" role="group" aria-label="2D／3D 檢視">
+        <button class="pill dim on" data-v="3d" aria-pressed="true">3D</button>
+        <button class="pill dim" data-v="2d" aria-pressed="false">2D</button>
+      </div>
     </div>
-    <div class="group dimGroup" role="group" aria-label="2D／3D 檢視">
-      <button class="pill dim on" data-v="3d" aria-pressed="true">3D</button>
-      <button class="pill dim" data-v="2d" aria-pressed="false">2D</button>
-    </div>
-    <div class="menuWrap">
-      <button id="layerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="layerMenu">圖層<span
-        class="chev" aria-hidden="true">▾</span></button>
+    <div class="topRow topRow2">
+      <button id="listBtn">雪道清單</button>
+      <div class="menuWrap">
+        <button id="layerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="layerMenu">圖層<span
+          class="chev" aria-hidden="true">▾</span></button>
       <div id="layerMenu" data-scroll role="group" aria-label="圖層與名稱" hidden>
         <div class="layerMenuTitle">顯示圖層</div>
         <button class="layerRow layer on" data-l="slopes" aria-pressed="true"><span>雪道</span><span class="switch" aria-hidden="true"></span></button>
@@ -767,9 +931,29 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
         <button class="layerRow" id="nameBtn" aria-pressed="false"
           aria-label="名稱標籤，雪道、纜車與設施名稱"><span>名稱標籤<span class="rowSub">雪道、纜車與設施名稱</span></span><span class="switch" aria-hidden="true"></span></button>
       </div>
+      </div>
+      <div class="menuWrap">
+        <button id="styleBtn" aria-haspopup="true" aria-expanded="false" aria-controls="styleMenu">風格<span
+          class="chev" aria-hidden="true">▾</span></button>
+        <div id="styleMenu" role="group" aria-label="模型風格" hidden>
+          <div class="layerMenuTitle">模型風格</div>
+          <button class="layerRow style on" data-s="model" aria-pressed="true"><span>模型感</span><span class="menuCheck" aria-hidden="true">✓</span></button>
+          <button class="layerRow style" data-s="real" aria-pressed="false"><span>寫實地形</span><span class="menuCheck" aria-hidden="true">✓</span></button>
+          <button class="layerRow style" data-s="map" aria-pressed="false"><span>雪道圖</span><span class="menuCheck" aria-hidden="true">✓</span></button>
+        </div>
+      </div>
+      <div class="menuWrap">
+        <button id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">更多<span
+          class="chev" aria-hidden="true">▾</span></button>
+        <div id="moreMenu" role="group" aria-label="更多" hidden>
+          <button class="layerRow" id="hintBtn"><span>操作說明</span><span class="menuCheck" aria-hidden="true">？</span></button>
+        </div>
+      </div>
     </div>
-    <button id="listBtn">雪道清單</button>
-  <button id="gpsBtn" aria-haspopup="dialog">◎ GPS定位</button>
+  </div>
+  <div id="bottomBar">
+    <button id="gpsBtn" aria-haspopup="dialog">◎ 開始定位</button>
+    <button id="mpBtn" aria-haspopup="dialog">多人房間</button>
   </div>
   <div id="menuScrim" hidden></div>
   <section id="resortMenu" data-scroll role="dialog" aria-label="選擇國家、縣市與雪場" hidden>
@@ -909,12 +1093,17 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
   </div>
   <div id="gpsSheetWrap" hidden>
     <div id="gpsScrim"></div>
-    <section id="gpsSheet" data-scroll role="dialog" aria-label="GPS 定位設定">
-      <button id="gpsSheetClose" aria-label="關閉 GPS 定位設定">✕</button>
-      <h2>GPS 即時定位</h2>
-      <div class="gpsFlow"><span><b>1</b> 選定雪場</span><span><b>2</b> 選定雪道</span>
-        <span><b>3</b> 開始定位</span><span><b>4</b> 全螢幕定位</span></div>
-      <div class="gpsStep">1・雪場</div>
+    <section id="gpsSheet" role="dialog" aria-label="定位、多人與對講機設定">
+      <button id="gpsSheetClose" aria-label="關閉定位設定">✕</button>
+      <h2>定位與多人</h2>
+      <div class="gpsTabs" role="tablist" aria-label="定位、多人、對講機分頁">
+        <button type="button" role="tab" data-tab="loc" aria-selected="true" class="on">定位</button>
+        <button type="button" role="tab" data-tab="mp" aria-selected="false">多人</button>
+        <button type="button" role="tab" data-tab="ptt" aria-selected="false">對講機</button>
+      </div>
+      <div class="gpsTabBody">
+        <div class="gpsPane" data-pane="loc" data-scroll role="tabpanel" aria-label="定位">
+          <div class="gpsStep">綁定雪場</div>
       <div id="gpsBoundRow">
         <span class="gpsBoundMain"><span class="gpsBoundName" id="gpsBoundName">—</span>
           <span class="gpsBoundSub" id="gpsBoundSub">—</span></span>
@@ -929,20 +1118,30 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
         <div id="gpsResortResults" data-scroll role="listbox" aria-label="雪場搜尋結果"></div>
         <button id="gpsSearchCancel" type="button">取消，回到已綁定雪場</button>
       </div>
-      <label class="gpsStep" for="gpsRunSelect">2・雪道</label>
+      <label class="gpsStep" for="gpsRunSelect">雪道</label>
       <select id="gpsRunSelect" class="gpsSelect" aria-label="選定雪道"></select>
       <div class="gpsStep">定位點顏色</div>
       <div class="gpsColorRow" id="gpsSheetColors"></div>
-      <div class="gpsStep">叉路語音提示（模擬展示先行）</div>
-      <button id="gpsForkVoiceToggle" type="button" aria-pressed="true">叉路語音提示：開（模擬展示先行，真機 GPS 待驗證）</button>
-      <p class="gpsSheetNote">模擬滑到叉路約 80 公尺前會語音加文字提示主線與支線各靠左或靠右，到叉路暫停並出現主線／支線大按鈕（鎖定也能按，不分對錯，選哪條沿哪條繼續）。口袋黑屏時語音持續、自動走主線。真實定位尚未啟用叉路語音，待真機 GPS 驗證後再開。龍平預設模擬改為 Rainbow 3 示範叉路：Rainbow Paradise 沿線沒有下坡叉路（Silver Paradise 是匯入道），Rainbow 3 有 Rainbow 1 與 Rainbow 4 兩個分岔可試。</p>
-      <div class="mpBox" aria-label="多人連線">
-        <h3>多人連線・即時定位<span id="mpSheetCount"></span></h3>
-        <p class="mpNote">建立房間把代碼給朋友，朋友輸入代碼加入；開始定位或模擬展示後，
-          同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
-          跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
-          房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-28 網狀互連 v32 · 242 項（房主只管建立／刪除／踢人，定位與對講機成員直連；鎖屏不斷房、解鎖自動連回。看不到這行就是舊版，請關掉頁面重開）。</p>
+          <button id="gpsStartBtn">◎ 開始定位</button>
+          <button id="gpsSimBtn">模擬展示</button>
+          <details class="more gpsDetails">
+            <summary>▸ 進階：叉路語音／模擬成員</summary>
+            <div class="moreBody">
+              <button id="gpsForkVoiceToggle" type="button" aria-pressed="true">叉路語音提示：開</button>
+              <button id="mpSimToggle" type="button" aria-pressed="false">多人模擬成員：關</button>
+      <p class="gpsSheetNote inDetails">模擬滑到叉路約 80 公尺前會語音加文字提示主線與支線各靠左或靠右，到叉路暫停並出現主線／支線大按鈕（鎖定也能按，不分對錯，選哪條沿哪條繼續）。口袋黑屏時語音持續、自動走主線。真實定位尚未啟用叉路語音，待真機 GPS 驗證後再開。龍平預設模擬改為 Rainbow 3 示範叉路：Rainbow Paradise 沿線沒有下坡叉路（Silver Paradise 是匯入道），Rainbow 3 有 Rainbow 1 與 Rainbow 4 兩個分岔可試。</p>
+            </div>
+          </details>
+          <details class="more gpsDetails">
+            <summary>▸ 說明：定位與口袋模式</summary>
+            <div class="moreBody">
+      <p class="gpsSheetNote inDetails">開始定位後進入全螢幕 3D 俯視跟隨，畫面自動轉向行進方向（前方朝上、定位點在下方三分之一），指北針同步轉動，模擬展示同樣轉向；上方高程剖面同步標出定位點，
+        並自動鎖定防誤觸，長按大按鈕解鎖（解鎖後可單指拖曳、雙指捏合縮放地圖，鎖定後回到行進方向跟隨）。開始後手機會詢問是否允許使用定位；未加入多人房間時定位點只顯示在目前畫面，加入房間後同房成員可看到你的即時位置，離開房間即停止分享。
+        山區或室內訊號差時位置會漂移，精度看上方儀表文字（± 公尺）。模擬展示沿雪道自動滑行，不需真實定位。定位全螢幕右側「口袋模式」：畫面全黑、停止畫地圖省電，GPS 與多人位置持續更新，手機不會自動鎖屏，可放口袋；長按黑畫面 2 秒回到地圖。口袋模式不能切 App、不能按電源鍵鎖屏，否則定位暫停。真機 GPS 尚未實測，首次使用請先在山腳確認定位點與實際位置吻合。</p>
+            </div>
+          </details>
+        </div>
+        <div class="gpsPane" data-pane="mp" data-scroll role="tabpanel" aria-label="多人房間" hidden>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -955,22 +1154,36 @@ details.more .moreBody{color:var(--muted);font-size:12.5px;line-height:1.6}
         <div id="mpNotice" role="status" aria-live="polite"></div>
         <div id="mpManage" hidden></div>
         <button id="mpLeave" type="button" hidden>離開房間</button>
-        <button id="mpPttToggle" type="button" aria-pressed="false">對講機：關（加入房間後開啟，按住說話）</button>
-        <div class="mpRow" style="margin-top:8px" role="group" aria-label="對講機通話模式">
-          <button id="mpPttModeHold" type="button" aria-pressed="true">按住通話</button>
-          <button id="mpPttModeLive" type="button" aria-pressed="false">即時通話</button>
+          <div class="gpsStep">集合點名稱</div>
+          <div class="mpRow mpRowFull"><input id="mpMeetName" maxlength="16" value="山腳餐廳" aria-label="集合點名稱，定位中解鎖後按「設定集合點」標在目前位置" autocomplete="off"></div>
+          <p class="gpsShortNote">定位中解鎖後按「設定集合點」，標在目前位置。</p>
+          <details class="more gpsDetails">
+            <summary>▸ 說明：房間與版本</summary>
+            <div class="moreBody">
+        <p class="mpNote">建立房間把代碼給朋友，朋友輸入代碼加入；開始定位或模擬展示後，
+          同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點。
+          跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
+          房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
+          版本：2026-12-28 UI/UX 整理 v33 · 242 項（房主只管建立／刪除／踢人，定位與對講機成員直連；鎖屏不斷房、解鎖自動連回。看不到這行就是舊版，請關掉頁面重開）。</p>
+            </div>
+          </details>
         </div>
-        <button id="mpPttHold" type="button" hidden>按住說話</button>
+        <div class="gpsPane" data-pane="ptt" data-scroll role="tabpanel" aria-label="對講機" hidden>
+          <button id="mpPttToggle" type="button" aria-pressed="false">對講機：關</button>
+          <div class="mpRow pttModeRow" role="group" aria-label="對講機通話模式">
+            <button id="mpPttModeHold" type="button" aria-pressed="true">按住通話</button>
+            <button id="mpPttModeLive" type="button" aria-pressed="false">即時通話</button>
+          </div>
+          <button id="mpPttHold" type="button" disabled>按住說話</button>
+          <p class="gpsShortNote" id="pttHintLine">先到「多人」分頁加入房間，再開啟對講機。</p>
+          <details class="more gpsDetails">
+            <summary>▸ 說明：鎖屏不斷房、解鎖自動回來</summary>
+            <div class="moreBody">
         <p id="mpPttNote">對講機只在多人房間內使用：開啟時會請求麥克風權限，不錄音，聲音經 WebRTC 點對點傳送、不經自有伺服器。通話模式是個人設定，每人自己選、不強制全房一致：按住通話按住才傳聲音、放開立即停止；即時通話麥克風常開、全房即時聽到（像群組通話），點按按鈕靜音／取消靜音，風聲與耗電較大，建議戴耳機。定位全螢幕右側有通話大按鈕（鎖定也能按）；口袋黑屏時下半部按住說話（即時通話點按切換靜音）、上半部長按 2 秒離開。切 App 或按電源鍵鎖屏通話會中斷。成員越多每支手機連線越多，10 人以上未實測。</p>
-        <button id="mpSimToggle" type="button" aria-pressed="false">多人模擬成員：關（模擬展示時顯示 3 位模擬成員預覽版面）</button>
-        <div class="gpsStep" style="margin-top:12px">集合點名稱（定位中解鎖後按「設定集合點」標在目前位置）</div>
-        <div class="mpRow"><input id="mpMeetName" maxlength="16" value="山腳餐廳" aria-label="集合點名稱" autocomplete="off"></div>
+            </div>
+          </details>
+        </div>
       </div>
-      <button id="gpsStartBtn">3・開始定位</button>
-      <button id="gpsSimBtn">模擬展示（沿選定雪道滑行）</button>
-      <p class="gpsSheetNote" data-scroll>開始定位後進入全螢幕 3D 俯視跟隨，畫面自動轉向行進方向（前方朝上、定位點在下方三分之一），指北針同步轉動，模擬展示同樣轉向；上方高程剖面同步標出定位點，
-        並自動鎖定防誤觸，長按大按鈕解鎖（解鎖後可單指拖曳、雙指捏合縮放地圖，鎖定後回到行進方向跟隨）。開始後手機會詢問是否允許使用定位；未加入多人房間時定位點只顯示在目前畫面，加入房間後同房成員可看到你的即時位置，離開房間即停止分享。
-        山區或室內訊號差時位置會漂移，精度看上方儀表文字（± 公尺）。模擬展示沿雪道自動滑行，不需真實定位。定位全螢幕右側「口袋模式」：畫面全黑、停止畫地圖省電，GPS 與多人位置持續更新，手機不會自動鎖屏，可放口袋；長按黑畫面 2 秒回到地圖。口袋模式不能切 App、不能按電源鍵鎖屏，否則定位暫停。真機 GPS 尚未實測，首次使用請先在山腳確認定位點與實際位置吻合。</p>
     </section>
   </div>
 </div>
@@ -6078,11 +6291,20 @@ function renderResortMenu(){const st=resortMenuBody.scrollTop;let any=false,html
     html+='</div>'});
   resortMenuBody.innerHTML=html;resortNoResult.hidden=any;
   resortMenuBody.scrollTop=st}
-function syncScrim(){menuScrim.hidden=resortMenu.hidden&&layerMenu.hidden}
+function syncScrim(){menuScrim.hidden=resortMenu.hidden&&layerMenu.hidden&&
+  document.getElementById('styleMenu').hidden&&
+  document.getElementById('moreMenu').hidden}
 function closeMenus(){resortMenu.hidden=true;layerMenu.hidden=true;
+  document.getElementById('styleMenu').hidden=true;
+  document.getElementById('moreMenu').hidden=true;
   resortBtn.setAttribute('aria-expanded','false');
-  layerBtn.setAttribute('aria-expanded','false');syncScrim()}
+  layerBtn.setAttribute('aria-expanded','false');
+  document.getElementById('styleBtn').setAttribute('aria-expanded','false');
+  document.getElementById('moreBtn').setAttribute('aria-expanded','false');
+  syncScrim()}
 function openResortMenu(){layerMenu.hidden=true;
+  document.getElementById('styleMenu').hidden=true;
+  document.getElementById('moreMenu').hidden=true;
   resortQuery='';resortSearch.value='';
   layerBtn.setAttribute('aria-expanded','false');
   expandCurrentLoc();
@@ -6096,6 +6318,8 @@ function openResortMenu(){layerMenu.hidden=true;
   if(window.matchMedia&&matchMedia('(pointer:fine)').matches)
     resortSearch.focus({preventScroll:true})}
 function openLayerMenu(){resortMenu.hidden=true;
+  document.getElementById('styleMenu').hidden=true;
+  document.getElementById('moreMenu').hidden=true;
   resortBtn.setAttribute('aria-expanded','false');
   layerMenu.hidden=false;layerBtn.setAttribute('aria-expanded','true');syncScrim()}
 resortBtn.onclick=()=>resortMenu.hidden?openResortMenu():closeMenus();
@@ -6121,7 +6345,8 @@ document.addEventListener('keydown',e=>{
     if(wasResort)resortBtn.focus()}});
 expandCurrentLoc();renderResortMenu();syncResortChrome(CUR);
 document.querySelectorAll('.style').forEach(b=>b.onclick=()=>{style=b.dataset.s;closeMenus();
-  document.querySelectorAll('.style').forEach(x=>x.classList.toggle('on',x===b));requestDraw()});
+  document.querySelectorAll('.style').forEach(x=>{x.classList.toggle('on',x===b);
+    x.setAttribute('aria-pressed',String(x===b))});requestDraw()});
 document.querySelectorAll('.layer').forEach(b=>b.onclick=()=>{layers[b.dataset.l]=!layers[b.dataset.l];
   b.classList.toggle('on',layers[b.dataset.l]);
   b.setAttribute('aria-pressed',String(layers[b.dataset.l]));requestDraw()});
@@ -8182,7 +8407,7 @@ function cancelGpsResortSearch(){GPS.searchOpen=false;GPS.searchQuery='';
   gpsEl('gpsResortSearch').value='';renderGpsSheet()}
 function renderGpsSheet(){
   const R=gpsBound(),loc=resortLoc(R.key);
-  gpsEl('gpsBoundName').innerHTML=esc(resortShort(R))+
+  gpsEl('gpsBoundName').innerHTML='已綁定目前雪場'+
     (R.closedAll&&R.closedShort?
       '<span class="statusTag">'+esc(R.closedShort)+'</span>':
       R.tagText?'<span class="statusTag">'+esc(R.tagText)+'</span>':'');
@@ -8209,10 +8434,10 @@ function renderGpsSheet(){
   gpsColorButtons(gpsEl('gpsSheetColors'));forkVoiceUi();
   gpsEl('gpsStartBtn').disabled=GPS.searchOpen||!GPS.sheetRun;
   gpsEl('gpsStartBtn').textContent=GPS.sheetRun?
-    '3・開始定位（'+GPS.sheetRun+'）':'3・開始定位（先選雪道）';
+    '◎ 開始定位':'◎ 開始定位（先選雪道）';
   gpsEl('gpsSimBtn').disabled=GPS.searchOpen||!GPS.sheetRun;
   gpsEl('gpsSimBtn').textContent=GPS.sheetRun?
-    '模擬展示（沿選定雪道滑行）':'模擬展示（先選雪道）'}
+    '模擬展示':'模擬展示（先選雪道）'}
 function openGpsSheet(runName){if(GPS.active)return;closeMenus();
   GPS.boundResort=CUR.key;GPS.searchOpen=false;GPS.searchQuery='';
   gpsEl('gpsResortSearch').value='';
@@ -8556,8 +8781,7 @@ function forkStop(){
   try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
 function forkVoiceUi(){
   const btn=gpsEl('gpsForkVoiceToggle');if(!btn)return;
-  btn.textContent='叉路語音提示：'+(GPS.forkVoice?'開':'關')+
-    '（模擬展示先行，真機 GPS 待驗證）';
+  btn.textContent='叉路語音提示：'+(GPS.forkVoice?'開':'關');
   btn.setAttribute('aria-pressed',String(!!GPS.forkVoice));
   btn.classList.toggle('on',!!GPS.forkVoice)}
 function forkSetVoice(v){
@@ -9059,7 +9283,7 @@ function mpSetStatus(html){MP.status=html;mpEl('mpStatus').innerHTML=html;
   if(typeof mpRenderCount==='function')mpRenderCount();
   if(typeof pttRender==='function')pttRender();
   mpEl('mpLeave').hidden=!MP.code;
-  mpEl('mpLeave').textContent=MP.host?'刪除房間（全員解散）':'離開房間';
+  mpEl('mpLeave').textContent=MP.host?'刪除房間':'離開房間';
   mpEl('mpCreate').disabled=!!MP.code;mpEl('mpJoin').disabled=!!MP.code;
   mpRenderPanel(true);mpRenderManage()}
 function mpRoomInfo(){return{resort:MP.roomResort||CUR.key,
@@ -9098,7 +9322,7 @@ function mpNotify(t){mpRenderCount();
   if(el){el.textContent=t;el.classList.add('show');
     clearTimeout(MP._noticeT);
     MP._noticeT=setTimeout(()=>el.classList.remove('show'),3000)}
-  if(typeof GPS!=='undefined'&&GPS.active)mpToast(t)}
+  mpToast(t)}
 function mpNotifyOnce(key,t){MP._noticeLog=MP._noticeLog||{};
   const now=Date.now();
   if(MP._noticeLog[key]&&now-MP._noticeLog[key]<5000)return;
@@ -9591,9 +9815,11 @@ function mpRenderManage(){
       '<button type="button" class="mpKick" data-kick="'+mpEsc(m.id)+
       '">踢除</button>':'';
     return '<div class="mpManageRow"><span class="mpDot" style="background:'+
-      mpEsc(m.color)+'"></span><span>'+mpEsc(m.name)+'（'+tag+'）</span>'+
-      '<span class="'+(on?'mpOn':'mpOff')+'">'+state+'</span>'+kick+'</div>'});
-  el.innerHTML='<b>房間成員</b>'+rows.join('')}
+      mpEsc(m.color)+'"></span><span class="mpManageName" title="'+mpEsc(m.name)+'">'+
+      mpEsc(m.name)+'（'+tag+'）</span>'+
+      '<span class="mpManageState '+(on?'mpOn':'mpOff')+'">'+state+'</span>'+
+      (kick||'<span></span>')+'</div>'});
+  el.innerHTML='<b class="mpManageTitle">房間成員</b>'+rows.join('')}
 function mpSendPos(force){
   if(!MP.code)return;
   const now=Date.now();if(!force&&now-MP.lastSend<1000)return;
@@ -9643,13 +9869,11 @@ function pttRender(){
   const live=PTT.mode==='live';
   if(tgl){tgl.classList.toggle('on',PTT.on);
     tgl.setAttribute('aria-pressed',String(PTT.on));
-    tgl.textContent=PTT.on?(live?'對講機：開（即時通話中；再按一次關閉）':
-      '對講機：開（按住說話，放開結束；再按一次關閉）'):
-      '對講機：關（加入房間後開啟）'}
+    tgl.textContent=PTT.on?'對講機：開':'對講機：關'}
   const mh=mpEl('mpPttModeHold'),ml=mpEl('mpPttModeLive');
   if(mh)mh.setAttribute('aria-pressed',String(!live));
   if(ml)ml.setAttribute('aria-pressed',String(live));
-  if(hold){hold.hidden=!(PTT.on&&MP.peer);
+  if(hold){hold.hidden=false;hold.disabled=!(PTT.on&&MP.peer);
     hold.classList.toggle('talking',PTT.speaking);
     hold.textContent=live?(PTT.muted?'已靜音・點按取消靜音':
       '即時通話中・點按靜音'):
@@ -9661,6 +9885,10 @@ function pttRender(){
     btn.setAttribute('aria-label',live?
       (PTT.muted?'即時通話已靜音，點按取消靜音':'即時通話中，點按靜音'):
       '按住說話對講機，放開結束')}
+  const phl=mpEl('pttHintLine');
+  if(phl)phl.textContent=!MP.peer?'先到「多人」分頁加入房間，再開啟對講機。':
+    !PTT.on?'已在房間，點上方按鈕開啟對講機。':
+    live?'即時通話中，點按大按鈕靜音／取消靜音。':'按住大按鈕說話，放開結束。';
   const hint=mpEl('pocketPttHint');
   if(hint){hint.hidden=!PTT.on;
     hint.textContent=live?'即時通話：下半部點按靜音／取消靜音・上半部長按 2 秒離開':
@@ -9887,8 +10115,8 @@ function mpDrawMarkers(){
       const s=proj(m.lat,m.lon);
       /* friend outside the follow view: pin the dot+name to the screen
          edge in their direction instead of hiding it entirely */
-      let mx=clamp(s[0],30,Math.max(30,W-30));
-      let my=clamp(s[1],34,Math.max(34,H-54));
+      let mx=clamp(s[0],62,Math.max(62,W-62));
+      let my=clamp(s[1],48,Math.max(48,H-64));
       /* friend at (nearly) my own position, e.g. both started the same
          sim run together: offset so their dot is not hidden under mine */
       if(GPS.fix){const o=proj(GPS.fix.lat,GPS.fix.lon);
@@ -9952,8 +10180,7 @@ mpEl('mpManage').addEventListener('click',e=>{
 mpEl('mpSimToggle').onclick=function(){MP.simOn=!MP.simOn;
   this.classList.toggle('on',MP.simOn);
   this.setAttribute('aria-pressed',String(MP.simOn));
-  this.textContent='多人模擬成員：'+(MP.simOn?'開（模擬展示時顯示小明／阿哲／小安 3 位模擬成員）':
-    '關（模擬展示時顯示 3 位模擬成員預覽版面）')};
+  this.textContent='多人模擬成員：'+(MP.simOn?'開':'關')};
 mpEl('gpsMeetBtn').onclick=mpSetMeet;
 window.addEventListener('beforeunload',()=>mpSave());
 window.addEventListener('pagehide',()=>mpSave());
@@ -10022,6 +10249,47 @@ window.addEventListener('resize',()=>{fit();
 window.addEventListener('orientationchange',()=>setTimeout(()=>{fit();
   if(typeof GPS!=='undefined'&&GPS.active&&GPS.path)gpsProfileBuild();
   requestDraw()},60));
+</script>
+
+<script>
+/* v33 UI: style/more menus, sheet tabs, bottom bar, first-show hint.
+   Display only; room/PTT/GPS logic untouched. */
+(function(){
+  const $=id=>document.getElementById(id);
+  function toggleMenu(btnId,menuId){
+    const menu=$(menuId),btn=$(btnId),open=menu.hidden;
+    closeMenus();
+    if(open){menu.hidden=false;btn.setAttribute('aria-expanded','true');
+      $('menuScrim').hidden=false}}
+  $('styleBtn').onclick=()=>toggleMenu('styleBtn','styleMenu');
+  $('moreBtn').onclick=()=>toggleMenu('moreBtn','moreMenu');
+  /* sheet tabs */
+  const tabs=[...document.querySelectorAll('.gpsTabs [data-tab]')];
+  const panes=[...document.querySelectorAll('.gpsPane')];
+  function switchTab(name){
+    tabs.forEach(t=>{const on=t.dataset.tab===name;
+      t.classList.toggle('on',on);t.setAttribute('aria-selected',String(on))});
+    panes.forEach(p=>{p.hidden=p.dataset.pane!==name})}
+  tabs.forEach(t=>t.onclick=()=>switchTab(t.dataset.tab));
+  window.__gpsSwitchTab=switchTab;
+  $('gpsBtn').addEventListener('click',()=>switchTab('loc'));
+  $('mpBtn').onclick=()=>{openGpsSheet();switchTab('mp')};
+  /* bottom bar room label: same size, text only */
+  function syncBottom(){
+    const leave=$('mpLeave'),btn=$('mpBtn');if(!leave||!btn)return;
+    if(leave.hidden){btn.textContent='多人房間';return}
+    const on=document.querySelectorAll('#mpManage .mpOn').length;
+    btn.textContent='多人・'+Math.max(on,1)+' 人在線'}
+  setInterval(syncBottom,800);syncBottom();
+  /* hint: first two visits, or via 更多/操作說明; never resident */
+  const hint=$('hint');let hintT=null;
+  function showHint(){hint.classList.add('show');clearTimeout(hintT);
+    hintT=setTimeout(()=>hint.classList.remove('show'),7000)}
+  $('hintBtn').onclick=()=>{closeMenus();showHint()};
+  if(innerWidth>=900)document.getElementById('side').classList.add('open');
+  try{const n=+(localStorage.getItem('skiHintSeen')||0);
+    if(n<2){localStorage.setItem('skiHintSeen',String(n+1));showHint()}}catch(e){}
+})();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
 </body>
