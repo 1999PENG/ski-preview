@@ -1396,6 +1396,38 @@ details.more summary{min-height:40px;display:flex;align-items:center}
   #mpMeetLine{height:16px;min-height:16px}
   #mpMembers .mpM{height:17px;min-height:17px}
 }
+
+/* ===== v37 當日資訊/字級可調/接近中 ===== */
+#dayInfo{margin:8px 0 2px}
+#dayInfo .dayRow{display:flex;gap:8px;align-items:center;height:40px;white-space:nowrap}
+#dayOfficial{flex:none;height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;font-size:13px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;touch-action:manipulation}
+#dayWeather{flex:1;min-width:0;height:18px;line-height:18px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dayWeatherNote{height:16px;line-height:16px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpNear{color:#e8a13a;font-weight:900}
+/* 資訊字級大一號：資訊字+2px、行高微增、仍單行；按鈕盒與主字不變 */
+body.infoLarge #fieldRun{font-size:15px;line-height:19px}
+body.infoLarge #fieldSpeed{font-size:14.5px;line-height:19px}
+body.infoLarge #fieldSub{font-size:14.5px;line-height:18px;height:18px;min-height:18px}
+body.infoLarge #fieldNet{font-size:13.5px;line-height:17px;height:17px;min-height:17px}
+body.infoLarge .gpsProfRow{font-size:13.5px;line-height:17px;height:17px;min-height:17px}
+body.infoLarge .gpsProfRow b{font-size:14.5px}
+body.infoLarge #mpPanel{font-size:13.5px;line-height:19px}
+body.infoLarge #mpMembers .mpM{font-size:14px;line-height:19px;height:19px;min-height:19px}
+body.infoLarge #mpMembers .mpState,body.infoLarge #mpMembers .mpStale,body.infoLarge #mpMembers .mpDist{font-size:14px}
+body.infoLarge #mpMembers .mpMore{font-size:14px;line-height:19px;height:19px;min-height:19px}
+body.infoLarge #mpSpeaking{font-size:14px;line-height:18px;height:18px;min-height:18px}
+body.infoLarge #mpMeetLine{font-size:14.5px;line-height:18px;height:18px;min-height:18px}
+body.infoLarge #fieldOffline,body.infoLarge #gpsBanner{font-size:14px;line-height:19px}
+body.infoLarge #gpsLockState{font-size:13.5px;line-height:17px;height:17px;min-height:17px}
+body.infoLarge #side .sub,body.infoLarge .trustLine,body.infoLarge #dayWeather{font-size:14.5px;line-height:20px;height:20px}
+body.infoLarge #dayWeatherNote{font-size:13px;line-height:18px;height:18px}
+body.infoLarge #mpArriveList .arrRow{font-size:14.5px;line-height:20px;height:28px;min-height:28px}
+body.infoLarge #fieldReady .frRow{font-size:14.5px;line-height:20px;height:20px;min-height:20px}
+body.infoLarge #fieldReady .frTitle{font-size:15px;line-height:20px}
+body.infoLarge #mpMeetCurName{font-size:16px;line-height:22px;height:22px;min-height:22px}
+body.infoLarge #mpMeetCurSub,body.infoLarge #mpMeetSync{font-size:14px;line-height:20px;height:20px;min-height:20px}
+body.infoLarge #mpStatus,body.infoLarge #mpNotice,body.infoLarge .plainNote,body.infoLarge .gpsShortNote{font-size:14.5px;line-height:20px}
+body.infoLarge #onboardBody{font-size:15.5px}
 </style>
 </head>
 <body>
@@ -1451,6 +1483,7 @@ details.more summary{min-height:40px;display:flex;align-items:center}
         <div id="moreMenu" role="group" aria-label="更多" hidden>
           <button class="layerRow" id="hintBtn"><span>操作說明</span><span class="menuCheck" aria-hidden="true">？</span></button>
           <button class="layerRow" id="guideBtn"><span>使用說明（新手引導）</span><span class="menuCheck" aria-hidden="true">›</span></button>
+          <button class="layerRow" id="infoFontBtn" aria-pressed="false"><span>資訊字級</span><span class="menuCheck" id="infoFontState" aria-hidden="true">標準</span></button>
           <button class="layerRow" id="errExportBtn"><span>匯出錯誤回報</span><span class="menuCheck" id="errExportCount" aria-hidden="true">0</span></button>
         </div>
       </div>
@@ -1724,7 +1757,7 @@ details.more summary{min-height:40px;display:flex;align-items:center}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-28 到達狀態 v36 · 242 項（集合點到達狀態與集合時間、新手引導、資料可信度 A/B/C 標籤與錯誤回報、弱網提示與省電定位；現場模式全螢幕全透明不變。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-28 當日資訊 v37 · 242 項（官方當日資訊連結與天氣、資訊字級標準／大一號、自動已到停留判定與接近中；現場模式全螢幕全透明不變。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -10004,9 +10037,12 @@ function mpMemberArrive(m){ /* 回 {arrived,dist,how} dist=距集合點直線 m 
     if(a.s==='not')return{arrived:false,dist:dist,how:'not'};
     /* 自動已到離線後不算數：顯示最後距離＋時間，不誤判 */
     if(a.s==='auto'&&online)return{arrived:true,dist:dist,how:'auto'}}
-  if(online&&dist!=null&&dist<=ARRIVE_R)
-    return{arrived:true,dist:dist,how:'auto'};
-  return{arrived:false,dist:dist,how:null}}
+  /* v37：不再以距離直接推定已到；50m 內未確認＝接近中。
+     改回未到後 60 秒內不自動重標（判定冷卻）。 */
+  const cool=a&&a.s==='not'&&a.meetId===mpMeetId(MP.meet)&&
+    Date.now()-(a.t||0)<60000;
+  const near=!!(online&&dist!=null&&dist<=ARRIVE_R&&!cool);
+  return{arrived:false,dist:dist,how:null,near:near}}
 function mpArriveCounts(){
   const all=mpAllMembers().filter(m=>!m.fake);
   const sims=mpAllMembers().filter(m=>m.fake);
@@ -10047,11 +10083,23 @@ function mpMeetTimeSelAt(sel){
   if(sel==='hour'){const d=new Date(now);d.setMinutes(0,0,0);
     return d.getTime()+3600000}
   return null}
-function mpAutoArriveTick(){ /* 自己進 50m 自動標已到並廣播（每集合點一次） */
-  if(!MP.meet||!GPS.fix)return;
-  if(MP.arrive&&MP.arrive.meetId===mpMeetId(MP.meet))return;
-  if(mpHav(GPS.fix,MP.meet)<=ARRIVE_R){
-    MP.arrive={s:'auto',t:Date.now(),meetId:mpMeetId(MP.meet)};
+function mpAutoArriveTick(){ /* v37：50m 內＋速度<5km/h 持續 10 秒才自動已到 */
+  if(!MP.meet||!GPS.fix){MP._arriveDwell=null;return}
+  const id=mpMeetId(MP.meet);
+  if(MP.arrive&&MP.arrive.meetId===id){MP._arriveDwell=null;return}
+  const dist=mpHav(GPS.fix,MP.meet),v=GPS.fix.speed;
+  const slow=v!=null&&v<5/3.6;
+  if(dist>ARRIVE_R||!slow){ /* 高速經過或離開範圍：重置停留計時 */
+    if(MP._arriveDwell){MP._arriveDwell=null;
+      mpRenderPanel(true);mpRenderManage();mpArriveBtnSync()}
+    return}
+  const now=Date.now();
+  if(!MP._arriveDwell||MP._arriveDwell.meetId!==id){
+    MP._arriveDwell={meetId:id,since:now};
+    mpRenderPanel(true);mpRenderManage();mpArriveBtnSync();return}
+  if(now-MP._arriveDwell.since>=10000){
+    MP._arriveDwell=null;
+    MP.arrive={s:'auto',t:now,meetId:id};
     mpBroadcast({type:'arrive',arrive:MP.arrive,member:mpWireMember()});
     mpSave();mpRenderPanel(true);mpRenderManage();mpRenderMeetCard();
     mpArriveCheckAll()}}
@@ -10065,7 +10113,7 @@ function mpArriveBtnSync(){
     b.disabled=!has;b.textContent=label;
     b.classList.toggle('done',!!(me&&me.arrived));
     b.title=has?('集合點 '+MP.meet.name+'・直線距離 '+
-      (me.dist!=null?gpsFmtDist(me.dist):'未知')+'・50m 內自動已到'):'先設定集合點'});
+      (me.dist!=null?gpsFmtDist(me.dist):'未知')+'・50m 內停留 10 秒自動已到'):'先設定集合點'});
   const list=mpEl('mpArriveList');if(!list)return;
   if(!has){list.innerHTML='<div class="arrRow"><span></span>'+
     '<span class="arrName">設定集合點後顯示到達狀態</span>'+
@@ -10079,6 +10127,7 @@ function mpArriveBtnSync(){
           '・'+mpAgo(m.lastSeen||m.t||Date.now()):'')+'</span>':
       !on?('離線・直線'+(a.dist!=null?gpsFmtDist(a.dist):'未知')+
         '・'+mpAgo(m.lastSeen||m.t||Date.now())):
+      a.near?('<span class="mpNear">接近中</span>・直線'+gpsFmtDist(a.dist)):
       a.dist!=null?('直線'+gpsFmtDist(a.dist)):'等待定位';
     return '<div class="arrRow"><span class="arrDot" style="background:'+
       mpEsc(m.color)+'"></span><span class="arrName">'+
@@ -10676,7 +10725,7 @@ function mpRenderManage(){
       (!on?'・離線・'+mpAgo(m.lastSeen||m.t||Date.now()):'')):
       !on?('離線・直線'+(arr&&arr.dist!=null?gpsFmtDist(arr.dist):'未知')+
         '・'+mpAgo(m.lastSeen||m.t||Date.now())):
-      arr?('在線・直線'+(arr.dist!=null?gpsFmtDist(arr.dist):'等待定位')):'在線';
+      arr?(arr.near?'接近中・直線'+gpsFmtDist(arr.dist):'在線・直線'+(arr.dist!=null?gpsFmtDist(arr.dist):'等待定位')):'在線';
     const kick=(MP.host&&!m.me)?
       '<button type="button" class="mpKick" data-kick="'+mpEsc(m.id)+
       '">踢除</button>':'';
@@ -11192,6 +11241,7 @@ function mpRenderPanel(force){
         (stale?'・離線':'')+'</span>':
       stale?'<span class="mpState mpStale">離線・'+
         mpAgo(m.lastSeen||m.t||now)+'</span>':
+      arr&&arr.near?'<span class="mpState mpNear">接近中</span>':
       '<span class="mpState">在線</span>';
     return '<div class="mpM'+(speaking?' speaking':'')+'"><span class="mpDot" style="background:'+
       mpEsc(m.color)+'"></span><span class="mpNameTxt" title="'+mpEsc(m.name)+'">'+mpEsc(
@@ -11555,6 +11605,95 @@ if(eb)eb.onclick=()=>{
 errCountSync();
 window.__errTest={list:errList};
 netLineUpdate();
+})();
+</script>
+<script>
+/* v37 當日資訊連結版＋天氣／資訊字級可調（LEO 2026-12-28 定案）
+   官方連結只放查證檔有明確網址者，沒查到的不放不猜；
+   天氣 Open-Meteo 模式預報，抓不到顯示暫無資料，離線顯示上次。 */
+(function(){const $=id=>document.getElementById(id);
+const OFFICIAL={
+ 'niseko':'https://www.niseko.ne.jp/en/niseko-lift-status/',
+ 'tomamu':'https://www.snowtomamu.jp/winter/ski/ski-slope/condition/',
+ 'nozawa':'https://nozawaski.com/winter/lift_price/lift_time/'};
+function officialUrl(key){
+ if(OFFICIAL[key])return OFFICIAL[key];
+ if(key&&key.indexOf('shiga-')===0)
+  return 'https://www.shigakogen-ski.or.jp/winter/news/2026/12/open/';
+ return null}
+const WKEY='skiWeatherV37';
+function wCache(){try{return JSON.parse(localStorage.getItem(WKEY)||'{}')}catch(e){return{}}}
+function wSave(c){try{localStorage.setItem(WKEY,JSON.stringify(c))}catch(e){}}
+function hm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+
+ String(d.getMinutes()).padStart(2,'0')}
+function wText(w,stale){
+ if(!w)return '天氣：暫無資料';
+ return Math.round(w.temp)+'°C・降雪'+(+w.snow).toFixed(1)+
+  'cm・風'+Math.round(w.wind)+'km/h・'+(stale?'上次':'')+hm(w.t)}
+let curKey=null,fetching=null;
+function ensureDayInfo(){
+ const side=$('side');if(!side||typeof CUR==='undefined'||!CUR)return;
+ let box=$('dayInfo');
+ if(!box){box=document.createElement('div');box.id='dayInfo';
+  box.innerHTML='<div class="dayRow"></div>'+
+   '<div id="dayWeatherNote">模式預報・非雪場實測・Open-Meteo</div>';
+  const subs=side.querySelectorAll('.sub');
+  if(subs.length>=2)subs[1].after(box);else side.prepend(box)}
+ if(curKey===CUR.key&&box.dataset.key===CUR.key)return;
+ curKey=CUR.key;box.dataset.key=CUR.key;
+ const row=box.querySelector('.dayRow');row.innerHTML='';
+ const url=officialUrl(CUR.key);
+ if(url){const a=document.createElement('a');a.id='dayOfficial';
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent='官方當日資訊 ↗';row.appendChild(a)}
+ const w=document.createElement('span');w.id='dayWeather';
+ const cached=wCache()[CUR.key];
+ w.textContent=cached?wText(cached,true):'天氣：載入中…';
+ w.title=w.textContent;row.appendChild(w);
+ fetchWeather(CUR.key,CUR.centerLat,CUR.centerLon)}
+function fetchWeather(key,lat,lon){
+ if(fetching===key||lat==null||lon==null)return;fetching=key;
+ const url='https://api.open-meteo.com/v1/forecast?latitude='+lat+
+  '&longitude='+lon+'&current=temperature_2m,snowfall,wind_speed_10m'+
+  '&timezone=auto';
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const to=ctl?setTimeout(()=>ctl.abort(),8000):null;
+ fetch(url,ctl?{signal:ctl.signal}:{}).then(r=>{
+  if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  const c=j&&j.current;if(!c)throw new Error('no current');
+  const w={temp:c.temperature_2m,snow:c.snowfall||0,
+   wind:c.wind_speed_10m,t:Date.now()};
+  const cache=wCache();cache[key]=w;wSave(cache);
+  if(curKey===key){const el=$('dayWeather');
+   if(el){el.textContent=wText(w,false);el.title=el.textContent}}
+ }).catch(()=>{ /* 抓不到：有上次顯示上次，否則暫無資料，不編造 */
+  if(curKey===key){const el=$('dayWeather'),cached=wCache()[key];
+   if(el){el.textContent=cached?wText(cached,true):'天氣：暫無資料';
+    el.title=el.textContent}}
+ }).finally(()=>{if(fetching===key)fetching=null;if(to)clearTimeout(to)})}
+new MutationObserver(()=>ensureDayInfo())
+ .observe($('side'),{childList:true});
+setInterval(ensureDayInfo,1000);ensureDayInfo();
+/* 資訊字級：標準（v33）／大一號，記住選擇 */
+const FKEY='skiInfoFontV37';
+function fontApply(large){
+ document.body.classList.toggle('infoLarge',!!large);
+ const st=$('infoFontState');if(st)st.textContent=large?'大一號':'標準';
+ const b=$('infoFontBtn');if(b)b.setAttribute('aria-pressed',large?'true':'false');
+ try{localStorage.setItem(FKEY,large?'large':'std')}catch(e){}}
+let large=false;try{large=localStorage.getItem(FKEY)==='large'}catch(e){}
+fontApply(large);
+const fb=$('infoFontBtn');
+if(fb)fb.onclick=()=>fontApply(!document.body.classList.contains('infoLarge'));
+/* 停留判定需要每秒檢查（GPS fix 不一定每秒到） */
+setInterval(()=>{if(typeof mpAutoArriveTick==='function')mpAutoArriveTick()},1000);
+window.__dayTest={officialUrl:officialUrl,
+ state:()=>({key:curKey,
+  official:!!$('dayOfficial'),
+  href:$('dayOfficial')?$('dayOfficial').href:null,
+  weather:$('dayWeather')?$('dayWeather').textContent:null,
+  large:document.body.classList.contains('infoLarge')}),
+ setFont:fontApply};
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
