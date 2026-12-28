@@ -1082,6 +1082,320 @@ details.more summary{min-height:40px;display:flex;align-items:center}
   font-size:20px;color:#ffd166;text-shadow:0 1px 3px rgba(5,18,30,.95)}
 #mpMeetMarker.edge .mpMeetEdge{display:block}
 #mpMeetMarker.edge .mpFlag{opacity:.85}
+
+/* ===== v36 到達狀態/新手引導/資料可信度/弱網耗電 ===== */
+#resortTrust{flex:none;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;white-space:nowrap;border:1.5px solid}
+.trustA{color:#1e7d46;border-color:#2e9e5b;background:rgba(46,158,91,.12)}
+.trustB{color:#1769b8;border-color:#3d94e0;background:rgba(61,148,224,.12)}
+.trustC{color:#b34a0d;border-color:#e65100;background:rgba(230,81,0,.12)}
+.trustQ{color:var(--muted);border-color:var(--border);background:transparent}
+.rTrust{flex:none;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:900;border:1.5px solid;margin-left:6px;vertical-align:1px}
+#layerLegend{margin:4px 2px 2px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+#layerLegend summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:40px;display:flex;align-items:center}
+#fieldNet{height:24px;line-height:24px;font-size:14.5px;font-weight:800;color:#cfe3f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fieldArriveBtn{height:60px;min-width:0;padding:4px 8px;background:transparent;border:2.5px solid rgba(87,217,119,.9);border-radius:18px;color:#57d977;font-size:23px;font-weight:900;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8)}
+#fieldArriveBtn:disabled{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.55)}
+#fieldArriveBtn.done{background:rgba(46,158,91,.28);color:#b9f4cd}
+#gpsOverlay.unlocked #fieldArriveBtn{height:50px;font-size:19px}
+#mpMembers .mpArr{color:#57d977;font-weight:900}
+#mpManage .mpArr{color:#1e7d46;font-weight:900}
+@media (prefers-color-scheme:dark){#mpManage .mpArr{color:#57d977}}
+#mpManage .mpManageRow{grid-template-columns:12px minmax(0,1fr) auto 56px}
+#mpManage .mpManageState{width:auto;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+.meetTimeRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.meetTimeRow button{height:44px;min-height:44px;min-width:0;padding:0 4px;border-radius:12px;border:1.5px solid var(--border);background:transparent;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+.meetTimeRow button.on{border-color:var(--accent);color:var(--accent);background:var(--sel)}
+#mpArriveBtn{width:100%;height:54px;min-height:54px;margin-top:8px;border-radius:14px;border:2px solid #2e9e5b;background:transparent;color:#1e7d46;font-size:17px;font-weight:900;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpArriveBtn:disabled{border-color:var(--border);color:var(--muted);opacity:.6}
+#mpArriveBtn.done{background:rgba(46,158,91,.16)}
+@media (prefers-color-scheme:dark){#mpArriveBtn{color:#57d977}}
+#mpArriveList{margin-top:6px}
+#mpArriveList .arrRow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:8px;height:30px;font-size:13.5px;font-weight:700;white-space:nowrap}
+#mpArriveList .arrName{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#mpArriveList .arrState{text-align:right;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+#mpArriveList .arrDot{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff}
+.plainNote{height:20px;line-height:20px;margin-top:6px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onboard{position:fixed;inset:0;z-index:80;background:rgba(10,24,38,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+#onboard[hidden]{display:none!important}
+#onboardCard{width:min(430px,100%);background:var(--panel-solid);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:22px 20px 16px}
+#onboardStep{height:20px;line-height:20px;font-size:12.5px;font-weight:900;color:var(--accent)}
+#onboardTitle{height:44px;line-height:44px;font-size:27px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onboardBody{height:96px;font-size:16.5px;line-height:1.6;color:var(--ink);overflow:hidden}
+#onboardDots{display:flex;gap:7px;height:18px;align-items:center}
+#onboardDots span{width:9px;height:9px;border-radius:50%;background:var(--border)}
+#onboardDots span.on{background:var(--accent)}
+#onboardBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#onboardBtns button{height:54px;min-height:54px;border-radius:14px;border:1.5px solid var(--border);background:transparent;font-size:16px;font-weight:900;touch-action:manipulation}
+#onboardBtns #onboardNext{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.errReportBtn{width:100%;height:46px;min-height:46px;margin-top:10px;border-radius:12px;border:1.5px solid var(--border);background:transparent;font-size:14.5px;font-weight:800;touch-action:manipulation}
+.trustLine{margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+@media (max-height:560px){#fieldArriveBtn{height:48px;font-size:19px}#fieldNet{height:20px;line-height:20px;font-size:13px}}
+
+/* ===== v36 修正：訊息不截斷（LEO 2026-12-28）=====
+   按鈕外資訊字恢復 v33 級距（v33 資訊 12–13px／v34 現場資訊 14–24px，
+   兩版不同取較小能完整顯示者＝v33），取消 ellipsis 改完整顯示＋換行，
+   變動行預留固定高度防跳動。按鈕尺寸與按鈕主文字維持 v36 不動；
+   按鈕內副字改小字換行完整顯示。雪道名/速度大字為現場主顯示不動。 */
+/* 主頁提示列：v33 12px（手機 11px），完整換行，浮層往上長不推擠 */
+#hint{white-space:normal;overflow:visible;text-overflow:clip;text-align:center;
+  width:max-content;max-width:calc(100vw - 16px);line-height:1.5;
+  padding:5px 10px;border-radius:12px;box-sizing:border-box}
+/* toast：v33 12.5px，完整顯示可兩行，浮層不推擠 */
+#mpToast{white-space:normal;overflow:visible;text-overflow:clip;text-align:center;
+  width:max-content;max-width:calc(100vw - 24px);line-height:1.45;
+  padding:8px 14px;border-radius:18px;box-sizing:border-box;
+  min-height:40px;display:flex;align-items:center;justify-content:center}
+#mpToast[hidden]{display:none!important}
+/* 現場臉狀態行：fieldSub 18→13（v33 狀態行）、fieldNet 14.5→12.5（v33 說明行） */
+#fieldSub{height:auto;min-height:20px;line-height:20px;font-size:13px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#fieldNet{height:40px;min-height:40px;line-height:20px;font-size:12.5px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#fieldOffline{font-size:12.5px;white-space:normal;overflow:visible;
+  text-overflow:clip;text-align:center;line-height:1.45;border-radius:16px;
+  width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}
+#gpsBanner{font-size:12.5px;line-height:1.45;border-radius:18px;
+  overflow-wrap:anywhere}
+#gpsLockState{font-size:12.5px;height:auto;min-height:20px;line-height:20px;
+  white-space:normal;overflow-wrap:anywhere}
+/* 解鎖資訊臉：剖面/徽章/房間行 v33 11.5–12.5px，換行不裁切 */
+.gpsProfRow{white-space:normal;overflow:visible;flex-wrap:wrap;font-size:12px}
+/* 高程顯示加回現場臉鎖定狀態（LEO 2026-12-28，對照 v33 全螢幕截圖）：
+   高程剖面比對＋山頂/山腳/目前高程＋已滑/距雪道/剩餘/速度，
+   固定在狀態行與朋友列之間，全透明小字，不推擠按鈕、不變半螢幕；
+   鎖定/解鎖同位置同尺寸不跳動。徽章與定位點顏色列維持解鎖才顯示。 */
+#gpsOverlay:not(.unlocked) .gpsProfRow{display:flex!important}
+#gpsOverlay:not(.unlocked) #gpsProfSvg{display:block!important}
+#gpsBadge{font-size:12px;overflow-wrap:anywhere}
+#mpPanel{font-size:12.5px;overflow:visible}
+#mpPanelTitle,#mpRoomLine{overflow-wrap:anywhere}
+/* 現場臉朋友列：22→12.5（v33 成員列），狀態 17→12.5、距離 20→12.5 */
+#mpMembers .mpM{grid-template-columns:12px minmax(0,1fr) auto auto;gap:7px;
+  height:auto;min-height:24px;font-size:12.5px;white-space:normal;line-height:1.45}
+#mpMembers .mpDot{width:10px;height:10px}
+#mpMembers .mpM>span.mpNameTxt{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere}
+#mpMembers .mpState,#mpMembers .mpStale{font-size:12.5px;text-align:right;
+  overflow-wrap:anywhere}
+#mpMembers .mpDist{font-size:12.5px;white-space:nowrap}
+#mpMembers .mpMore{height:auto;min-height:24px;font-size:12.5px;line-height:1.45}
+/* 說話中：18→12.5，預留一行、長名單換行 */
+#mpSpeaking{font-size:12.5px;min-height:22px;line-height:22px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* 現場臉集合點行：24→13（v33 狀態行），預留兩行高完整顯示 */
+#mpMeetLine{height:44px;min-height:44px;font-size:13px;line-height:20px;
+  white-space:normal;overflow:visible;align-items:center}
+#mpMeetLine .mpMeetTxt{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere}
+#mpMeetArrow{font-size:16px}
+/* 按鈕內副字：14→12 換行完整顯示（按鈕高 78 與主字 24 不動） */
+#fieldHomeBtn .fhMain{white-space:normal;overflow:visible;text-overflow:clip;
+  line-height:1.15}
+#fieldHomeBtn .fhSub{font-size:11.5px;line-height:1.3;white-space:normal;
+  overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* 定位中 toast 浮在鎖定鈕上方，不蓋解鎖大按鈕（浮層、pointer-events none） */
+#app.gpsOn #mpToast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),
+  var(--bottom-padding,0px)))}
+#gpsPocketBtn small{font-size:12px;line-height:1.35;white-space:normal;
+  overflow-wrap:anywhere}
+#fieldArriveBtn,#mpArriveBtn{white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.25}
+/* 多人分頁：狀態/通知 v33 13px，完整換行（原 2 行 clamp 會切字） */
+#mpStatus{height:auto;min-height:38px;display:block;overflow:visible;
+  -webkit-line-clamp:none;overflow-wrap:anywhere}
+#mpNotice{min-height:42px;height:auto;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere}
+.gpsShortNote,.plainNote{height:auto;min-height:20px;line-height:20px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* 集合點名稱/副字/同步狀態：名稱 17→15（v33 名稱級），全部換行 */
+#mpMeetCur{height:auto;min-height:48px}
+#mpMeetCurName{height:auto;min-height:24px;line-height:24px;font-size:15px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#mpMeetCurSub{height:auto;min-height:20px;line-height:20px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#mpMeetSync{height:auto;min-height:20px;line-height:20px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* 到達清單/成員管理列：v33 13.5/13px，狀態與名字換行不截斷 */
+#mpArriveList .arrRow{grid-template-columns:12px minmax(72px,1fr) minmax(0,1.6fr);
+  height:auto;min-height:30px;padding:3px 0;white-space:normal;line-height:1.45}
+#mpArriveList .arrName{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere}
+#mpArriveList .arrState{white-space:normal;overflow:visible;
+  text-overflow:clip;max-width:none;overflow-wrap:anywhere}
+#mpManage .mpManageRow{grid-template-columns:12px minmax(64px,1fr) minmax(0,1.5fr) 56px;
+  height:auto;min-height:48px;padding:5px 0;box-sizing:border-box}
+#mpManage .mpManageName{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;line-height:1.45}
+#mpManage .mpManageState{white-space:normal;overflow:visible;
+  text-overflow:clip;max-width:none;line-height:1.45;overflow-wrap:anywhere}
+/* 已知地點列/地圖選點提示：名字與說明換行完整顯示 */
+.mpKnownRow{height:auto;min-height:52px;padding-top:7px;padding-bottom:7px;
+  box-sizing:border-box}
+.mpKnownName,.mpKnownSub{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere}
+#meetPickHint{font-size:13px;white-space:normal;overflow:visible;
+  text-overflow:clip;text-align:center;line-height:1.45;border-radius:18px;
+  width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}
+#meetPickNear{height:auto;min-height:20px;line-height:20px;white-space:normal;
+  overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* 就緒檢查：標題 15→13.5、列 14→13（v33 資訊級），換行完整顯示 */
+#fieldReady .frTitle{font-size:13.5px;line-height:1.45}
+#fieldReady .frTitle>span{min-width:0;overflow-wrap:anywhere}
+#fieldReady .frRow{font-size:13px}
+#fieldReady .frRow>span:last-child{min-width:0;overflow-wrap:anywhere}
+/* 引導：標題 27→20 換行預留兩行、內文 16.5→14.5 預留五格高，不切字 */
+#onboardTitle{height:auto;min-height:52px;line-height:26px;font-size:20px;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#onboardBody{height:auto;min-height:116px;font-size:14.5px;overflow:visible;
+  overflow-wrap:anywhere}
+/* 可信度來源/清單/雪場選單資訊行：維持 v33 12–12.5px，換行不截斷 */
+.trustLine,#layerLegend,#side .sub{overflow-wrap:anywhere}
+.item>span:first-child{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;text-align:left}
+.resortItem .rName{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere}
+.resortItem .rSub{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere}
+.gpsBoundName{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere}
+@media (max-height:560px){
+  #fieldNet{height:auto;min-height:20px}
+  #mpMeetLine{height:40px;min-height:40px}
+  #mpMembers .mpM{min-height:22px;font-size:12.5px}
+  #gpsProfSvg{height:28px}
+}
+
+/* ===== v36 字高全面同 v33（LEO 2026-12-28「字高也要同v33，不然畫面太亂了」）=====
+   現場臉按鈕外文字一律 v33 級距：標題/雪道名 12.5–13px、資訊 11.5–12.5px、
+   行高 1.45（約 17–19px）；雪道名 36→13、速度 30→12.5 一併縮回。
+   按鈕盒維持 v36（78/60/64/100px），按鈕主字對齊 v33 解鎖鈕 18px、副字 11.5px。 */
+#gpsProfile{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+#fieldRunRow{height:auto;min-height:20px;gap:7px}
+#fieldDiffDot{width:10px;height:10px;border-width:2px}
+#fieldRun{font-size:13px;font-weight:800;line-height:19px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#fieldSpeed{font-size:12.5px;font-weight:800;line-height:19px}
+#fieldSpeed small{font-size:11px}
+#gpsOverlay.unlocked #fieldRun{font-size:13px}
+#gpsOverlay.unlocked #fieldSpeed{font-size:12.5px}
+#gpsOverlay.unlocked #fieldRunRow{height:auto;min-height:20px}
+#fieldSub{font-size:12.5px;line-height:18px;min-height:18px}
+#fieldNet{font-size:11.5px;line-height:17px;height:34px;min-height:34px}
+.gpsProfRow{font-size:11.5px;line-height:17px}
+.gpsProfRow b{font-size:12.5px}
+#gpsBadge{font-size:11.5px;line-height:17px}
+#gpsBadge b{font-size:12.5px}
+#mpPanel{font-size:11.5px;line-height:17px}
+#mpPanel b.mpTitle{font-size:12.5px}
+#mpMembers .mpM{font-size:12px;line-height:17px;min-height:20px}
+#mpMembers .mpState,#mpMembers .mpStale,#mpMembers .mpDist{font-size:12px}
+#mpMembers .mpMore{font-size:12px;line-height:17px;min-height:20px}
+#mpSpeaking{font-size:12px;line-height:18px;min-height:18px}
+#mpMeetLine{font-size:12.5px;line-height:18px;height:38px;min-height:38px}
+#mpMeetArrow{font-size:14px}
+#fieldOffline,#gpsBanner{font-size:12px;line-height:17px}
+#gpsLockState{font-size:11.5px;line-height:17px;min-height:17px}
+/* 按鈕主字 v33 18px（盒不縮）、副字 11.5px */
+#fieldHomeBtn .fhMain{font-size:18px;line-height:1.25}
+#fieldHomeArrow{font-size:18px}
+#fieldHomeBtn .fhSub{font-size:11.5px;line-height:16px}
+#gpsPocketBtn{font-size:18px;line-height:1.25}
+#gpsPocketBtn small{font-size:11.5px;line-height:16px}
+#fieldArriveBtn{font-size:18px;line-height:1.25}
+#gpsUnlock{font-size:18px}
+#gpsPttBtn{font-size:18px}
+#gpsOverlay.unlocked #fieldHomeBtn .fhMain,#gpsOverlay.unlocked #gpsPocketBtn{font-size:18px}
+#gpsOverlay.unlocked #fieldArriveBtn{font-size:16px}
+#gpsOverlay.unlocked #gpsPttBtn{font-size:16px}
+.gpsUnlockedBtns button{font-size:14px}
+#gpsForkChoice button{font-size:18px;line-height:1.25}
+#gpsForkChoice button small{font-size:11.5px}
+/* 其他頁資訊字高同 v33：引導標題 19/內文 13.5、就緒與多人資訊 12.5–13 */
+#onboardTitle{font-size:19px;line-height:24px;min-height:48px}
+#onboardBody{font-size:13.5px;line-height:1.6;min-height:108px}
+#fieldReady .frTitle{font-size:13px;line-height:18px}
+#fieldReady .frRow{font-size:12.5px;line-height:18px}
+#mpMeetCurName{font-size:14px;line-height:20px;min-height:20px}
+#mpArriveList .arrRow{font-size:12.5px;line-height:18px}
+@media (max-height:560px){
+  #fieldRun{font-size:13px}#fieldSpeed{font-size:12.5px}
+  #fieldSub{font-size:12.5px}
+  #mpMembers .mpM{font-size:12px;min-height:19px}
+  #mpMeetLine{font-size:12.5px;height:36px;min-height:36px}
+  #gpsPttBtn{font-size:18px}
+}
+
+/* ===== v36 現場臉去重複資訊（LEO 2026-12-28「重複資訊太多了」）=====
+   每項只留一處：速度右上、剩餘剖面列、集合點黃色行、模擬剖面小標籤。
+   朋友列名字・狀態・距離靠左相連，刪右側獨立距離欄。
+   字高同 v33、按鈕盒 v36 不變、全透明不推擠。 */
+#gpsBadge{display:none!important}
+#mpMembers .mpM{grid-template-columns:12px auto auto auto;justify-content:start;gap:7px}
+#mpMembers .mpDist{text-align:left}
+#fieldHomeBtn .fhSub:empty{display:none}
+/* 每行再貼一點（LEO 追加）：字級 v33 不變，行高/區塊間距收緊，不重疊 */
+#fieldRunRow{min-height:18px}
+#fieldRun,#fieldSpeed{line-height:17px}
+#fieldSub{line-height:16px;min-height:16px}
+#fieldNet{line-height:15px;height:30px;min-height:30px}
+.gpsProfRow{line-height:15px}
+#mpPanel{margin-top:3px;padding-top:3px}
+#mpMembers .mpM{line-height:15px;min-height:17px}
+#mpMembers .mpMore{line-height:15px;min-height:17px}
+#mpSpeaking{line-height:16px;min-height:16px}
+#mpMeetLine{line-height:16px;height:34px;min-height:34px}
+#gpsLockState{line-height:15px;min-height:15px;margin-bottom:3px}
+#gpsOverlay.unlocked .gpsColors small{white-space:nowrap;flex:none}
+
+/* ===== v36 資訊一行顯示（LEO 2026-12-28「資訊能一行就一行 不要換行 增加高度」
+   ＋「名單 一行一位」）=====
+   現場臉與資訊行全部單行固定高、取消兩行預留；文字寫法縮短裝進一行，
+   字級維持 v33；極長名稱才 ellipsis，完整名在多人分頁/集合點卡可見。
+   名單一人一行（朋友列/到達清單/成員管理列），每行內狀態距離單行。
+   按鈕盒 v36 大小不變，副字一行。說明收合內容可換行不在此限。 */
+#fieldRunRow{flex-wrap:nowrap;min-height:17px}
+#fieldRun{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#fieldSpeed{white-space:nowrap;flex:none}
+#fieldSub{height:16px;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fieldNet{height:15px;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpsProfRow{flex-wrap:nowrap;white-space:nowrap;height:15px;min-height:15px}
+.gpsProfRow>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mpPanelTitle,#mpRoomLine{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gpsOverlay.unlocked #mpPanelTitle,#gpsOverlay.unlocked #mpRoomLine{display:inline}
+#mpMembers{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}
+#mpMembers .mpM{display:grid;grid-template-columns:12px minmax(0,auto) auto auto;justify-content:start;align-items:center;gap:7px;height:17px;min-height:17px;white-space:nowrap}
+#mpMembers .mpNameTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mpMembers .mpState,#mpMembers .mpStale,#mpMembers .mpDist{white-space:nowrap;flex:none}
+#mpMembers .mpMore{height:17px;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpSpeaking{height:16px;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpMeetLine{height:16px;min-height:16px;white-space:nowrap}
+#mpMeetLine .mpMeetTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#fieldOffline,#gpsBanner{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 24px)}
+#gpsLockState{height:15px;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fieldHomeBtn .fhMain{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fieldHomeBtn .fhSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:15px}
+#gpsPocketBtn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:15px}
+#fieldArriveBtn,#mpArriveBtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gpsForkChoice button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 其他頁資訊行：就緒檢查/到達清單/成員列/集合點卡，一行一位單行 */
+#fieldReady .frTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fieldReady .frRow{white-space:nowrap;height:18px;min-height:18px}
+#fieldReady .frRow>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mpArriveList .arrRow{grid-template-columns:12px minmax(0,1fr) auto;height:26px;min-height:26px;padding:0;white-space:nowrap;line-height:18px}
+#mpArriveList .arrName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mpArriveList .arrState{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+#mpManage .mpManageRow{grid-template-columns:12px minmax(0,1fr) auto 56px;height:40px;min-height:40px;padding:0;white-space:nowrap}
+#mpManage .mpManageName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:18px}
+#mpManage .mpManageState{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:18px}
+#mpMeetCur{min-height:38px}
+#mpMeetCurName{height:20px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpMeetCurSub{height:18px;min-height:18px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpMeetSync{height:18px;min-height:18px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpKnownName,.mpKnownSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:560px){
+  #fieldNet{height:15px;min-height:15px}
+  #mpMeetLine{height:16px;min-height:16px}
+  #mpMembers .mpM{height:17px;min-height:17px}
+}
 </style>
 </head>
 <body>
@@ -1091,7 +1405,7 @@ details.more summary{min-height:40px;display:flex;align-items:center}
     <div class="topRow topRow1">
       <button id="resortBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="resortMenu"
         aria-label="選擇國家、縣市與雪場，目前日本北海道二世古"><span id="resortCountry">日本</span><span id="resortTitle">二世古</span><span
-        id="resortTag" class="statusTag" hidden></span><span class="chev" aria-hidden="true">▾</span></button>
+        id="resortTag" class="statusTag" hidden></span><span id="resortTrust" class="trustB" title="資料可信度">B 開放資料</span><span class="chev" aria-hidden="true">▾</span></button>
       <div class="group dimGroup" role="group" aria-label="2D／3D 檢視">
         <button class="pill dim on" data-v="3d" aria-pressed="true">3D</button>
         <button class="pill dim" data-v="2d" aria-pressed="false">2D</button>
@@ -1112,6 +1426,13 @@ details.more summary{min-height:40px;display:flex;align-items:center}
         <div class="layerDivider"></div>
         <button class="layerRow" id="nameBtn" aria-pressed="false"
           aria-label="名稱標籤，雪道、纜車與設施名稱"><span>名稱標籤<span class="rowSub">雪道、纜車與設施名稱</span></span><span class="switch" aria-hidden="true"></span></button>
+        <details id="layerLegend"><summary>▸ 圖例：資料可信度</summary>
+          <div>A 官方校正：官方規格查核＋逐條官方長度覆蓋高、推定雪道少。<br>
+          B 開放資料：走向來自 OpenStreetMap 等開放資料，官方規格有查核但未達 A。<br>
+          C 推定為主：推定中心線雪道超過三成，虛線＋淡色呈現，位置僅供參考。<br>
+          未確認：來源註記查不到，不編造等級。<br>
+          虛線＋淡色＝推定中心線；灰色虛線＝歷史／未開放層；棕色虛線纜車＝人工描繪。</div>
+        </details>
       </div>
       </div>
       <div class="menuWrap">
@@ -1129,6 +1450,8 @@ details.more summary{min-height:40px;display:flex;align-items:center}
           class="chev" aria-hidden="true">▾</span></button>
         <div id="moreMenu" role="group" aria-label="更多" hidden>
           <button class="layerRow" id="hintBtn"><span>操作說明</span><span class="menuCheck" aria-hidden="true">？</span></button>
+          <button class="layerRow" id="guideBtn"><span>使用說明（新手引導）</span><span class="menuCheck" aria-hidden="true">›</span></button>
+          <button class="layerRow" id="errExportBtn"><span>匯出錯誤回報</span><span class="menuCheck" id="errExportCount" aria-hidden="true">0</span></button>
         </div>
       </div>
     </div>
@@ -1227,8 +1550,9 @@ details.more summary{min-height:40px;display:flex;align-items:center}
       <div id="fieldHead">
         <div id="fieldRunRow"><span id="fieldDiffDot" aria-hidden="true"></span><span id="fieldRun">—</span><span id="fieldSpeed">—<small> km/h</small></span></div>
         <div id="fieldSub">定位中…</div>
+        <div id="fieldNet">訊號檢查中…</div>
       </div>
-      <div class="gpsProfRow"><b>高程剖面比對</b>
+      <div class="gpsProfRow"><b>高程</b>
         <span id="gpsProfCur">目前 — m</span></div>
       <svg id="gpsProfSvg" viewBox="0 0 360 36" preserveAspectRatio="none" aria-hidden="true">
         <polyline id="gpsProfLine" fill="none" stroke="#5db2ff" stroke-width="2.5"/>
@@ -1239,8 +1563,7 @@ details.more summary{min-height:40px;display:flex;align-items:center}
       </svg>
       <div class="gpsProfRow"><span id="gpsDoneDist">已滑 —</span>
         <span id="gpsNear">距雪道 —</span>
-        <span id="gpsRemain">剩餘 —</span>
-        <span id="gpsSpeed">速度 —</span></div>
+        <span id="gpsRemain">剩餘 —</span></div>
       <div id="gpsBadge"><b id="gpsBadgeTitle">—</b>
         <span id="gpsBadgeStatus" class="warn">● 定位中…</span>
         <span id="gpsBadgeCoord">—</span></div>
@@ -1268,10 +1591,11 @@ details.more summary{min-height:40px;display:flex;align-items:center}
         <div id="fieldRow2">
           <button id="fieldHomeBtn" type="button" aria-label="回山腳方向與直線距離"><span class="fhMain"><span id="fieldHomeArrow" aria-hidden="true">↑</span><span id="fieldHomeTxt">回山腳</span></span><span class="fhSub" id="fieldHomeSub">未設定</span></button>
           <button id="gpsPocketBtn" type="button"
-            aria-label="口袋黑屏模式：畫面全黑、定位持續，長按黑畫面 2 秒離開">口袋黑屏<small>省電・定位持續</small></button>
+            aria-label="口袋黑屏模式：畫面全黑、定位持續，長按黑畫面 2 秒離開">口袋黑屏<small>全黑・定位對講繼續</small></button>
         </div>
+        <button id="fieldArriveBtn" type="button" disabled>尚未設定集合點</button>
       </div>
-      <div id="gpsLockState">已自動鎖定・防誤觸</div>
+      <div id="gpsLockState">已鎖定・防誤觸</div>
       <button id="gpsUnlock" aria-label="長按解鎖"><div id="gpsUnlockFill"></div><span>長按解鎖</span></button>
       <div class="gpsUnlockedBtns">
         <button id="gpsRelockBtn">鎖定</button>
@@ -1289,7 +1613,8 @@ details.more summary{min-height:40px;display:flex;align-items:center}
     <div id="pocketHint">口袋黑屏模式・定位持續中
       <small>長按黑畫面 2 秒回到地圖</small>
       <small>不能切 App、不能按電源鍵鎖屏，否則定位暫停</small>
-      <small id="pocketPttHint" hidden>對講機：下半部按住說話・上半部長按 2 秒離開</small></div>
+      <small id="pocketPttHint" hidden>對講機：下半部按住說話・上半部長按 2 秒離開</small>
+      <small id="pocketBattHint">口袋黑屏省電中・長按 2 秒退出</small></div>
     <div id="pocketProg"></div>
   </div>
   <div id="gpsSheetWrap" hidden>
@@ -1324,10 +1649,11 @@ details.more summary{min-height:40px;display:flex;align-items:center}
       <div class="gpsStep">定位點顏色</div>
       <div class="gpsColorRow" id="gpsSheetColors"></div>
           <div id="fieldReady" aria-label="出發前就緒檢查">
-            <div class="frTitle"><span>出發前就緒檢查（離線可用性）</span><button id="fieldReadyCheck" type="button">重新檢查</button></div>
+            <div class="frTitle"><span>出發前就緒檢查（沒訊號時地圖還能不能用）</span><button id="fieldReadyCheck" type="button">重新檢查</button></div>
             <div class="frRow"><span class="frMark" id="readyCacheMark">…</span><span id="readyCache">離線快取：檢查中…</span></div>
             <div class="frRow"><span class="frMark" id="readyGpsMark">…</span><span id="readyGps">定位權限：檢查中…</span></div>
             <div class="frRow"><span class="frMark" id="readyRoomMark">…</span><span id="readyRoom">多人房間：檢查中…</span></div>
+            <div class="frRow"><span class="frMark" id="readyBattMark">…</span><span id="readyBatt">電量：檢查中…</span></div>
           </div>
           <button id="gpsStartBtn">◎ 開始定位</button>
           <button id="gpsSimBtn">模擬展示</button>
@@ -1342,6 +1668,7 @@ details.more summary{min-height:40px;display:flex;align-items:center}
           <details class="more gpsDetails">
             <summary>▸ 說明：定位與口袋模式</summary>
             <div class="moreBody">
+      <p class="gpsSheetNote inDetails">口袋黑屏：螢幕全黑但定位對講繼續，省電防誤觸，長按退出。離線就緒：出發前檢查沒訊號時地圖還能不能用。鎖屏不斷房：鎖屏不會被踢出房間，解鎖自動回來。</p>
       <p class="gpsSheetNote inDetails">開始定位後進入全螢幕 3D 俯視跟隨，畫面自動轉向行進方向（前方朝上、定位點在下方三分之一），指北針同步轉動，模擬展示同樣轉向；解鎖後上方高程剖面同步標出定位點，
         並自動鎖定防誤觸，長按大按鈕解鎖（解鎖後可單指拖曳、雙指捏合縮放地圖，鎖定後回到行進方向跟隨）。開始後手機會詢問是否允許使用定位；未加入多人房間時定位點只顯示在目前畫面，加入房間後同房成員可看到你的即時位置，離開房間即停止分享。
         山區或室內訊號差時位置會漂移，精度看雪道名下方文字（± 公尺）。模擬展示沿雪道自動滑行，不需真實定位。定位全螢幕下方「口袋黑屏」：畫面全黑、停止畫地圖省電，GPS 與多人位置持續更新，手機不會自動鎖屏，可放口袋；長按黑畫面 2 秒回到地圖。口袋模式不能切 App、不能按電源鍵鎖屏，否則定位暫停。真機 GPS 尚未實測，首次使用請先在山腳確認定位點與實際位置吻合。</p>
@@ -1375,12 +1702,21 @@ details.more summary{min-height:40px;display:flex;align-items:center}
               <div id="mpKnownHead"><span>已知地點・點一下即設</span><button id="mpKnownClose" type="button">收起</button></div>
               <div id="mpKnownList" data-scroll role="listbox" aria-label="已知地點清單"></div>
             </div>
+            <div class="meetTimeRow" role="group" aria-label="集合時間">
+              <button type="button" data-meet-time="none" class="on">不設時間</button>
+              <button type="button" data-meet-time="15">15 分後</button>
+              <button type="button" data-meet-time="30">30 分後</button>
+              <button type="button" data-meet-time="hour">下個整點</button>
+            </div>
             <div class="meetBtnRow2">
               <button id="mpMeetCancel" type="button" disabled>取消集合點</button>
               <button id="mpMeetRestore" type="button" disabled>復原上一個點</button>
             </div>
+            <button id="mpArriveBtn" type="button" disabled>尚未設定集合點</button>
+            <div id="mpArriveList" aria-label="到達狀態"></div>
           </div>
-          <p class="gpsShortNote">任何成員都可改點，改點會通知全員。</p>
+          <p class="gpsShortNote">任何成員可改點・距離為直線距離</p>
+          <p class="plainNote">鎖屏不踢出房間，解鎖自動回來</p>
           <details class="more gpsDetails">
             <summary>▸ 說明：房間與版本</summary>
             <div class="moreBody">
@@ -1388,7 +1724,7 @@ details.more summary{min-height:40px;display:flex;align-items:center}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-28 集合點優化 v35 · 242 項（地圖選點／已知地點／我現在位置三設法、改點通知、取消復原、同步狀態、旗標邊緣釘住；現場模式全螢幕全透明不變。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-28 到達狀態 v36 · 242 項（集合點到達狀態與集合時間、新手引導、資料可信度 A/B/C 標籤與錯誤回報、弱網提示與省電定位；現場模式全螢幕全透明不變。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -1400,6 +1736,7 @@ details.more summary{min-height:40px;display:flex;align-items:center}
           </div>
           <button id="mpPttHold" type="button" disabled>按住說話</button>
           <p class="gpsShortNote" id="pttHintLine">先到「多人」分頁加入房間，再開啟對講機。</p>
+          <p class="plainNote">口袋黑屏省電防誤觸，長按退出</p>
           <details class="more gpsDetails">
             <summary>▸ 說明：鎖屏不斷房、解鎖自動回來</summary>
             <div class="moreBody">
@@ -1409,6 +1746,18 @@ details.more summary{min-height:40px;display:flex;align-items:center}
         </div>
       </div>
     </section>
+  </div>
+  <div id="onboard" hidden role="dialog" aria-label="新手引導">
+    <div id="onboardCard">
+      <div id="onboardStep">第 1 步／共 3 步</div>
+      <div id="onboardTitle">選雪場看 3D 地形</div>
+      <div id="onboardBody">點上方雪場名，選你要去的雪場，先看 3D 地形和雪道怎麼分布。</div>
+      <div id="onboardDots"><span class="on"></span><span></span><span></span></div>
+      <div id="onboardBtns">
+        <button id="onboardSkip" type="button">跳過</button>
+        <button id="onboardNext" type="button">下一步</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3348,6 +3697,25 @@ const COUNTRIES=[
 /* Default resort on load (and fallback for an unknown key): the first
    resort of the first country in the catalogue — Japan's first. */
 const DEFAULT_RESORT_KEY=COUNTRIES[0].regions[0].resorts[0];
+/* v36 資料可信度分級表：2026-12-28 由 packed 資料＋各雪場 noteHtml 來源註記
+   離線盤點生成（242 座）。規則：C=推定雪道>30%；A=官方規格查核（日期）
+   ＋官方長度覆蓋>=90%＋推定<=10%；B=走向開放資料或官方查核未達 A；
+   ?=來源註記查不到，標未確認不編造。值=[級,查核日期,來源,官方長度覆蓋%,推定雪道數,雪道名數] */
+const RESORT_TRUST={"phoenix":["B","","",81,3,21],"alpensia":["B","","",100,1,7],"vivaldi":["A","2026-12-18","",100,1,12],"elysian":["A","2026-12-18","elysian.co.kr 雪道頁",100,1,11],"jisan":["B","2026-12-18","jisanresort.co.kr 雪道圖頁",100,2,11],"oakvalley":["B","","",100,3,12],"high1":["B","2026-12-18","high1.com；查核時官方雪道頁直接開啟失敗，逐條數值經搜尋索引與二手整理交叉核對，來源見各資訊卡備註",100,3,20],"wellihilli":["B","2026-12-18","wellihillipark.com 概覽／逐條／設施頁",95,3,21],"muju":["B","2026-12-18","mdysresort.com 雪道／纜車規格頁；開季與安丹特重開為媒體轉述官方公告",66,0,32],"konjiam":["B","2026-12-18","konjiamresort.co.kr 韓文雪道／纜車頁",82,2,11],"edenvalley":["A","2026-12-18","edenvalley.co.kr 雪道介紹頁，內容為圖片、文字擷取不到，數值經直營滑雪學校雪道頁與多個引用官方規格的來源交叉核對；26/27 公告經二手整理交叉核對，建議複核官方公告",100,0,7],"o2":["C","2026-12-18","o2resort.com",100,14,14],"niseko":["B","2026-12-18","Niseko United 與各區官方頁",75,1,79],"rusutsu":["A","2026-12-18","rusutsu.com 雪道頁與纜車券頁",97,0,38],"naeba":["B","2026-12-18","王子飯店苗場／神樂官方頁",100,6,58],"hakuba-happo":["B","2026-12-18","happo-one.jp",64,0,25],"hakuba-goryu47":["C","2026-12-18","hakubagoryu.jp 與 hakuba47.co.jp",100,24,24],"hakuba-iwatake":["C","2026-12-18","iwatake-mountain-resort.com",67,5,12],"hakuba-tsugaike":["B","2026-12-18","tsugaike.gr.jp",85,2,13],"hakuba-cortina":["A","2026-12-18","hgp.co.jp/cortina 與 hakunori.com",93,1,29],"hakuba-kashimayari":["A","2026-12-18","kashimayari.net",100,1,11],"hakuba-sanosaka":["C","2026-12-18","sanosaka.jp",50,6,8],"hakuba-jiigatake":["B","2026-12-18","jiigatake.com",83,1,6],"furano":["B","2026-12-18","princehotels.co.jp 富良野雪道頁與英文頁",100,5,28],"tomamu":["A","2026-12-18","snowtomamu.jp 雪道頁",100,0,29],"nozawa":["B","2026-12-18","nozawaski.com 運行狀況頁與英文 Trail Guide，逐條長度以舊官方提供表交叉",77,9,44],"shiga-okushiga":["?","","",100,1,10],"shiga-yakebitai":["?","","",100,3,21],"shiga-central-west":["?","","",100,6,21],"shiga-central-east":["?","","",100,5,24],"shiga-kumanoyu":["C","","",94,5,16],"shiga-yokoteyama":["?","","",100,3,15],"kiroro":["A","2026-12-18","kiroro.co.jp",100,0,25],"teine":["C","2026-12-18","sapporo-teine.com",100,5,15],"zao":["C","2026-12-18","zaomountainresort.com",100,20,29],"appi":["A","2026-12-18","appi.co.jp",100,0,21],"gala":["A","2026-12-18","gala.co.jp",100,1,19],"myoko-suginohara":["A","2026-12-18","princehotels.co.jp 杉之原",100,1,19],"myoko-ikenotaira":["C","2026-12-18","alpenblick-resort.com",100,16,17],"myoko-akakura":["B","2026-12-18","akr-ski.com／akakura-ski.com",100,3,26],"madarao":["B","2026-12-18","madarao.jp／tangram.jp",100,11,53],"arai":["C","2026-12-18","樂天新井官方頁與搜尋索引交叉",100,6,14],"sapporo-kokusai":["B","2026-12-18","sapporo-kokusai.jp",100,2,8],"sahoro":["B","2026-12-18","sahoro-resort.com",100,3,22],"shizukuishi":["C","2026-12-18","princehotels.co.jp",100,21,21],"geto-kogen":["B","2026-12-18","getokogen.com",100,4,15],"joetsu-kokusai":["C","2026-12-18","jkokusai.co.jp",92,22,24],"ishiuchi-maruyama":["C","2026-12-18","ishiuchi.or.jp",100,14,28],"karuizawa-prince":["C","2026-12-18","princehotels.co.jp",100,9,16],"nekoma":["B","2026-12-18","nekoma.co.jp",100,7,36],"aomori-spring":["B","","",100,5,25],"hakkoda":["C","","",100,5,7],"tazawako":["B","","",100,5,18],"kamui":["B","","",100,5,27],"marunuma":["C","","",100,6,19],"kawaba":["C","","",100,6,16],"hunter-shiobara":["C","","",100,16,16],"sugadaira-davos":["C","","",100,16,17],"sugadaira-taro":["C","","",100,16,17],"sugadaira-pinepeak":["C","","",100,25,26],"ontake":["C","","",100,17,18],"jam-fukui":["C","","",100,16,16],"takasu-dynaland":["B","","",100,7,35],"biwako-valley":["B","","",100,0,9],"mizuho-highland":["C","","",100,13,13],"daisen":["C","","",100,9,9],"ishizuchi":["C","","",100,3,3],"kuju":["C","","",100,12,14],"hakodate-nanae":["C","","",100,11,13],"asahidake":["C","","",100,3,7],"miyagi-zao-eboshi":["?","","",100,3,12],"miyagi-zao-sumikawa":["?","","",100,0,8],"miyagi-zao-shiraishi":["?","","",100,3,11],"miyagi-zao-shichikashuku":["?","","",100,1,6],"yuzawa-kogen":["C","","",100,10,10],"kandatsu":["B","","",100,1,17],"iwappara":["C","","",100,25,25],"oze-iwakura":["B","","",100,4,19],"kusatsu-onsen":["C","","",100,8,12],"kurumayama":["C","","",100,3,9],"togakushi":["B","","",100,7,26],"biwako-hakodateyama":["C","","",100,3,8],"kannabe":["C","","",100,6,6],"osorakan":["B","","",100,4,19],"niseko-moiwa":["B","","",100,1,10],"mount-racey":["C","","",100,17,19],"nayoro-piyashiri":["C","","",100,14,14],"inawashiro":["B","","",100,4,21],"grandeco":["C","","",100,12,16],"maiko":["C","","",100,21,28],"ryuoo":["C","","",100,6,16],"kurohime":["C","","",100,14,14],"iizuna":["C","","",100,13,13],"fujimi-panorama":["B","","",100,3,10],"norikura":["C","","",100,22,22],"meiho":["B","","",100,2,14],"winghills-shirotori":["C","","",100,21,21],"washigatake":["C","","",100,8,15],"togari-onsen":["C","","",100,18,18],"shirakaba-2in1":["C","","",100,7,15],"manza-onsen":["B","","",100,1,17],"yuzawa-nakazato":["C","","",100,10,18],"kagura-tashiro":["C","","",100,9,19],"okutone":["C","","",100,9,11],"houdaigi":["B","","",100,1,18],"katashina-kogen":["C","","",100,11,15],"tateshina":["C","","",100,3,6],"yeti":["C","","",100,2,6],"rokko":["C","","",100,4,4],"sapporo-bankei":["B","","",100,5,21],"asarigawa-onsen":["C","","",100,4,12],"otaru-tenguyama":["C","","",100,5,8],"pippu":["B","","",100,1,13],"tengendai-kogen":["C","","",100,7,10],"nikko-yumoto":["C","","",100,6,7],"fujiten":["C","","",100,4,12],"hirayu-onsen":["B","","",100,1,4],"jikepulin":["B","","",100,0,75],"keketuohai":["B","","",100,0,50],"jiangjunshan":["B","","",100,0,68],"tianshan-tianchi":["B","","",100,0,5],"silk-road-xinjiang":["B","","",100,0,14],"qinggeli-langshan":["B","","",100,0,6],"beidahu":["B","","",100,0,70],"songhuahu":["B","","",100,0,49],"changbaishan-wanda":["B","","",100,0,25],"wanfeng-tonghua":["B","","",100,0,28],"changbaishan-huamei":["B","","",100,0,10],"tiandingshan":["B","","",100,0,13],"yabuli":["B","","",100,0,26],"shengjie-yaolanshan":["B","","",100,0,12],"maoershan":["B","","",100,0,4],"wanlong":["B","","",100,0,33],"yunding-chongli":["B","","",100,0,35],"thaiwoo":["B","","",100,0,24],"fulong":["B","","",100,0,38],"xueruyi":["B","","",100,0,30],"cuiyunshan-yinhe":["B","","",100,0,11],"duolemeidi":["B","","",100,0,9],"shixuechuan":["B","","",100,0,10],"jinshanling":["B","","",100,0,19],"guojia-gaoshan":["B","","",100,0,20],"nanshan-beijing":["B","","",100,0,26],"yuyang":["B","","",100,0,9],"huaibei":["B","","",100,0,13],"meilingu":["B","","",100,0,13],"jinlongshan":["B","","",100,0,17],"mazongshan":["B","","",100,0,13],"tianqiaogou":["B","","",100,0,4],"dongbeiya":["B","","",100,0,11],"gongchangling":["B","","",100,0,11],"datong-wanlong-baidengshan":["B","","",100,0,15],"aoshan":["B","","",100,0,20],"xiling-xueshan":["B","","",100,0,11],"jiudingshan-taiziling":["B","","",100,0,10],"songding":["B","","",100,0,11],"lanzhou-longshan":["B","","",100,0,7],"whistler-mountain":["B","","",100,0,277],"big-white":["B","","",100,0,104],"red-mountain":["B","","",100,0,106],"tremblant":["B","","",100,0,113],"breckenridge":["B","","",100,0,211],"telluride":["B","","",100,0,133],"copper":["B","","",100,0,146],"park-city-side":["B","","",100,0,125],"snowbird":["B","","",100,0,253],"big-sky":["B","","",100,0,330],"heavenly":["B","","",100,0,129],"crystal":["B","","",100,0,136],"stowe":["B","","",100,0,127],"taos":["B","","",100,0,107],"blackcomb-mountain":["B","","",100,0,266],"fernie":["B","","",100,0,133],"cypress":["B","","",100,0,64],"lake-louise":["B","","",100,0,149],"vail":["B","","",100,0,213],"aspen-snowmass":["B","","",100,0,127],"winter-park":["B","","",100,0,172],"deer-valley":["B","","",100,0,228],"jackson-hole":["B","","",100,0,143],"sun-valley-dollar":["B","","",100,0,26],"palisades-olympic":["B","","",100,0,118],"northstar":["B","","",100,0,91],"stevens-pass":["B","","",100,0,74],"killington":["B","","",100,0,160],"whiteface":["B","","",100,0,102],"revelstoke":["B","","",100,0,71],"kicking-horse":["B","","",100,0,58],"sun-peaks":["B","","",100,0,116],"banff-sunshine":["B","","",100,0,108],"le-massif":["B","","",100,0,66],"beaver-creek":["B","","",100,0,164],"steamboat":["B","","",100,0,192],"canyons-side":["B","","",100,0,217],"alta":["B","","",100,0,126],"sun-valley-bald":["B","","",100,0,101],"mammoth":["B","","",100,0,158],"palisades-alpine":["B","","",100,0,13],"mt-bachelor":["B","","",100,0,94],"alyeska":["B","","",100,0,93],"sugarloaf":["B","","",100,0,155],"val-thorens":["A","2026-12-19","",100,0,129],"courchevel":["A","2026-12-19","",100,0,121],"val-disere":["A","2026-12-19","",100,0,95],"les-arcs":["A","2026-12-19","",100,0,153],"la-plagne":["A","2026-12-19","",100,0,160],"alpe-dhuez":["A","2026-12-19","",100,0,137],"zermatt":["A","2026-12-19","",100,0,79],"st-moritz":["A","2026-12-19","",100,0,39],"grindelwald-wengen":["A","2026-12-19","",100,0,46],"st-anton":["A","2026-12-19","",100,0,119],"kitzbuhel":["A","2026-12-19","",100,0,103],"ischgl":["A","2026-12-19","",100,0,99],"solden":["A","2026-12-19","",100,0,67],"mayrhofen":["A","2026-12-19","",100,0,71],"saalbach":["A","2026-12-19","",100,0,136],"obergurgl":["A","2026-12-19","",100,0,60],"cortina":["A","2026-12-19","",100,0,74],"alta-badia":["A","2026-12-19","",100,0,98],"madonna-di-campiglio":["A","2026-12-19","",100,0,43],"cervinia":["A","2026-12-19","",100,0,76],"meribel":["B","","",100,0,75],"tignes":["B","","",100,0,86],"chamonix":["B","","",100,0,82],"verbier":["B","","",100,0,49],"davos-klosters":["B","","",100,0,49],"engelberg-titlis":["B","","",100,0,27],"crans-montana":["B","","",100,0,15],"schladming":["B","","",100,0,101],"val-gardena":["B","","",100,0,111],"livigno":["B","","",100,0,76],"garmisch-partenkirchen":["B","","",100,0,27],"oberstdorf":["B","","",100,0,51],"baqueira-beret":["B","","",100,0,125],"sierra-nevada":["B","","",100,0,133],"grandvalira":["B","","",100,0,99],"trysil":["B","","",100,0,63],"are":["B","","",100,0,65],"levi":["B","","",100,0,45],"kranjska-gora":["B","","",100,0,2],"bansko":["B","","",100,0,15],"yongpyong":["B","2026-12-18","官方運行表與課程移動頁",0,1,0]};
+const TRUST_LABEL={A:'A 官方校正',B:'B 開放資料',C:'C 推定為主','?':'未確認'};
+function trustOf(key){const t=RESORT_TRUST[key];
+  if(!t)return{grade:'?',label:'未確認',date:'',site:'',cov:null,inf:null,names:null};
+  return{grade:t[0],label:TRUST_LABEL[t[0]]||'未確認',date:t[1]||'',site:t[2]||'',
+    cov:t[3],inf:t[4],names:t[5]}}
+function trustTagHtml(key){const t=trustOf(key);
+  return '<span class="rTrust trust'+(t.grade==='?'?'Q':t.grade)+'" title="資料可信度">'+t.label+'</span>'}
+function trustLineHtml(key){const t=trustOf(key);
+  const src=t.date?('官方規格查核 '+t.date+(t.site?'（'+t.site+'）':'')):
+    '來源日期未確認';
+  const cov=(t.cov!=null&&t.names)?('・官方長度覆蓋 '+t.cov+'%（'+t.names+' 條雪道）'):'';
+  const inf=(t.inf!=null&&t.names)?('・推定中心線 '+t.inf+' 條（虛線＋淡色）'):'';
+  return '資料可信度：'+t.label+'・'+src+cov+inf+
+    '。走向幾何以開放資料中心線為主，地形為公開高程取樣、非實測；細節見雪場說明。'}
 function resortShort(R){return R.title.split(' · ')[0]}
 function resortLoc(key){for(const c of COUNTRIES)for(const g of c.regions)
   if(g.resorts.indexOf(key)>=0)return{country:c,region:g};return null}
@@ -3357,6 +3725,9 @@ function syncResortChrome(R){const loc=resortLoc(R.key);
   document.getElementById('resortBtn').setAttribute('aria-label',
     '選擇國家、縣市與雪場，目前'+(loc?loc.country.name+loc.region.name:'')+resortShort(R)+
     (R.closedAll&&R.closedShort?'（'+R.closedShort+'）':''));
+  const tt=trustOf(R.key),rt=document.getElementById('resortTrust');
+  if(rt){rt.textContent=tt.label;rt.className='trust'+(tt.grade==='?'?'Q':tt.grade);
+    rt.title='資料可信度：'+tt.label+(tt.date?'・官方查核 '+tt.date:'・來源未確認')}
   const tag=document.getElementById('resortTag');
   if(R.closedAll&&R.closedShort){tag.textContent=R.closedShort;tag.hidden=false}
   else if(R.tagText){tag.textContent=R.tagText;tag.hidden=false}
@@ -5088,6 +5459,7 @@ function draw(){if(window.__pocketOn){window.__drawSkipped=
     for(const sl of DATA.slopes){
       if(!sl.name||seen.has(sl.name)||CUR.skipLabelNames.includes(sl.name))continue;
       seen.add(sl.name);
+      if(typeof GPS!=='undefined'&&GPS.active&&sl.name===GPS.run)continue;
       const isSel=sl.name===sel;
       if(!isSel&&!showNames)continue;
       const m=sl.pts[Math.floor(sl.pts.length/2)];
@@ -6168,7 +6540,7 @@ function travelInfoHtml(){
       ' <a href="'+e(r[2])+'" target="_blank" rel="noopener noreferrer">來源</a>').join('<br>')+
     '<br>數字為官方來源（查證 2026-12-23／24）；「推定適合」為建議、非官方宣稱；查不到者留空。</div>';
 }
-function renderSide(){const sideSt=side.scrollTop;side.innerHTML='<h2>雪道清單</h2><div class="sub">'+CUR.sideSub+'</div>'+travelInfoHtml()+
+function renderSide(){const sideSt=side.scrollTop;side.innerHTML='<h2>雪道清單</h2><div class="sub">'+CUR.sideSub+'</div><div class="sub">'+trustLineHtml(CUR.key)+'</div>'+travelInfoHtml()+
   ZONES.map(z=>'<h5>'+z[0]+'</h5>'+z[1].map(n=>
     '<button class="item" data-n="'+n+'"><span><span class="dot" style="background:'+(DATA.slopes.some(a=>a.name===n&&a.historic)&&!CUR.closedAll?'#7d8a97':COLORS[slopeDiff(n)])+'"></span>'+n+
     (DATA.slopes.some(a=>a.name===n&&a.inferred)?'（推定）':'')+
@@ -6257,6 +6629,11 @@ function select(n){sel=n;selLift=null;selFac=null;selCluster=null;selBldg=null;r
       :'<div style="margin-top:6px">官方逐條表未列，規格待查證。對應纜車：'+(i?i[5]:'')+
       (hasGeo?'　<button id="profBtn">剖面</button>':'')+'</div><div id="prof"></div>'+rideBtn+
       (meta?'<details class="more"><summary>備註</summary><div class="moreBody">'+meta.note+'</div></details>':''));
+  card.insertAdjacentHTML('beforeend',
+    '<div class="trustLine">'+trustLineHtml(CUR.key)+
+    (DATA.slopes.some(a=>a.name===n&&a.inferred)?'本條為推定中心線（虛線＋淡色），位置僅供參考。':'')+
+    '</div><button type="button" class="errReportBtn" data-err-report="'+
+    encodeURIComponent(n)+'">回報錯誤（存本機，可匯出）</button>');
   card.classList.add('show');card.scrollTop=0;
   bindClose();
   const pb=document.getElementById('profBtn');
@@ -6506,7 +6883,7 @@ function renderResortMenu(){const st=resortMenuBody.scrollTop;let any=false,html
           const sub=(R.subtitle||'').replace(/\s*·\s*(韓國|日本|中國|加拿大|美國|法國|瑞士|奧地利|義大利)$/,'');
           html+='<button class="resortItem resort'+(cur?' on':'')+'" data-r="'+R.key+'"'+
             (cur?' aria-current="true"':'')+'><span class="rMain"><span class="rName">'+
-            esc(resortShort(R))+(R.closedAll&&R.closedShort?
+            esc(resortShort(R))+trustTagHtml(R.key)+(R.closedAll&&R.closedShort?
               '<span class="statusTag">'+esc(R.closedShort)+'</span>':
               R.tagText?'<span class="statusTag">'+esc(R.tagText)+'</span>':'')+
             '</span><span class="rSub">'+esc(sub)+'</span></span>'+
@@ -9056,19 +9433,21 @@ function fieldHomeUpdate(){
   const btn=gpsEl('fieldHomeBtn');if(!btn)return;
   const t=fieldHomeTarget(),arrow=gpsEl('fieldHomeArrow'),
     txt=gpsEl('fieldHomeTxt'),sub=gpsEl('fieldHomeSub');
-  if(!t||!GPS.fix){txt.textContent='回山腳';
-    sub.textContent=GPS.fix?'未設定（無集合點與下站資料）':'定位後顯示方向';
+  if(!t||!GPS.fix){txt.textContent='回山腳';sub.style.display='';
+    sub.textContent=GPS.fix?'未設定':'定位後顯示方向';
     arrow.style.transform='rotate(0deg)';btn.dataset.home='';return}
   const d=(typeof mpHav==='function')?mpHav(GPS.fix,t):
     Math.hypot((t.lat-GPS.fix.lat)*111000,(t.lon-GPS.fix.lon)*LON_M);
   txt.textContent=t.kind==='meet'?'回集合點':'回山腳';
-  sub.textContent=t.name+'・直線 '+gpsFmtDist(d);
+  if(t.kind==='meet'){sub.textContent='';sub.style.display='none'}
+  else{sub.style.display='';sub.textContent=t.name+'・直線'+gpsFmtDist(d);sub.title=sub.textContent}
   const deg=fieldArrowDeg(t);
   arrow.style.transform='rotate('+(deg==null?0:Math.round(deg))+'deg)';
   btn.dataset.home=t.name+'|'+gpsDirText(fieldBearing(GPS.fix,t))+'|'+gpsFmtDist(d)}
 function fieldOfflineUpdate(){
   const el=gpsEl('fieldOffline');if(!el)return;
-  el.hidden=!!navigator.onLine}
+  el.hidden=!!navigator.onLine;
+  if(typeof netLineUpdate==='function')netLineUpdate()}
 window.addEventListener('online',()=>{fieldOfflineUpdate();
   if(typeof pttRender==='function')pttRender()});
 window.addEventListener('offline',()=>{fieldOfflineUpdate();
@@ -9084,77 +9463,72 @@ function fieldReadyCheck(){
   /* 快取 */
   if(!('caches' in window)||!('serviceWorker' in navigator))
     fieldReadySet('readyCacheMark','readyCache',false,
-      '離線快取：此瀏覽器不支援，離線可能無法開啟，請先連網開一次');
+      '離線快取：不支援，連網開一次');
   else caches.keys().then(keys=>{
     const cur=keys.find(k=>k.indexOf('ski-preview-')===0);
     if(!cur){fieldReadySet('readyCacheMark','readyCache',false,
-      '離線快取：尚未完成，請連網停留等載入完成再出發');return}
+      '離線快取：未完成，連網等載入');return}
     return caches.open(cur).then(c=>c.keys()).then(reqs=>{
       const n=reqs.length;
       fieldReadySet('readyCacheMark','readyCache',n>=16,
-        '離線快取：'+(n>=16?'已就緒（'+n+' 個檔案，地圖雪道離線可用）':
-        '未完整（'+n+'/16 個檔案），請連網等載入完成'))});
+        '離線快取：'+(n>=16?'已就緒（'+n+'檔）':
+        '未完整 '+n+'/16，連網等載入'))});
   }).catch(()=>fieldReadySet('readyCacheMark','readyCache',false,
-    '離線快取：檢查失敗，請連網開一次確認'));
+    '離線快取：檢查失敗，連網確認'));
   /* 定位權限 */
   if(!navigator.geolocation)
-    fieldReadySet('readyGpsMark','readyGps',false,'定位權限：此裝置不支援定位');
+    fieldReadySet('readyGpsMark','readyGps',false,'定位權限：不支援定位');
   else if(navigator.permissions&&navigator.permissions.query)
     navigator.permissions.query({name:'geolocation'}).then(p=>{
       fieldReadySet('readyGpsMark','readyGps',p.state!=='denied',
         '定位權限：'+(p.state==='granted'?'已允許':
-        p.state==='denied'?'已被拒絕，請到瀏覽器設定開啟定位':
-        '尚未詢問，開始定位時會跳出允許視窗'));
+        p.state==='denied'?'已拒絕，去設定開啟':
+        '開始定位時詢問'));
     }).catch(()=>fieldReadySet('readyGpsMark','readyGps',null,
-      '定位權限：無法預查，開始定位時確認'));
+      '定位權限：開始定位時確認'));
   else fieldReadySet('readyGpsMark','readyGps',null,
     '定位權限：無法預查，開始定位時確認');
   /* 房間 */
   if(typeof MP!=='undefined'&&MP.code)
     fieldReadySet('readyRoomMark','readyRoom',true,
-      '多人房間：已加入 '+MP.code+'（共 '+mpCount()+' 人、在線 '+
-      mpOnlineCount()+'；離線時朋友停最後位置）');
+      '多人房間：已加入 '+MP.code+'・'+mpCount()+'人（在線'+mpOnlineCount()+'）');
   else fieldReadySet('readyRoomMark','readyRoom',null,
-    '多人房間：尚未加入（單人定位可用；要互看位置先到多人分頁加入）')}
+    '多人房間：未加入（單人可用）');
+  /* 電量（Battery API 有才顯示，沒有明說無法讀取不編造） */
+  if(navigator.getBattery)navigator.getBattery().then(b=>{
+    const pct=Math.round(b.level*100);
+    fieldReadySet('readyBattMark','readyBatt',pct>=30||b.charging,
+      '電量：'+pct+'%'+(b.charging?'・充電中':
+        pct<30?'・偏低，切口袋省電':'・足夠'));
+    window.__battPct=pct;window.__battCharging=!!b.charging;
+  }).catch(()=>fieldReadySet('readyBattMark','readyBatt',null,
+    '電量：無法讀取，看手機電量'));
+  else fieldReadySet('readyBattMark','readyBatt',null,
+    '電量：無法讀取，看手機電量')}
 function gpsHud(){
   const f=GPS.fix,n=GPS.near,p=GPS.path;
-  gpsEl('gpsBadgeTitle').textContent=resortShort(CUR)+'・'+GPS.run;
-  const st=gpsEl('gpsBadgeStatus');
-  if(GPS.err){st.className='warn';st.textContent='● '+GPS.err}
-  else if(!f){st.className='warn';
-    st.textContent=GPS.sim?'● 模擬滑行中':'● GPS 定位中…（等待手機允許定位）'}
-  else{st.className='ok';
-    st.textContent=(GPS.sim?'● 模擬定位中':'● GPS 定位中')+
-      (f.acc!=null?'　精度 ±'+Math.round(f.acc)+' m':'')+
-      (GPS.sim?'　'+GPS.simMult+'×':'')+
-      (GPS.follow&&GPS.dispHeading!=null&&!(n&&n.dist>2000)?'　前方朝上':'')}
-  gpsEl('gpsBadgeCoord').textContent=(f&&f.alt!=null)?
-    '高度 '+Math.round(f.alt).toLocaleString()+' m':'—';
   gpsEl('gpsProfCur').innerHTML=(GPS.sim?
-    '<span class="gpsSimTag">模擬</span> ':'')+'目前 '+
+    '<span class="gpsSimTag">模擬</span> ':'')+'目前'+
     (f&&f.alt!=null?Math.round(f.alt).toLocaleString()+' m':
      n?Math.round(n.z).toLocaleString()+' m':'— m');
-  gpsEl('gpsDoneDist').textContent='已滑 '+(n?gpsFmtDist(n.s):'—');
-  gpsEl('gpsRemain').textContent='剩餘 '+(n?gpsFmtDist(Math.max(0,p.L-n.s)):'—');
-  gpsEl('gpsSpeed').textContent='速度 '+
-    (f&&f.speed!=null?Math.round(f.speed*3.6)+' km/h':'—');
+  gpsEl('gpsDoneDist').textContent='已滑'+(n?gpsFmtDist(n.s):'—');
+  gpsEl('gpsRemain').textContent='剩餘'+(n?gpsFmtDist(Math.max(0,p.L-n.s)):'—');
   const onRun=n&&n.dist<=Math.max(15,(p.width||24)/2);
-  gpsEl('gpsNear').textContent=!n?'距雪道 —':
-    onRun?'在雪道上':'距雪道 '+gpsFmtDist(n.dist);
+  gpsEl('gpsNear').textContent=!n?'距雪道—':
+    onRun?'在雪道上':'距雪道'+gpsFmtDist(n.dist);
   const banner=gpsEl('gpsBanner');
-  if(GPS.err){banner.hidden=false;banner.textContent=GPS.err+
-    '。長按解鎖後可退出定位。'}
+  if(GPS.err){banner.hidden=false;banner.textContent=GPS.err+'・長按解鎖退出'}
   else if(GPS.forkMsg&&(GPS.forkWait||performance.now()<GPS.forkMsgUntil)){
     banner.hidden=false;banner.textContent=GPS.forkMsg}
   else if(GPS.switchNote&&performance.now()<GPS.switchNoteUntil){
     banner.hidden=false;
-    banner.textContent='叉路自動切換：已切到「'+GPS.switchNote+'」，剖面同步更新'}
+    banner.textContent='已切到「'+GPS.switchNote+'」'}
   else if(n&&n.dist>2000){banner.hidden=false;
-    banner.textContent='你不在此雪場範圍：距「'+GPS.run+'」約 '+
-      gpsFmtDist(n.dist)+'（往'+gpsDirText(n.bearing)+'）'}
+    banner.textContent='不在此雪場・距「'+GPS.run+'」'+
+      gpsFmtDist(n.dist)+'・往'+gpsDirText(n.bearing)}
   else if(n&&n.dist>300){banner.hidden=false;
-    banner.textContent='距選定雪道 '+gpsFmtDist(n.dist)+
-      '（往'+gpsDirText(n.bearing)+'），紅點為你的實際位置'}
+    banner.textContent='距雪道 '+gpsFmtDist(n.dist)+
+      '・往'+gpsDirText(n.bearing)}
   else banner.hidden=true;
   /* v34 現場臉：雪道大字＋難度色＋速度大字＋一行狀態 */
   gpsEl('fieldRun').textContent=GPS.run||'—';
@@ -9165,11 +9539,9 @@ function gpsHud(){
   const subParts=[];
   if(p&&p.diffLabel)subParts.push(p.diffLabel);
   if(GPS.err)subParts.push(GPS.err);
-  else if(!f)subParts.push(GPS.sim?'模擬滑行中':'GPS 定位中…');
-  else{subParts.push(GPS.sim?'模擬定位中':'GPS 定位中');
-    if(f.acc!=null)subParts.push('精度 ±'+Math.round(f.acc)+' m');
-    if(n)subParts.push(onRun?'剩 '+gpsFmtDist(Math.max(0,p.L-n.s)):
-      '距雪道 '+gpsFmtDist(n.dist))}
+  else if(!f)subParts.push('GPS 定位中…');
+  else{subParts.push('GPS');
+    if(f.acc!=null)subParts.push('±'+Math.round(f.acc)+'m')}
   gpsEl('fieldSub').textContent=subParts.join('・');
   fieldOfflineUpdate();fieldHomeUpdate();
   gpsProfileMark(n?n.s:null,f?f.alt:null)}
@@ -9189,7 +9561,7 @@ function gpsOnFix(f){
     if(Math.hypot(dx,dy)>3)
       f.heading=(Math.atan2(dx,dy)*180/Math.PI+360)%360;
     else f.heading=prev.heading}
-  GPS.prevFix=prev;GPS.fix=f;GPS.err=null;
+  GPS.prevFix=prev;GPS.fix=f;GPS.err=null;gpsPowerAdapt(f);
   GPS.near=gpsNearest(f.lat,f.lon);
   gpsAutoSwitch(f);
   /* travel heading: trust the GPS course only while actually moving;
@@ -9215,8 +9587,8 @@ function setGpsLocked(v){GPS.locked=v;
   gpsEl('gpsShield').classList.toggle('show',GPS.active&&v);
   gpsEl('gpsOverlay').classList.toggle('unlocked',!v);
   gpsEl('gpsLockState').textContent=v?
-    '已自動鎖定・防誤觸（長按下方大按鈕解鎖）':
-    '已解鎖・單指拖曳、雙指捏合縮放，鎖定回到跟隨';
+    '已鎖定・防誤觸':
+    '已解鎖・拖曳移動・雙指縮放';
   gpsEl('gpsLockState').style.color=v?'#ffd166':'#57d977';
   if(v&&GPS.active){GPS.follow=true; /* locking resumes heading-up follow */
     if(GPS.fix&&!GPS.sim)gpsCameraTo(GPS.fix.lat,GPS.fix.lon,
@@ -9253,6 +9625,9 @@ function enterPocket(){
   veil.classList.add('show');veil.classList.remove('faded','holding');
   clearTimeout(GPS.pocketHintTimer);
   GPS.pocketHintTimer=setTimeout(()=>veil.classList.add('faded'),3500);
+  const bh=gpsEl('pocketBattHint');
+  if(bh)bh.textContent=(window.__battPct!=null?
+    '電量 '+window.__battPct+'%・':'')+'口袋黑屏省電中・長按 2 秒退出';
   gpsWake(true)}
 function exitPocket(){
   if(!GPS.pocket)return;
@@ -9318,6 +9693,38 @@ function enterGps(sim){
     const mid=GPS.path.samples[Math.floor(GPS.path.samples.length/2)];
     gpsCameraTo(CUR.centerLat+mid.y/111000,CUR.centerLon+mid.x/LON_M,
       clamp(GPS.path.L/1000*0.8,1.2,3.4),800)}}
+/* v36 省電定位：移動中高精度高頻；靜止/慢速（速度<0.5m/s 持續 20 秒）
+   降為低頻（maximumAge 10 秒、非高精度），位移>15m 或速度>=1m/s 立即
+   回高頻。watchPosition 無頻率參數，以 maximumAge＋精度切換並重啟 watch。 */
+function gpsWatchOpts(){
+  return GPS.powerSave?{enableHighAccuracy:false,maximumAge:10000,timeout:30000}
+    :{enableHighAccuracy:true,maximumAge:1000,timeout:20000}}
+function gpsWatchStart(){
+  if(!navigator.geolocation||GPS.sim)return;
+  if(GPS.watchId!=null)navigator.geolocation.clearWatch(GPS.watchId);
+  GPS.watchId=navigator.geolocation.watchPosition(
+    p=>gpsOnFix({lat:p.coords.latitude,lon:p.coords.longitude,
+      acc:p.coords.accuracy,alt:p.coords.altitude,
+      speed:p.coords.speed,heading:p.coords.heading,t:p.timestamp}),
+    e=>gpsError(e.code===1?'手機未允許定位，請在瀏覽器設定開啟定位後再試':
+      e.code===2?'暫時無法取得位置（訊號不足）':'定位逾時，請到戶外再試'),
+    gpsWatchOpts())}
+function gpsPowerAdapt(f){
+  if(GPS.sim||!GPS.active)return;
+  const now=Date.now(),v=f.speed;
+  if(!GPS.powerSave){
+    if(v!=null&&v<0.5){
+      if(!GPS._stillSince)GPS._stillSince=now;
+      else if(now-GPS._stillSince>20000){GPS.powerSave=true;
+        GPS._stillAnchor={lat:f.lat,lon:f.lon};gpsWatchStart();
+        if(typeof netLineUpdate==='function')netLineUpdate()}}
+    else GPS._stillSince=0;
+  }else{
+    const moved=GPS._stillAnchor?Math.hypot(
+      (f.lat-GPS._stillAnchor.lat)*111000,
+      (f.lon-GPS._stillAnchor.lon)*LON_M):0;
+    if((v!=null&&v>=1)||moved>15){GPS.powerSave=false;GPS._stillSince=0;
+      gpsWatchStart();if(typeof netLineUpdate==='function')netLineUpdate()}}}
 function startGps(sim){
   const bound=gpsBound().key;let run=GPS.sheetRun;
   if(CUR.key!==bound){applyResort(bound);
@@ -9339,13 +9746,7 @@ function startGps(sim){
     GPS.simRaf=requestAnimationFrame(gpsSimFrame)}
   else if(!navigator.geolocation)
     gpsError('此裝置／瀏覽器不支援定位，請改用模擬展示');
-  else GPS.watchId=navigator.geolocation.watchPosition(
-    p=>gpsOnFix({lat:p.coords.latitude,lon:p.coords.longitude,
-      acc:p.coords.accuracy,alt:p.coords.altitude,
-      speed:p.coords.speed,heading:p.coords.heading,t:p.timestamp}),
-    e=>gpsError(e.code===1?'手機未允許定位，請在瀏覽器設定開啟定位後再試':
-      e.code===2?'暫時無法取得位置（訊號不足）':'定位逾時，請到戶外再試'),
-    {enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
+  else{GPS.powerSave=false;GPS._stillSince=0;gpsWatchStart()}}
 function startGpsSim(){forkVoicePrime();startGps(true)}
 function gpsSimFrame(t){
   if(!GPS.active||!GPS.sim)return;
@@ -9372,6 +9773,7 @@ function gpsSimFrame(t){
     if(gpsAutoSwitch(GPS.fix))q=ridePosAt(GPS.path,GPS.simS);
     /* simulated position also syncs to room members (throttled in mpSendPos) */
     if(typeof mpSendPos==='function')mpSendPos(false);
+    if(typeof mpAutoArriveTick==='function')mpAutoArriveTick();
     if(GPS.follow){pitch=1.32;flatK=0;
       /* orient by the heading a little ahead on the run, smoothed, so
          the view pre-turns into curves instead of lagging behind */
@@ -9397,6 +9799,7 @@ function exitGps(){
     navigator.geolocation.clearWatch(GPS.watchId);
   GPS.watchId=null;cancelAnimationFrame(GPS.simRaf);
   GPS.active=false;GPS.sim=false;GPS.fix=null;GPS.near=null;GPS.err=null;
+  GPS.powerSave=false;GPS._stillSince=0;
   GPS.dispHeading=null;GPS.snapHeading=false;
   gpsWake(false);
   if(document.fullscreenElement&&document.exitFullscreen){
@@ -9578,6 +9981,113 @@ window.__gpsTest={openSheet:openGpsSheet,closeSheet:closeGpsSheet,
     drawCount:window.__drawCount||0,drawSkipped:window.__drawSkipped||0,
     badgeStatus:gpsEl('gpsBadgeStatus').textContent,
     banner:gpsEl('gpsBanner').hidden?null:gpsEl('gpsBanner').textContent})};
+
+/* ===== v36 集合點到達狀態＋集合時間 =====
+   到達判定：直線距離 50m 內自動「已到」；手動「我到了」可覆蓋，
+   也可改回未到（GPS 漂移誤判兜底）。離線成員只顯示最後直線距離
+   與時間，不自動判已到（手動已到保留）。狀態經既有網狀通道廣播，
+   並隨位置/同步 payload 帶給晚加入者。全員到齊只通知一次。 */
+const ARRIVE_R=50;
+function mpMeetId(m){return m?(m.id||('t'+(m.t||0))):null}
+function mpArriveClean(a){
+  if(!a||typeof a!=='object')return null;
+  if(['auto','manual','not'].indexOf(a.s)<0)return null;
+  return{s:a.s,t:typeof a.t==='number'?a.t:0,
+    meetId:a.meetId?String(a.meetId).slice(0,40):null}}
+function mpMemberArrive(m){ /* 回 {arrived,dist,how} dist=距集合點直線 m */
+  if(!MP.meet||!m)return{arrived:false,dist:null,how:null};
+  const dist=(m.lat!=null&&m.lon!=null)?mpHav(m,MP.meet):null;
+  const a=m.me?MP.arrive:m.arrive;
+  const online=m.me||m.fake||mpIsOnline(m);
+  if(a&&a.meetId===mpMeetId(MP.meet)){
+    if(a.s==='manual')return{arrived:true,dist:dist,how:'manual'};
+    if(a.s==='not')return{arrived:false,dist:dist,how:'not'};
+    /* 自動已到離線後不算數：顯示最後距離＋時間，不誤判 */
+    if(a.s==='auto'&&online)return{arrived:true,dist:dist,how:'auto'}}
+  if(online&&dist!=null&&dist<=ARRIVE_R)
+    return{arrived:true,dist:dist,how:'auto'};
+  return{arrived:false,dist:dist,how:null}}
+function mpArriveCounts(){
+  const all=mpAllMembers().filter(m=>!m.fake);
+  const sims=mpAllMembers().filter(m=>m.fake);
+  const list=(MP.code?all:all.concat(sims));
+  let done=0;list.forEach(m=>{if(mpMemberArrive(m).arrived)done++});
+  return{done:done,total:list.length,list:list}}
+function mpArriveCheckAll(){
+  if(!MP.meet)return;
+  const c=mpArriveCounts(),id=mpMeetId(MP.meet);
+  if(c.total>=2&&c.done===c.total){
+    if(MP._allArrivedId!==id){MP._allArrivedId=id;
+      mpNotify('全員到齊・'+MP.meet.name+'（'+c.total+' 人）')}}
+  else if(MP._allArrivedId===id)MP._allArrivedId=null}
+function mpSetArrive(state,quiet){ /* state: manual|not|null */
+  if(!MP.meet){mpToast('尚未設定集合點');return false}
+  MP.arrive=state?{s:state,t:Date.now(),meetId:mpMeetId(MP.meet)}:null;
+  mpBroadcast({type:'arrive',arrive:MP.arrive,member:mpWireMember()});
+  mpSave();mpRenderPanel(true);mpRenderManage();mpRenderMeetCard();
+  mpArriveCheckAll();
+  if(!quiet)mpToast(state==='manual'?'已標記我到了，成員看得到':
+    state==='not'?'已改回未到':'已取消手動標記');
+  return true}
+function mpToggleArrive(){
+  if(!MP.meet){mpToast('尚未設定集合點，先到多人分頁設定');return}
+  const me=mpMyMember(),cur=mpMemberArrive(me);
+  mpSetArrive(cur.arrived?'not':'manual')}
+function mpMeetAtText(){ /* 集合時間顯示：HH:MM 集合・剩 X 分（只顯示不推播） */
+  if(!MP.meet||!MP.meet.at)return'';
+  const diff=Math.round((MP.meet.at-Date.now())/60000);
+  const hm=mpMeetTime(MP.meet.at);
+  if(diff>0)return hm+'剩'+diff+'分';
+  if(diff===0)return hm+'就是現在';
+  return hm+'已過'+(-diff)+'分'}
+function mpMeetTimeSelAt(sel){
+  const now=Date.now();
+  if(sel==='15')return now+15*60000;
+  if(sel==='30')return now+30*60000;
+  if(sel==='hour'){const d=new Date(now);d.setMinutes(0,0,0);
+    return d.getTime()+3600000}
+  return null}
+function mpAutoArriveTick(){ /* 自己進 50m 自動標已到並廣播（每集合點一次） */
+  if(!MP.meet||!GPS.fix)return;
+  if(MP.arrive&&MP.arrive.meetId===mpMeetId(MP.meet))return;
+  if(mpHav(GPS.fix,MP.meet)<=ARRIVE_R){
+    MP.arrive={s:'auto',t:Date.now(),meetId:mpMeetId(MP.meet)};
+    mpBroadcast({type:'arrive',arrive:MP.arrive,member:mpWireMember()});
+    mpSave();mpRenderPanel(true);mpRenderManage();mpRenderMeetCard();
+    mpArriveCheckAll()}}
+function mpArriveBtnSync(){
+  const has=!!MP.meet;
+  const me=has?mpMemberArrive(mpMyMember()):null;
+  const label=!has?'尚未設定集合點':
+    me.arrived?'✓ 已到・點按改回未到':'我到了';
+  [['fieldArriveBtn'],['mpArriveBtn']].forEach(([id])=>{
+    const b=mpEl(id);if(!b)return;
+    b.disabled=!has;b.textContent=label;
+    b.classList.toggle('done',!!(me&&me.arrived));
+    b.title=has?('集合點 '+MP.meet.name+'・直線距離 '+
+      (me.dist!=null?gpsFmtDist(me.dist):'未知')+'・50m 內自動已到'):'先設定集合點'});
+  const list=mpEl('mpArriveList');if(!list)return;
+  if(!has){list.innerHTML='<div class="arrRow"><span></span>'+
+    '<span class="arrName">設定集合點後顯示到達狀態</span>'+
+    '<span class="arrState"></span></div>';return}
+  const c=mpArriveCounts();
+  list.innerHTML=c.list.map(m=>{
+    const a=mpMemberArrive(m),on=m.me||m.fake||mpIsOnline(m);
+    const st=a.arrived?'<span class="mpArr">✓ 已到'+
+        (a.how==='manual'?'（手動）':'')+
+        (!on?'・離線・直線'+(a.dist!=null?gpsFmtDist(a.dist):'未知')+
+          '・'+mpAgo(m.lastSeen||m.t||Date.now()):'')+'</span>':
+      !on?('離線・直線'+(a.dist!=null?gpsFmtDist(a.dist):'未知')+
+        '・'+mpAgo(m.lastSeen||m.t||Date.now())):
+      a.dist!=null?('直線'+gpsFmtDist(a.dist)):'等待定位';
+    return '<div class="arrRow"><span class="arrDot" style="background:'+
+      mpEsc(m.color)+'"></span><span class="arrName">'+
+      mpEsc(m.name+(m.me?'（我）':''))+'</span>'+
+      '<span class="arrState">'+st+'</span></div>'}).join('')+
+    '<div class="arrRow"><span></span><span class="arrName">已到'+
+    c.done+'/'+c.total+(MP.meet.at?'・'+mpMeetAtText():'')+
+    '</span><span class="arrState">直線距離</span></div>'}
+
 /* --- Multiplayer room v31: mesh (網狀互連) ---
    房主只建立／刪除房間與踢人，不轉發。定位、集合點、對講機狀態
    成員彼此直連廣播。每人有固定 uid，PeerJS id 由房間代碼＋uid
@@ -9595,7 +10105,7 @@ function mpSafeColor(c,fb){const v=String(c||'').toLowerCase();
 const MP={peer:null,doorPeer:null,host:false,code:null,uid:null,hostUid:null,
   conns:{},members:{},roomResort:null,kicked:[],left:{},
   _forcing:false,_toastT:0,_welcomed:false,_opened:false,
-  meet:null,meetPrev:null,meetTomb:null,simOn:false,simMembers:[],status:'尚未加入房間（單人定位不受影響）',
+  meet:null,meetPrev:null,meetTomb:null,arrive:null,_allArrivedId:null,_meetTimeSel:'none',simOn:false,simMembers:[],status:'尚未加入房間（單人定位不受影響）',
   lastSend:0,lastList:0,markerEls:{},profEls:{}};
 const mpEl=id=>document.getElementById(id);
 const PTT={on:false,stream:null,track:null,calls:{},audios:{},
@@ -9631,6 +10141,7 @@ function mpMyMember(){return{id:MP.uid||'me',name:mpName(),color:GPS.color,
   alt:GPS.fix?GPS.fix.alt:null,speed:GPS.fix?GPS.fix.speed:null,
   heading:GPS.fix?GPS.fix.heading:null,resort:CUR.key,run:GPS.run,
   sim:!!(GPS.fix&&GPS.fix.sim),t:Date.now(),lastSeen:Date.now(),
+  arrive:MP.arrive||null,
   online:true,host:!!MP.host,me:true}}
 function mpWireMember(){const m=mpMyMember();delete m.me;return m}
 function mpCleanMember(m){if(!m||!m.id)return null;delete m.me;
@@ -9638,6 +10149,7 @@ function mpCleanMember(m){if(!m||!m.id)return null;delete m.me;
   m.color=mpSafeColor(m.color);
   ['lat','lon','alt','speed','heading'].forEach(k=>{
     m[k]=(typeof m[k]==='number'&&isFinite(m[k]))?m[k]:null});
+  m.arrive=mpArriveClean(m.arrive);
   return m}
 function mpLocked(){return !!(MP.code&&!MP.host&&MP.roomResort)}
 function mpToast(t){const el=mpEl('mpToast');if(!el)return;
@@ -9721,7 +10233,7 @@ function mpSave(){if(!MP.code||!MP.uid)return;
     meetTomb:MP.meetTomb||null,
     members:Object.values(MP.members).map(m=>{const c={...m};
       delete c.online;return c}),
-    kicked:MP.kicked,left:MP.left,
+    kicked:MP.kicked,left:MP.left,arrive:MP.arrive||null,
     pttOn:!!PTT.on,pttMode:PTT.mode,savedAt:Date.now()}))}catch(_){}}
 function mpClearSaved(){try{localStorage.removeItem(MP_SAVE_KEY)}catch(_){}}
 function mpSetTomb(code,kind){try{localStorage.setItem(MP_TOMB_KEY,
@@ -9769,7 +10281,11 @@ function mpUpsertMember(raw,fromUid){
   m.lastSeen=Date.now();m.online=true;
   if(old&&m.lat==null&&old.lat!=null){m.lat=old.lat;m.lon=old.lon;
     m.alt=old.alt;m.t=old.t}
+  const wasArr=old?mpMemberArrive(old).arrived:false;
   MP.members[fromUid]=m;
+  if(MP.meet&&!wasArr&&mpMemberArrive(m).arrived)
+    mpNotifyOnce('arr:'+fromUid+':'+mpMeetId(MP.meet),m.name+' 已到集合點');
+  setTimeout(mpArriveCheckAll,0);
   if(!old)mpNotifyOnce('join:'+fromUid,m.name+' 加入房間・共 '+mpCount()+' 人');
   else if(!wasOnline)mpNotifyOnce('back:'+fromUid,m.name+' 已回來');
   if(PTT.on)setTimeout(()=>pttConnectTo(fromUid),200);
@@ -9833,6 +10349,11 @@ function mpOnMsg(msg,fromUid){
     pttRenderSpeakers();mpRenderPanel(true);
   }else if(msg.type==='ptt-on'){
     if(PTT.on)setTimeout(()=>pttConnectTo(fromUid),150);
+  }else if(msg.type==='arrive'){
+    if(msg.member)mpUpsertMember(msg.member,fromUid);
+    else if(known){known.arrive=mpArriveClean(msg.arrive);
+      mpSave();mpRenderPanel(true);mpRenderManage();mpRenderMeetCard()}
+    mpArriveCheckAll();
   }else if(msg.type==='meet'){
     mpApplyMeet(msg.meet||null,msg.meetTomb||null,fromUid,true)
   }else if(msg.type==='leave'){
@@ -10150,19 +10671,34 @@ function mpRenderManage(){
     const on=m.me||mpIsOnline(m);
     const tag=m.me?(MP.host?'房主・我':'我'):
       (m.id===MP.hostUid?'房主':'成員');
-    const state=on?'在線':'暫時離線・'+mpAgo(m.lastSeen||m.t||Date.now());
+    const arr=MP.meet?mpMemberArrive(m):null;
+    const state=arr&&arr.arrived?('✓ 已到集合點'+
+      (!on?'・離線・'+mpAgo(m.lastSeen||m.t||Date.now()):'')):
+      !on?('離線・直線'+(arr&&arr.dist!=null?gpsFmtDist(arr.dist):'未知')+
+        '・'+mpAgo(m.lastSeen||m.t||Date.now())):
+      arr?('在線・直線'+(arr.dist!=null?gpsFmtDist(arr.dist):'等待定位')):'在線';
     const kick=(MP.host&&!m.me)?
       '<button type="button" class="mpKick" data-kick="'+mpEsc(m.id)+
       '">踢除</button>':'';
     return '<div class="mpManageRow"><span class="mpDot" style="background:'+
       mpEsc(m.color)+'"></span><span class="mpManageName" title="'+mpEsc(m.name)+'">'+
       mpEsc(m.name)+'（'+tag+'）</span>'+
-      '<span class="mpManageState '+(on?'mpOn':'mpOff')+'">'+state+'</span>'+
+      '<span class="mpManageState '+(arr&&arr.arrived?'mpArr':on?'mpOn':'mpOff')+'">'+state+'</span>'+
       (kick||'<span></span>')+'</div>'});
   el.innerHTML='<b class="mpManageTitle">房間成員</b>'+rows.join('')}
+function mpSendInterval(){ /* 弱網/靜止降低位置廣播頻率，移動高頻 */
+  const c=navigator.connection;
+  const weak=!navigator.onLine||(c&&(/2g/.test(c.effectiveType||'')||
+    (typeof c.downlink==='number'&&c.downlink>0&&c.downlink<0.5)));
+  if(weak)return 10000;
+  const v=GPS.fix&&GPS.fix.speed;
+  if(v!=null&&v<0.5)return 8000;
+  if(v!=null&&v<2)return 3000;
+  return 1000}
 function mpSendPos(force){
   if(!MP.code)return;
-  const now=Date.now();if(!force&&now-MP.lastSend<1000)return;
+  const now=Date.now();
+  if(!force&&now-MP.lastSend<mpSendInterval())return;
   MP.lastSend=now;
   mpBroadcast({type:'pos',member:mpWireMember()})}
 /* ===== v35 集合點：三設法＋改點通知＋取消/復原＋同步狀態 =====
@@ -10173,6 +10709,8 @@ function mpMeetClean(m){
      !isFinite(m.lat)||!isFinite(m.lon))return null;
   return{name:String(m.name||'集合點').slice(0,24),lat:m.lat,lon:m.lon,
     by:String(m.by||'成員').slice(0,12),byUid:m.byUid||null,
+    id:m.id?String(m.id).slice(0,40):null,
+    at:typeof m.at==='number'&&isFinite(m.at)?m.at:null,
     t:typeof m.t==='number'?m.t:0,sim:!!m.sim}}
 function mpMeetTime(t){const d=new Date(t||Date.now());
   return String(d.getHours()).padStart(2,'0')+':'+
@@ -10197,15 +10735,26 @@ function mpApplyMeet(meet,tomb,fromUid,notify){
     if(MP.meet)MP.meetPrev=MP.meet;
     MP.meet=meet;changed=true;
     if(notify&&fromUid!==MP.uid&&meet.byUid!==MP.uid)
-      mpNotify((meet.by||'成員')+' 把集合點改到 '+meet.name);
+      mpNotify((meet.by||'成員')+' 把集合點改到 '+meet.name+
+        (meet.at?'・'+mpMeetTime(meet.at)+' 集合':''));
   }
-  if(changed){mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw()}
+  if(changed){
+    if(!MP.meet||(MP.arrive&&MP.arrive.meetId!==mpMeetId(MP.meet)))
+      MP.arrive=null;
+    MP._allArrivedId=null;
+    mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw();
+    mpArriveCheckAll()}
   return changed}
-function mpSetMeetAt(name,lat,lon){
+function mpSetMeetAt(name,lat,lon,opts){
   if(typeof lat!=='number'||typeof lon!=='number')return false;
-  if(MP.meet&&!MP.meet.sim)MP.meetPrev=MP.meet;
+  opts=opts||{};
+  if(MP.meet&&!MP.meet.sim&&!opts.keepId)MP.meetPrev=MP.meet;
   MP.meet={name:String(name||'集合點').trim().slice(0,24)||'集合點',
-    lat:lat,lon:lon,by:mpName(),byUid:MP.uid,t:Date.now()};
+    lat:lat,lon:lon,by:mpName(),byUid:MP.uid,t:Date.now(),
+    id:opts.keepId&&MP.meet?mpMeetId(MP.meet):
+      ((MP.uid||'me')+'-'+Date.now()),
+    at:opts.at!==undefined?opts.at:mpMeetTimeSelAt(MP._meetTimeSel)};
+  if(!opts.keepId){MP.arrive=null;MP._allArrivedId=null}
   MP.meetTomb=null;
   mpBroadcast({type:'meet',meet:MP.meet});
   mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw();
@@ -10226,7 +10775,7 @@ function mpSetMeet(){ /* 我現在位置（面板按鈕＋現場臉解鎖按鈕�
 function mpCancelMeet(){
   if(!MP.meet)return;
   if(!confirm('取消集合點「'+MP.meet.name+'」？全員的集合點會一起清除。'))return;
-  MP.meetPrev=MP.meet;MP.meet=null;
+  MP.meetPrev=MP.meet;MP.meet=null;MP.arrive=null;MP._allArrivedId=null;
   MP.meetTomb={t:Date.now(),by:mpName(),byUid:MP.uid};
   mpBroadcast({type:'meet',meet:null,meetTomb:MP.meetTomb});
   mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw()}
@@ -10234,12 +10783,12 @@ function mpRestoreMeet(){
   const p=MP.meetPrev;if(!p)return;
   mpSetMeetAt(p.name,p.lat,p.lon)}
 function mpMeetSyncText(){
-  if(!MP.meet)return MP.meetPrev?'可復原上一個集合點':'設定後即時同步給房間成員';
-  if(!MP.code)return '未加入房間・集合點只存在本機（加入後同步）';
+  if(!MP.meet)return MP.meetPrev?'可復原上一個集合點':'設定後同步給成員';
+  if(!MP.code)return '未加入房間・只存本機';
   const off=Object.values(MP.members).filter(m=>!mpIsOnline(m));
-  if(!off.length)return '已同步 '+mpCount()+' 人・全員收到';
-  return '已同步 '+mpOnlineCount()+' 人・'+
-    off.map(m=>m.name).join('、')+' 離線，重連後自動收到'}
+  if(!off.length)return '已同步'+mpCount()+'人・全員收到';
+  return '已同步'+mpOnlineCount()+'人・'+
+    off.map(m=>m.name).join('、')+'離線，重連收到'}
 let _meetCardCache='';
 function mpRenderMeetCard(){
   const cur=mpEl('mpMeetCurName');if(!cur)return;
@@ -10247,9 +10796,10 @@ function mpRenderMeetCard(){
     inp=mpEl('mpMeetName'),cancel=mpEl('mpMeetCancel'),
     restore=mpEl('mpMeetRestore');
   const name=MP.meet?('🚩 '+MP.meet.name):'尚未設定集合點';
-  const subT=MP.meet?((MP.meet.by||'成員')+'・'+mpMeetTime(MP.meet.t)+' 設定')+
+  const subT=MP.meet?((MP.meet.by||'成員')+'・'+mpMeetTime(MP.meet.t)+'設定'+
+    (MP.meet.at?'・'+mpMeetAtText():''))+
     (MP.meetPrev?'・上一個：'+MP.meetPrev.name:''):
-    '三種設法選一個，成員即時同步';
+    '三種設法選一個，同步成員';
   const syncT=mpMeetSyncText();
   const key=name+'|'+subT+'|'+syncT+'|'+(MP.meet?1:0)+'|'+(MP.meetPrev?1:0);
   if(key!==_meetCardCache){_meetCardCache=key;
@@ -10259,7 +10809,8 @@ function mpRenderMeetCard(){
   /* 名稱輸入框跟著目前集合點走，不用舊名覆寫；使用者打字中不搶 */
   if(inp&&document.activeElement!==inp&&inp.dataset.dirty!=='1'){
     const v=MP.meet?MP.meet.name:'';
-    if(inp.value!==v)inp.value=v}}
+    if(inp.value!==v)inp.value=v}
+  mpArriveBtnSync()}
 /* 已知地點：纜車上下站＋餐廳/中心屋/停車場/建議集合點，資料已有；
    推定位置標示，資料缺的雪場顯示無已知地點不編造 */
 function mpKnownPlaces(){
@@ -10389,7 +10940,8 @@ function mpRestoreSaved(){
   MP.code=s.code;MP.uid=s.uid;MP.host=!!s.host;MP.hostUid=s.hostUid||null;
   MP.roomResort=s.roomResort||null;MP.meet=s.meet||null;
   MP.meetPrev=s.meetPrev||null;MP.meetTomb=s.meetTomb||null;
-  MP.kicked=s.kicked||[];MP.left=s.left||{};MP.members={};MP.conns={};
+  MP.kicked=s.kicked||[];MP.left=s.left||{};MP.arrive=mpArriveClean(s.arrive);
+  MP.members={};MP.conns={};
   (s.members||[]).forEach(m=>{const c=mpCleanMember(m);
     if(c&&c.id!==MP.uid){c.online=false;MP.members[c.id]=c}});
   MP._welcomed=true;
@@ -10430,8 +10982,12 @@ function pttRender(){
       (PTT.muted?'即時通話已靜音，點按取消靜音':'即時通話中，點按靜音'):
       '按住說話對講機，放開結束')}
   const phl=mpEl('pttHintLine');
+  const pttWeak=PTT.on&&MP.peer&&(!navigator.onLine||
+    (Object.keys(MP.members).length>0&&
+     Object.keys(PTT.calls).length===0&&mpOnlineCount()<=1));
   if(phl)phl.textContent=!MP.peer?'先到「多人」分頁加入房間，再開啟對講機。':
     !PTT.on?'已在房間，點上方按鈕開啟對講機。':
+    pttWeak?'對講機連不上（訊號弱）：改用集合點通知，改點與到達都會跳通知，較省流量。':
     live?'即時通話中，點按大按鈕靜音／取消靜音。':'按住大按鈕說話，放開結束。';
   const hint=mpEl('pocketPttHint');
   if(hint){hint.hidden=!PTT.on;
@@ -10611,55 +11167,61 @@ function mpRenderPanel(force){
   const now=Date.now(),nowP=performance.now();
   if(!force&&nowP-MP.lastList<500)return;MP.lastList=nowP;
   mpUpdateSimMembers();
-  mpEl('mpPanelTitle').textContent=MP.code?
-    ('多人房間・共 '+mpCount()+' 人'):'多人模擬預覽';
+  mpEl('mpPanelTitle').textContent='多人・'+mpCount()+'人';
   mpRenderCount();
   mpEl('mpRoomLine').innerHTML=MP.code?
-    ((MP.host?'房主・':'房主綁定・')+mpEsc(resortShort(CUR))+'・'+
-     mpEsc(GPS.run||'')+
-     '<br>房間代碼 <span class="mpCodeShow">'+mpEsc(MP.code||'')+
-     '</span>・朋友輸入代碼加入'):
-    '模擬成員（非真人連線）';
+    ('・'+(MP.host?'房主':'成員')+'・'+mpEsc(resortShort(CUR))+
+     '・代碼 <span class="mpCodeShow">'+mpEsc(MP.code||'')+'</span>'):
+    '・非真人連線';
   const me=GPS.fix;
   /* v34 現場臉朋友列：只列朋友（自己看地圖點），大字固定列高，
      在線/最後位置時間＋距離；超過 6 位收成 +N 人不推擠按鈕 */
   const others=mpAllMembers().filter(m=>!m.me);
   const shown=others.slice(0,6);
   mpEl('mpMembers').innerHTML=(shown.length?shown.map(m=>{
+    const arr=MP.meet?mpMemberArrive(m):null;
     let d='—';
-    if(me&&m.lat!=null)d=gpsFmtDist(mpHav(me,m));
+    if(arr&&arr.arrived)d='直線'+(arr.dist!=null?gpsFmtDist(arr.dist):'—');
+    else if(arr)d=arr.dist!=null?'直線'+gpsFmtDist(arr.dist):'等待定位';
+    else if(me&&m.lat!=null)d=gpsFmtDist(mpHav(me,m));
     else if(m.lat==null)d='等待定位';
     const stale=!m.fake&&!mpIsOnline(m);
     const other=m.resort&&m.resort!==CUR.key?'・不同雪場':'';
     const speaking=!!PTT.speakers[m.id];
-    const state=stale?'<span class="mpState mpStale">離線・'+
+    const state=arr&&arr.arrived?'<span class="mpState mpArr">✓ 已到'+
+        (stale?'・離線':'')+'</span>':
+      stale?'<span class="mpState mpStale">離線・'+
         mpAgo(m.lastSeen||m.t||now)+'</span>':
       '<span class="mpState">在線</span>';
     return '<div class="mpM'+(speaking?' speaking':'')+'"><span class="mpDot" style="background:'+
-      mpEsc(m.color)+'"></span><span class="mpNameTxt">'+mpEsc(
-      m.name+((m.fake&&!/（模擬）$/.test(m.name))?'（模擬）':''))+
+      mpEsc(m.color)+'"></span><span class="mpNameTxt" title="'+mpEsc(m.name)+'">'+mpEsc(
+      m.name.replace(/（模擬）$/,''))+
       other+(m.id===MP.hostUid?'・房主':'')+'</span>'+state+
       '<span class="mpDist">'+d+'</span></div>'}).join('')+
     (others.length>shown.length?'<div class="mpMore">+'+
-      (others.length-shown.length)+' 人（名單看多人分頁）</div>':'')
+      (others.length-shown.length)+' 人（多人分頁）</div>':'')
     :'<div class="mpMore">朋友尚未加入房間</div>');
   const ml=mpEl('mpMeetLine');
   if(MP.meet){ml.hidden=false;
     const deg=(me&&typeof fieldArrowDeg==='function')?fieldArrowDeg(MP.meet):null;
+    const ac=mpArriveCounts();
+    const meetTxt='已到'+ac.done+'/'+ac.total+
+      (MP.meet.at?'・'+mpMeetAtText():'')+'・'+MP.meet.name+
+      (me?'・直線'+gpsFmtDist(mpHav(me,MP.meet)):'');
     ml.innerHTML='<span id="mpMeetArrow" aria-hidden="true" style="transform:rotate('+
-      (deg==null?0:Math.round(deg))+'deg)">↑</span><span class="mpMeetTxt">集合點・'+
-      mpEsc(MP.meet.name)+(me?'・'+gpsFmtDist(mpHav(me,MP.meet)):'')+'</span>'}
+      (deg==null?0:Math.round(deg))+'deg)">↑</span><span class="mpMeetTxt" title="'+
+      mpEsc('集合點・'+meetTxt)+'">'+mpEsc(meetTxt)+'</span>'}
   else{ml.hidden=false;
-    ml.innerHTML='<span class="mpMeetTxt">集合點未設定（多人分頁設定）</span>'}
-  if(typeof fieldHomeUpdate==='function')fieldHomeUpdate()}
+    ml.innerHTML='<span class="mpMeetTxt">集合點未設定（多人分頁）</span>'}
+  if(typeof fieldHomeUpdate==='function')fieldHomeUpdate();
+  mpArriveBtnSync()}
 function mpMarkerEl(m){
   let el=MP.markerEls[m.id];
   if(!el){el=document.createElement('div');el.className='mpMarker';
     el.innerHTML='<div class="mpP"></div><span class="mpName"><span class="mpNameTxt"></span><span class="mpOffTag"></span></span>';
     mpEl('mpMarkers').appendChild(el);MP.markerEls[m.id]=el}
   el.querySelector('.mpP').style.background=m.color;
-  el.querySelector('.mpNameTxt').textContent=
-    m.name+((m.fake&&!/（模擬）$/.test(m.name))?'（模擬）':'');
+  el.querySelector('.mpNameTxt').textContent=m.name.replace(/（模擬）$/,'');
   return el}
 function mpDrawMarkers(){
   mpUpdateSimMembers();
@@ -10689,14 +11251,14 @@ function mpDrawMarkers(){
     if(MP.meet&&(MP.code||(GPS.sim&&MP.simOn)||!GPS.active)){
       const s=proj(MP.meet.lat,MP.meet.lon);
       /* 超出畫面釘在邊緣指向集合點，不消失（比照朋友點） */
-      const mx=clamp(s[0],84,Math.max(84,W-84));
+      const mx=clamp(s[0],GPS.active?36:84,Math.max(GPS.active?36:84,W-(GPS.active?36:84)));
       const yLo=GPS.active?170:110,yHi=Math.max(yLo,H-(GPS.active?240:110));
       const my=clamp(s[1],yLo,yHi);
       const edge=(mx!==s[0]||my!==s[1]);
       mm.style.display='block';
       mm.classList.toggle('edge',edge);
       mm.style.transform='translate('+mx+'px,'+my+'px)';
-      mm.querySelector('.mpMeetName').textContent='集合點・'+MP.meet.name;
+      mm.querySelector('.mpMeetName').textContent=GPS.active?'':'集合點・'+MP.meet.name;
       if(edge){const deg=Math.atan2(s[1]-my,s[0]-mx)*180/Math.PI;
         mm.querySelector('.mpMeetEdge').style.transform=
           'rotate('+Math.round(deg)+'deg)'}
@@ -10748,6 +11310,18 @@ mpEl('mpMeetHereBtn').onclick=mpSetMeet;
 mpEl('mpMeetPickBtn').onclick=mpMeetPickStart;
 mpEl('mpMeetKnownBtn').onclick=()=>mpToggleKnown();
 mpEl('mpKnownClose').onclick=()=>mpToggleKnown(false);
+document.querySelectorAll('[data-meet-time]').forEach(b=>{
+  b.onclick=()=>{MP._meetTimeSel=b.dataset.meetTime;
+    document.querySelectorAll('[data-meet-time]').forEach(x=>
+      x.classList.toggle('on',x===b));
+    if(MP.meet){ /* 已有集合點：只改集合時間，保留到達狀態 */
+      mpSetMeetAt(MP.meet.name,MP.meet.lat,MP.meet.lon,
+        {keepId:true,at:mpMeetTimeSelAt(MP._meetTimeSel)});
+      mpToast(MP.meet.at?('集合時間 '+mpMeetAtText()):'已取消集合時間')}
+    else mpToast(b.dataset.meetTime==='none'?'集合時間：不設定':
+      '集合時間將設為 '+mpMeetTime(mpMeetTimeSelAt(MP._meetTimeSel))+'（設點時生效）')}});
+mpEl('fieldArriveBtn').onclick=mpToggleArrive;
+mpEl('mpArriveBtn').onclick=mpToggleArrive;
 mpEl('mpMeetCancel').onclick=mpCancelMeet;
 mpEl('mpMeetRestore').onclick=mpRestoreMeet;
 mpEl('meetPickCancel').onclick=()=>mpMeetPickEnd(true);
@@ -10778,7 +11352,7 @@ exitGps=function(){_mpExitGps();
   Object.values(MP.markerEls).forEach(el=>el.style.display='none');
   mpEl('mpMeetMarker').style.display='none'};
 const _mpGpsOnFix=gpsOnFix;
-gpsOnFix=function(f){_mpGpsOnFix(f);mpSendPos(false)};
+gpsOnFix=function(f){_mpGpsOnFix(f);mpSendPos(false);mpAutoArriveTick()};
 const _mpOnDraw=window.__gpsOnDraw;
 window.__gpsOnDraw=function(){_mpOnDraw();mpDrawMarkers()};
 window.__mpTest={state:()=>({peer:!!MP.peer,host:MP.host,code:MP.code,uid:MP.uid,hostUid:MP.hostUid,online:mpOnlineCount(),
@@ -10799,6 +11373,9 @@ window.__mpTest={state:()=>({peer:!!MP.peer,host:MP.host,code:MP.code,uid:MP.uid
   leave:()=>mpLeaveRoom(false),
   setSim:v=>{if(MP.simOn!==!!v)mpEl('mpSimToggle').click()},
   setMeet:mpSetMeet,setMeetAt:mpSetMeetAt,cancelMeet:mpCancelMeet,
+  setArrive:mpSetArrive,toggleArrive:mpToggleArrive,
+  arriveState:()=>({arrive:MP.arrive,counts:mpArriveCounts(),
+    members:mpAllMembers().map(m=>({name:m.name,...mpMemberArrive(m)}))}),
   restoreMeet:mpRestoreMeet,knownPlaces:mpKnownPlaces,
   meetPickStart:mpMeetPickStart,meetPickConfirm:mpMeetPickConfirm,
   meetPickEnd:()=>mpMeetPickEnd(false),meetCenter:mpMeetCenterLL,
@@ -10874,6 +11451,110 @@ window.addEventListener('orientationchange',()=>setTimeout(()=>{fit();
   if(innerWidth>=900)document.getElementById('side').classList.add('open');
   try{const n=+(localStorage.getItem('skiHintSeen')||0);
     if(n<2){localStorage.setItem('skiHintSeen',String(n+1));showHint()}}catch(e){}
+})();
+</script>
+
+<script>
+/* v36 新手引導/弱網狀態/電量提醒/錯誤回報（顯示與本機儲存，不改既有邏輯） */
+(function(){
+const $=id=>document.getElementById(id);
+/* --- 新手引導：首次三步，可跳過，只出現一次；更多→使用說明可重看 --- */
+const STEPS=[
+ ['選雪場看 3D 地形','點上方雪場名，選你要去的雪場，先看 3D 地形和雪道怎麼分布。雪場名旁的 A／B／C 是資料可信度。'],
+ ['開始定位看自己在哪條雪道','點下方「開始定位」，進全螢幕現場模式：大字顯示你在哪條雪道、速度和集合點方向。口袋黑屏：螢幕全黑但定位對講繼續，省電防誤觸，長按退出。'],
+ ['多人房間看朋友位置和對講機','點「多人房間」建立或加入房間，看朋友位置、集合點到達狀態，按住說話用對講機。鎖屏不會被踢出房間，解鎖自動回來。']];
+let step=0;
+function showStep(){
+  $('onboardStep').textContent='第 '+(step+1)+' 步／共 3 步';
+  $('onboardTitle').textContent=STEPS[step][0];
+  $('onboardBody').textContent=STEPS[step][1];
+  [...$('onboardDots').children].forEach((d,i)=>d.classList.toggle('on',i===step));
+  $('onboardNext').textContent=step===2?'開始使用':'下一步'}
+function openGuide(){step=0;showStep();$('onboard').hidden=false}
+function closeGuide(){$('onboard').hidden=true;
+  try{localStorage.setItem('skiOnboardV36','1')}catch(e){}}
+$('onboardSkip').onclick=closeGuide;
+$('onboardNext').onclick=()=>{if(step<2){step++;showStep()}else closeGuide()};
+const gb=$('guideBtn');
+if(gb)gb.onclick=()=>{if(window.closeMenus)closeMenus();
+  const mm=$('moreMenu');if(mm)mm.hidden=true;
+  const sc=$('menuScrim');if(sc)sc.hidden=true;openGuide()};
+let seen=false;try{seen=!!localStorage.getItem('skiOnboardV36')}catch(e){}
+if(!seen)setTimeout(openGuide,600);
+window.__guideTest={open:openGuide,close:closeGuide,
+  state:()=>({hidden:$('onboard').hidden,step:step,
+    title:$('onboardTitle').textContent})};
+/* --- 弱網/耗電狀態白話（固定行高，只換字） --- */
+window.netLineUpdate=function(){
+  const el=$('fieldNet');if(!el)return;
+  const c=navigator.connection;
+  const weak=c&&(/2g/.test(c.effectiveType||'')||
+    (typeof c.downlink==='number'&&c.downlink>0&&c.downlink<0.5));
+  const iv=(typeof mpSendInterval==='function')?mpSendInterval()/1000:1;
+  let t;
+  if(!navigator.onLine)t='離線・地圖定位照常';
+  else if(weak)t='訊號弱・位置每'+iv+'秒更新';
+  else if(typeof GPS!=='undefined'&&GPS.powerSave)
+    t='靜止・省電定位';
+  else t='訊號正常・即時更新';
+  if(window.__battPct!=null&&window.__battPct<20&&!window.__battCharging)
+    t+='・電量'+window.__battPct+'%切口袋';
+  if(el.textContent!==t)el.textContent=t};
+setInterval(()=>{netLineUpdate();
+  if(typeof mpRenderMeetCard==='function'&&typeof MP!=='undefined'&&MP.meet&&MP.meet.at)
+    mpRenderMeetCard()},5000);
+window.addEventListener('online',netLineUpdate);
+window.addEventListener('offline',netLineUpdate);
+if(navigator.connection&&navigator.connection.addEventListener)
+  navigator.connection.addEventListener('change',netLineUpdate);
+/* 電量低提醒（Battery API 有才用） */
+if(navigator.getBattery)navigator.getBattery().then(b=>{
+  const upd=()=>{window.__battPct=Math.round(b.level*100);
+    window.__battCharging=!!b.charging;netLineUpdate();
+    if(b.level<0.2&&!b.charging&&!window.__battWarned){
+      window.__battWarned=true;
+      if(window.__mpToast)window.__mpToast(
+        '電量低（'+window.__battPct+'%），建議切口袋黑屏省電')}};
+  b.addEventListener('levelchange',upd);
+  b.addEventListener('chargingchange',upd);upd()}).catch(()=>{});
+/* --- 錯誤回報：存本機清單，可匯出 JSON，不做後台 --- */
+const ERR_KEY='skiErrReportsV36';
+function errList(){try{return JSON.parse(localStorage.getItem(ERR_KEY)||'[]')}
+  catch(e){return[]}}
+function errCountSync(){const el=$('errExportCount');
+  if(el)el.textContent=String(errList().length)}
+document.getElementById('card').addEventListener('click',e=>{
+  const b=e.target.closest('[data-err-report]');if(!b)return;
+  const name=decodeURIComponent(b.dataset.errReport||'');
+  const sl=(typeof DATA!=='undefined'&&DATA.slopes||[])
+    .find(a=>a.name===name);
+  const mid=sl&&sl.pts&&sl.pts.length?
+    sl.pts[Math.floor(sl.pts.length/2)]:null;
+  const list=errList();
+  list.push({resort:CUR.title,resortKey:CUR.key,slope:name,
+    lat:mid?+mid[0].toFixed(6):null,lon:mid?+mid[1].toFixed(6):null,
+    trust:trustOf(CUR.key).label,
+    inferred:!!(sl&&sl.inferred),
+    at:new Date().toISOString()});
+  try{localStorage.setItem(ERR_KEY,JSON.stringify(list))}catch(_){}
+  errCountSync();
+  b.textContent='已存入本機回報清單（共 '+list.length+' 筆，更多→匯出）';
+  if(window.__mpToast)window.__mpToast('已記錄錯誤回報：'+name)});
+const eb=$('errExportBtn');
+if(eb)eb.onclick=()=>{
+  const list=errList();
+  if(!list.length){if(window.__mpToast)
+    window.__mpToast('尚無錯誤回報，先在雪道資訊卡按「回報錯誤」');return}
+  const blob=new Blob([JSON.stringify(list,null,2)],
+    {type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='ski-error-reports.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  if(window.__mpToast)window.__mpToast('已匯出 '+list.length+' 筆錯誤回報')};
+errCountSync();
+window.__errTest={list:errList};
+netLineUpdate();
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
