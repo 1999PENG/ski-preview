@@ -1456,6 +1456,107 @@ body.infoLarge #onboardBody{font-size:15.5px}
 #mpMeetBackupMarker .mpFlag{position:absolute;left:-11px;top:-27px;font-size:22px;opacity:.88;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 #mpMeetBackupMarker .mpMeetName{position:absolute;left:0;top:2px;transform:translateX(-50%);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:1.5px dashed rgba(125,190,255,.95);color:#bfe0ff;text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
 body.infoLarge #mpGuideText,body.infoLarge #mpMeetBackupTxt{font-size:14.5px;line-height:20px;height:20px}
+
+/* ===== v42 細動作放大（手套好按，觸控區至少44px；資訊字高/現場按鈕不變） ===== */
+button{min-height:44px}
+.pill{min-height:44px}
+.item{min-height:44px}
+.chip{min-width:44px;min-height:44px}
+#card .close{min-width:44px;min-height:44px}
+#profBtn{min-height:44px}
+details.more summary,#layerLegend summary,.gpsDetails summary{min-height:44px}
+#rideMapHead button,#rideMapBtns button{min-height:44px}
+.bldgBtns button{min-height:44px}
+#rideDone .doneBtns button{min-height:44px}
+#rideProg{height:44px}
+.rideSpeeds button{min-width:44px;min-height:44px}
+.gpsDotBtn{width:44px;height:44px}
+#gpsOverlay.unlocked .gpsColors .gpsDotBtn{width:44px;height:44px}
+#mpManage .mpManageRow{height:48px;min-height:48px;grid-template-columns:12px minmax(0,1fr) auto 60px}
+#mpManage .mpKick{width:60px;height:44px;min-height:44px}
+#mpGuideHead{height:44px}
+#mpGuideClose{height:44px;min-height:44px}
+#mpKnownClose{height:44px;min-height:44px}
+#fieldReadyCheck{height:44px;min-height:44px}
+#dayInfo .dayRow{height:44px}
+#dayInfo.dual .dayRow{min-height:44px}
+.dayOfficial,#dayOfficial{height:44px;min-height:44px}
+.topRow .dimGroup .pill{position:relative}
+.topRow .dimGroup .pill::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.gpsColorRow{grid-template-columns:repeat(5,44px)}
+.searchClear{flex:none;width:44px;height:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:17px;font-weight:900;touch-action:manipulation}
+
+/* ===== v43 介面版：試滑透明＋速度感開關、窄螢幕、橫放、最近收藏 ===== */
+/* 試滑面板/按鈕全透明，只留邊框文字陰影（同定位模式標準） */
+.ridePanel{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent;box-shadow:none;
+  text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8)}
+#rideStats .rname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rideStats .rnote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#rideExit{background:transparent;border:1.5px solid rgba(255,255,255,.85);color:#fff;
+  text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8);border-radius:999px;
+  min-height:44px;padding:0 16px;font-weight:800}
+#rideBar button{background:transparent;border:1.5px solid rgba(255,255,255,.85);color:#fff;
+  text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8);
+  min-height:44px;border-radius:999px;padding:0 14px;white-space:nowrap}
+#rideBar button.on{background:transparent;border-color:#ffd166;color:#ffd166;font-weight:800}
+#ridePlay{background:transparent!important;border-color:#fff!important}
+#rideMapHead button,#rideMapBtns button{background:transparent;
+  border:1.5px solid rgba(255,255,255,.85);color:#fff;min-height:44px;border-radius:999px;
+  text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8)}
+#rideMapBtns button.on{background:transparent;border-color:#ffd166;color:#ffd166}
+#rideDone{background:transparent;border:1.5px solid rgba(255,255,255,.85);color:#fff;
+  text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8)}
+#rideDone .doneBtns button{background:transparent;border:1.5px solid rgba(255,255,255,.85);color:#fff}
+#rideHint{background:transparent;color:#fff;
+  text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8)}
+#rideBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#rideBar>button{flex:1 1 30%}
+.rideSpeeds{flex:1 1 30%}
+.rideSpeeds button{flex:1}
+#rideProgWrap{order:5;flex:1 1 100%}
+.rideSpeeds{display:flex;gap:6px}
+.rideSpeeds button{min-width:48px}
+/* 最近看過／收藏 */
+.quickHead{display:flex;align-items:center;gap:8px;padding:12px 12px 4px;
+  font-size:13px;font-weight:800;color:var(--muted)}
+.resortItem .favStar{flex:none;width:44px;height:44px;display:grid;place-items:center;
+  font-size:20px;color:var(--muted);border-radius:50%}
+.resortItem .favStar.on{color:#f2a900}
+.resortItem.on .favStar{color:rgba(255,255,255,.75)}
+.resortItem.on .favStar.on{color:#ffd166}
+/* 320px 窄螢幕：隱藏國家與可信度標籤，雪場名完整顯示 */
+@media (max-width:360px){
+  .topRow1{grid-template-columns:minmax(0,1fr) 88px}
+  #resortCountry,#resortTrust{display:none}
+  #resortTitle{font-size:16px}
+  #resortBtn{gap:6px;padding:5px 10px}
+  .topRow2{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #listBtn,#layerBtn,#styleBtn,#moreBtn{font-size:12.5px;padding:0 2px}
+}
+/* 橫放矮螢幕：頂部併一列、底部靠邊縮小、地圖最大化 */
+@media (orientation:landscape) and (max-height:500px){
+  #top{flex-direction:row;align-items:stretch;gap:6px;
+    padding:calc(6px + env(safe-area-inset-top,0px)) 8px 4px}
+  .topRow1{flex:1.15 1 0}
+  #resortCountry,#resortTrust{display:none}
+  #side{top:0;left:auto;right:0;width:min(420px,48vw);height:auto;border-radius:0}
+  .topRow2{flex:2 1 0}
+  #bottomBar{left:auto;right:8px;width:min(340px,46vw)}
+  #compass{top:calc(58px + env(safe-area-inset-top,0px))}
+  #resortMenu{top:calc(58px + env(safe-area-inset-top,0px));
+    max-height:calc(100dvh - 66px - env(safe-area-inset-top,0px)
+      - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #hint{display:none!important}
+  #card{max-height:62dvh}
+  #rideStats{max-width:min(300px,44vw);padding:6px 10px}
+  #rideStats .rnote{display:none}
+  #rideProf{height:36px}
+  #rideNums b{font-size:16px}
+  #rideMap{top:calc(58px + env(safe-area-inset-top,0px));width:104px}
+  #rideProgWrap{order:0;flex:1 1 160px}
+  #rideHint{display:none}
+}
 </style>
 </head>
 <body>
@@ -1529,7 +1630,7 @@ body.infoLarge #mpGuideText,body.infoLarge #mpMeetBackupTxt{font-size:14.5px;lin
     </div>
     <div class="searchWrap">
       <label class="searchBox"><span aria-hidden="true">⌕</span><input id="resortSearch" type="search"
-        placeholder="搜尋雪場或縣市，如：龍平、北海道、Whistler、科羅拉多" autocomplete="off" aria-label="搜尋雪場"></label>
+        placeholder="搜尋雪場或縣市，如：龍平、北海道、Whistler、科羅拉多" autocomplete="off" aria-label="搜尋雪場"><button class="searchClear" type="button" data-clear="resortSearch" aria-label="清除搜尋">✕</button></label>
     </div>
     <div id="resortMenuBody" data-scroll></div>
     <div id="resortNoResult" hidden>找不到符合的雪場，換個關鍵字試試。</div>
@@ -1584,6 +1685,7 @@ body.infoLarge #mpGuideText,body.infoLarge #mpMeetBackupTxt{font-size:14.5px;lin
         <input id="rideProg" type="range" min="0" max="1000" value="0" step="1" aria-label="滑行進度">
         <span id="rideDist">0 / 0 m</span>
       </div>
+      <button id="rideFx" aria-pressed="true" title="壓雪條紋速度感與鏡頭俯仰">速度感：開</button>
       <button id="rideSound" aria-pressed="false" title="風聲與板刃聲（WebAudio 生成）">音效：關</button>
       <div class="rideSpeeds" role="group" aria-label="速度倍率">
         <button data-m="1" class="on">1×</button><button data-m="5">5×</button><button data-m="10">10×</button>
@@ -1701,7 +1803,7 @@ body.infoLarge #mpGuideText,body.infoLarge #mpMeetBackupTxt{font-size:14.5px;lin
         <label class="searchBox gpsSearchBox"><span aria-hidden="true">⌕</span><input
           id="gpsResortSearch" type="search" autocomplete="off"
           placeholder="搜尋雪場：龍平、Yongpyong、Whistler、北海道"
-          aria-label="搜尋雪場，中英文皆可"></label>
+          aria-label="搜尋雪場，中英文皆可"><button class="searchClear" type="button" data-clear="gpsResortSearch" aria-label="清除搜尋">✕</button></label>
         <div id="gpsResortResults" data-scroll role="listbox" aria-label="雪場搜尋結果"></div>
         <button id="gpsSearchCancel" type="button">取消，回到已綁定雪場</button>
       </div>
@@ -1799,7 +1901,7 @@ body.infoLarge #mpGuideText,body.infoLarge #mpMeetBackupTxt{font-size:14.5px;lin
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-29 v41 · 242 項（當日資訊擴座、集合點主備兩點、多人第一次引導；舊版只看主集合點。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-29 v43 · 242 項（試滑速度感與透明按鈕、窄螢幕與橫放版面、最近看過與收藏、標籤依縮放顯示。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -3776,7 +3878,7 @@ const DEFAULT_RESORT_KEY=COUNTRIES[0].regions[0].resorts[0];
    離線盤點生成（242 座）。規則：C=推定雪道>30%；A=官方規格查核（日期）
    ＋官方長度覆蓋>=90%＋推定<=10%；B=走向開放資料或官方查核未達 A；
    ?=來源註記查不到，標未確認不編造。值=[級,查核日期,來源,官方長度覆蓋%,推定雪道數,雪道名數] */
-const RESORT_TRUST={"phoenix":["B","","",81,3,21],"alpensia":["B","","",100,1,7],"vivaldi":["A","2026-12-18","",100,1,12],"elysian":["A","2026-12-18","elysian.co.kr 雪道頁",100,1,11],"jisan":["B","2026-12-18","jisanresort.co.kr 雪道圖頁",100,2,11],"oakvalley":["B","","",100,3,12],"high1":["B","2026-12-18","high1.com；查核時官方雪道頁直接開啟失敗，逐條數值經搜尋索引與二手整理交叉核對，來源見各資訊卡備註",100,3,20],"wellihilli":["B","2026-12-18","wellihillipark.com 概覽／逐條／設施頁",95,3,21],"muju":["B","2026-12-18","mdysresort.com 雪道／纜車規格頁；開季與安丹特重開為媒體轉述官方公告",66,0,32],"konjiam":["B","2026-12-18","konjiamresort.co.kr 韓文雪道／纜車頁",82,2,11],"edenvalley":["A","2026-12-18","edenvalley.co.kr 雪道介紹頁，內容為圖片、文字擷取不到，數值經直營滑雪學校雪道頁與多個引用官方規格的來源交叉核對；26/27 公告經二手整理交叉核對，建議複核官方公告",100,0,7],"o2":["C","2026-12-28","o2resort.com；2026-12-28 OSM piste 逐條核對",100,5,14],"niseko":["B","2026-12-18","Niseko United 與各區官方頁",75,1,79],"rusutsu":["A","2026-12-18","rusutsu.com 雪道頁與纜車券頁",97,0,38],"naeba":["B","2026-12-18","王子飯店苗場／神樂官方頁",100,6,58],"hakuba-happo":["B","2026-12-18","happo-one.jp",64,0,25],"hakuba-goryu47":["B","2026-12-28","hakubagoryu.jp 與 hakuba47.co.jp；2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,6,24],"hakuba-iwatake":["B","2026-12-28","iwatake-mountain-resort.com；2026-12-28 OSM piste 逐條核對",67,0,12],"hakuba-tsugaike":["B","2026-12-18","tsugaike.gr.jp",85,2,13],"hakuba-cortina":["A","2026-12-18","hgp.co.jp/cortina 與 hakunori.com",93,1,29],"hakuba-kashimayari":["A","2026-12-18","kashimayari.net",100,1,11],"hakuba-sanosaka":["C","2026-12-28","sanosaka.jp；2026-12-28 OSM piste 逐條核對",50,3,8],"hakuba-jiigatake":["B","2026-12-18","jiigatake.com",83,1,6],"furano":["B","2026-12-18","princehotels.co.jp 富良野雪道頁與英文頁",100,5,28],"tomamu":["A","2026-12-18","snowtomamu.jp 雪道頁",100,0,29],"nozawa":["B","2026-12-18","nozawaski.com 運行狀況頁與英文 Trail Guide，逐條長度以舊官方提供表交叉",77,9,44],"shiga-okushiga":["?","","",100,1,10],"shiga-yakebitai":["?","","",100,3,21],"shiga-central-west":["?","","",100,6,21],"shiga-central-east":["?","","",100,5,24],"shiga-kumanoyu":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",94,2,16],"shiga-yokoteyama":["?","","",100,3,15],"kiroro":["A","2026-12-18","kiroro.co.jp",100,0,25],"teine":["A","2026-12-28","sapporo-teine.com；2026-12-28 OSM piste 逐條核對",100,0,15],"zao":["B","2026-12-28","zaomountainresort.com；2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,1,29],"appi":["A","2026-12-18","appi.co.jp",100,0,21],"gala":["A","2026-12-18","gala.co.jp",100,1,19],"myoko-suginohara":["A","2026-12-18","princehotels.co.jp 杉之原",100,1,19],"myoko-ikenotaira":["B","2026-12-28","alpenblick-resort.com；2026-12-28 OSM piste 逐條核對",100,2,17],"myoko-akakura":["B","2026-12-18","akr-ski.com／akakura-ski.com",100,3,26],"madarao":["B","2026-12-18","madarao.jp／tangram.jp",100,11,53],"arai":["B","2026-12-28","樂天新井官方頁與搜尋索引交叉；2026-12-28 OSM piste 逐條核對",100,3,14],"sapporo-kokusai":["B","2026-12-18","sapporo-kokusai.jp",100,2,8],"sahoro":["B","2026-12-18","sahoro-resort.com",100,3,22],"shizukuishi":["B","2026-12-28","princehotels.co.jp；2026-12-28 OSM piste 逐條核對",100,6,21],"geto-kogen":["B","2026-12-18","getokogen.com",100,4,15],"joetsu-kokusai":["B","2026-12-28","jkokusai.co.jp；2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",92,7,24],"ishiuchi-maruyama":["A","2026-12-28","ishiuchi.or.jp；2026-12-28 OSM piste 逐條核對",100,1,28],"karuizawa-prince":["B","2026-12-28","princehotels.co.jp；2026-12-28 OSM piste 逐條核對",100,2,16],"nekoma":["B","2026-12-18","nekoma.co.jp",100,7,36],"aomori-spring":["B","","",100,5,25],"hakkoda":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,2,7],"tazawako":["B","","",100,5,18],"kamui":["B","","",100,5,27],"marunuma":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,19],"kawaba":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,5,16],"hunter-shiobara":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,15,16],"sugadaira-davos":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,4,17],"sugadaira-taro":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,17],"sugadaira-pinepeak":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,7,26],"ontake":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,18],"jam-fukui":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,16,16],"takasu-dynaland":["B","","",100,7,35],"biwako-valley":["B","","",100,0,9],"mizuho-highland":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,13],"daisen":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,9,9],"ishizuchi":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,3],"kuju":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,4,14],"hakodate-nanae":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,13],"asahidake":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,7],"miyagi-zao-eboshi":["?","","",100,3,12],"miyagi-zao-sumikawa":["?","","",100,0,8],"miyagi-zao-shiraishi":["?","","",100,3,11],"miyagi-zao-shichikashuku":["?","","",100,1,6],"yuzawa-kogen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,3,10],"kandatsu":["B","","",100,1,17],"iwappara":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,8,25],"oze-iwakura":["B","","",100,4,19],"kusatsu-onsen":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,5,12],"kurumayama":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,1,9],"togakushi":["B","","",100,7,26],"biwako-hakodateyama":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,8],"kannabe":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,6],"osorakan":["B","","",100,4,19],"niseko-moiwa":["B","","",100,1,10],"mount-racey":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,19],"nayoro-piyashiri":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,9,14],"inawashiro":["B","","",100,4,21],"grandeco":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,16],"maiko":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,6,28],"ryuoo":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,16],"kurohime":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,14],"iizuna":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,1,13],"fujimi-panorama":["B","","",100,3,10],"norikura":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,22],"meiho":["B","","",100,2,14],"winghills-shirotori":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,6,21],"washigatake":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,5,15],"togari-onsen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,4,18],"shirakaba-2in1":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,6,15],"manza-onsen":["B","","",100,1,17],"yuzawa-nakazato":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,5,18],"kagura-tashiro":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,19],"okutone":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,11],"houdaigi":["B","","",100,1,18],"katashina-kogen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,3,15],"tateshina":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,2,6],"yeti":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,6],"rokko":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,4],"sapporo-bankei":["B","","",100,5,21],"asarigawa-onsen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,12],"otaru-tenguyama":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,3,8],"pippu":["B","","",100,1,13],"tengendai-kogen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,10],"nikko-yumoto":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,1,7],"fujiten":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,12],"hirayu-onsen":["B","","",100,1,4],"jikepulin":["B","","",100,0,75],"keketuohai":["B","","",100,0,50],"jiangjunshan":["B","","",100,0,68],"tianshan-tianchi":["B","","",100,0,5],"silk-road-xinjiang":["B","","",100,0,14],"qinggeli-langshan":["B","","",100,0,6],"beidahu":["B","","",100,0,70],"songhuahu":["B","","",100,0,49],"changbaishan-wanda":["B","","",100,0,25],"wanfeng-tonghua":["B","","",100,0,28],"changbaishan-huamei":["B","","",100,0,10],"tiandingshan":["B","","",100,0,13],"yabuli":["B","","",100,0,26],"shengjie-yaolanshan":["B","","",100,0,12],"maoershan":["B","","",100,0,4],"wanlong":["B","","",100,0,33],"yunding-chongli":["B","","",100,0,35],"thaiwoo":["B","","",100,0,24],"fulong":["B","","",100,0,38],"xueruyi":["B","","",100,0,30],"cuiyunshan-yinhe":["B","","",100,0,11],"duolemeidi":["B","","",100,0,9],"shixuechuan":["B","","",100,0,10],"jinshanling":["B","","",100,0,19],"guojia-gaoshan":["B","","",100,0,20],"nanshan-beijing":["B","","",100,0,26],"yuyang":["B","","",100,0,9],"huaibei":["B","","",100,0,13],"meilingu":["B","","",100,0,13],"jinlongshan":["B","","",100,0,17],"mazongshan":["B","","",100,0,13],"tianqiaogou":["B","","",100,0,4],"dongbeiya":["B","","",100,0,11],"gongchangling":["B","","",100,0,11],"datong-wanlong-baidengshan":["B","","",100,0,15],"aoshan":["B","","",100,0,20],"xiling-xueshan":["B","","",100,0,11],"jiudingshan-taiziling":["B","","",100,0,10],"songding":["B","","",100,0,11],"lanzhou-longshan":["B","","",100,0,7],"whistler-mountain":["B","","",100,0,277],"big-white":["B","","",100,0,104],"red-mountain":["B","","",100,0,106],"tremblant":["B","","",100,0,113],"breckenridge":["B","","",100,0,211],"telluride":["B","","",100,0,133],"copper":["B","","",100,0,146],"park-city-side":["B","","",100,0,125],"snowbird":["B","","",100,0,253],"big-sky":["B","","",100,0,330],"heavenly":["B","","",100,0,129],"crystal":["B","","",100,0,136],"stowe":["B","","",100,0,127],"taos":["B","","",100,0,107],"blackcomb-mountain":["B","","",100,0,266],"fernie":["B","","",100,0,133],"cypress":["B","","",100,0,64],"lake-louise":["B","","",100,0,149],"vail":["B","","",100,0,213],"aspen-snowmass":["B","","",100,0,127],"winter-park":["B","","",100,0,172],"deer-valley":["B","","",100,0,228],"jackson-hole":["B","","",100,0,143],"sun-valley-dollar":["B","","",100,0,26],"palisades-olympic":["B","","",100,0,118],"northstar":["B","","",100,0,91],"stevens-pass":["B","","",100,0,74],"killington":["B","","",100,0,160],"whiteface":["B","","",100,0,102],"revelstoke":["B","","",100,0,71],"kicking-horse":["B","","",100,0,58],"sun-peaks":["B","","",100,0,116],"banff-sunshine":["B","","",100,0,108],"le-massif":["B","","",100,0,66],"beaver-creek":["B","","",100,0,164],"steamboat":["B","","",100,0,192],"canyons-side":["B","","",100,0,217],"alta":["B","","",100,0,126],"sun-valley-bald":["B","","",100,0,101],"mammoth":["B","","",100,0,158],"palisades-alpine":["B","","",100,0,13],"mt-bachelor":["B","","",100,0,94],"alyeska":["B","","",100,0,93],"sugarloaf":["B","","",100,0,155],"val-thorens":["A","2026-12-19","",100,0,129],"courchevel":["A","2026-12-19","",100,0,121],"val-disere":["A","2026-12-19","",100,0,95],"les-arcs":["A","2026-12-19","",100,0,153],"la-plagne":["A","2026-12-19","",100,0,160],"alpe-dhuez":["A","2026-12-19","",100,0,137],"zermatt":["A","2026-12-19","",100,0,79],"st-moritz":["A","2026-12-19","",100,0,39],"grindelwald-wengen":["A","2026-12-19","",100,0,46],"st-anton":["A","2026-12-19","",100,0,119],"kitzbuhel":["A","2026-12-19","",100,0,103],"ischgl":["A","2026-12-19","",100,0,99],"solden":["A","2026-12-19","",100,0,67],"mayrhofen":["A","2026-12-19","",100,0,71],"saalbach":["A","2026-12-19","",100,0,136],"obergurgl":["A","2026-12-19","",100,0,60],"cortina":["A","2026-12-19","",100,0,74],"alta-badia":["A","2026-12-19","",100,0,98],"madonna-di-campiglio":["A","2026-12-19","",100,0,43],"cervinia":["A","2026-12-19","",100,0,76],"meribel":["B","","",100,0,75],"tignes":["B","","",100,0,86],"chamonix":["B","","",100,0,82],"verbier":["B","","",100,0,49],"davos-klosters":["B","","",100,0,49],"engelberg-titlis":["B","","",100,0,27],"crans-montana":["B","","",100,0,15],"schladming":["B","","",100,0,101],"val-gardena":["B","","",100,0,111],"livigno":["B","","",100,0,76],"garmisch-partenkirchen":["B","","",100,0,27],"oberstdorf":["B","","",100,0,51],"baqueira-beret":["B","","",100,0,125],"sierra-nevada":["B","","",100,0,133],"grandvalira":["B","","",100,0,99],"trysil":["B","","",100,0,63],"are":["B","","",100,0,65],"levi":["B","","",100,0,45],"kranjska-gora":["B","","",100,0,2],"bansko":["B","","",100,0,15],"yongpyong":["B","2026-12-18","官方運行表與課程移動頁",0,1,0]};
+const RESORT_TRUST={"phoenix":["B","","",81,3,21],"alpensia":["B","","",100,1,7],"vivaldi":["A","2026-12-18","",100,1,12],"elysian":["A","2026-12-18","elysian.co.kr 雪道頁",100,1,11],"jisan":["B","2026-12-18","jisanresort.co.kr 雪道圖頁",100,2,11],"oakvalley":["B","","",100,3,12],"high1":["B","2026-12-18","high1.com；查核時官方雪道頁直接開啟失敗，逐條數值經搜尋索引與二手整理交叉核對，來源見各資訊卡備註",100,3,20],"wellihilli":["B","2026-12-18","wellihillipark.com 概覽／逐條／設施頁",95,3,21],"muju":["B","2026-12-18","mdysresort.com 雪道／纜車規格頁；開季與安丹特重開為媒體轉述官方公告",66,0,32],"konjiam":["B","2026-12-18","konjiamresort.co.kr 韓文雪道／纜車頁",82,2,11],"edenvalley":["A","2026-12-18","edenvalley.co.kr 雪道介紹頁，內容為圖片、文字擷取不到，數值經直營滑雪學校雪道頁與多個引用官方規格的來源交叉核對；26/27 公告經二手整理交叉核對，建議複核官方公告",100,0,7],"o2":["C","2026-12-28","o2resort.com；2026-12-28 OSM piste 逐條核對",100,5,14],"niseko":["B","2026-12-18","Niseko United 與各區官方頁",75,1,79],"rusutsu":["A","2026-12-18","rusutsu.com 雪道頁與纜車券頁",97,0,38],"naeba":["B","2026-12-18","王子飯店苗場／神樂官方頁",100,6,58],"hakuba-happo":["B","2026-12-18","happo-one.jp",64,0,25],"hakuba-goryu47":["B","2026-12-28","hakubagoryu.jp 與 hakuba47.co.jp；2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,6,24],"hakuba-iwatake":["B","2026-12-28","iwatake-mountain-resort.com；2026-12-28 OSM piste 逐條核對",67,0,12],"hakuba-tsugaike":["B","2026-12-18","tsugaike.gr.jp",85,2,13],"hakuba-cortina":["A","2026-12-18","hgp.co.jp/cortina 與 hakunori.com",93,1,29],"hakuba-kashimayari":["A","2026-12-18","kashimayari.net",100,1,11],"hakuba-sanosaka":["C","2026-12-28","sanosaka.jp；2026-12-28 OSM piste 逐條核對",50,3,8],"hakuba-jiigatake":["B","2026-12-18","jiigatake.com",83,1,6],"furano":["B","2026-12-18","princehotels.co.jp 富良野雪道頁與英文頁",100,5,28],"tomamu":["A","2026-12-18","snowtomamu.jp 雪道頁",100,0,29],"nozawa":["B","2026-12-18","nozawaski.com 運行狀況頁與英文 Trail Guide，逐條長度以舊官方提供表交叉",77,9,44],"shiga-okushiga":["A","2026-12-29","okushigakogenresort.com/winter/ski 官方9條長度一致；Kids Rinkan長度依志賀聯盟運行頁 shigakogen.gr.jp/lift_information；2026-12-29 v42補來源核對",100,1,10],"shiga-yakebitai":["B","2026-12-29","princehotels.co.jp/ski/shiga/winter 官方20面逐條例核對一致，packed21條含連接道口徑差；2026-12-29 v42補來源核對",95,3,21],"shiga-central-west":["B","2026-12-29","志賀聯盟 Winter Information PDF逐區核對，拆段合計口徑（世界盃/西館山初級等）；2026-12-29 v42補來源核對",100,6,21],"shiga-central-east":["B","2026-12-29","志賀聯盟 Winter Information PDF逐區核對，拆段合計口徑（東館山奧運/猛獁/一之瀨家庭等）；2026-12-29 v42補來源核對",100,5,24],"shiga-kumanoyu":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",94,2,16],"shiga-yokoteyama":["B","2026-12-29","yokoteyama2307.com/course 官方課程頁＋志賀聯盟運行頁逐條長度，推定連接道逐條長度待核故覆蓋不標；2026-12-29 v42補來源核對",null,3,15],"kiroro":["A","2026-12-18","kiroro.co.jp",100,0,25],"teine":["A","2026-12-28","sapporo-teine.com；2026-12-28 OSM piste 逐條核對",100,0,15],"zao":["B","2026-12-28","zaomountainresort.com；2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,1,29],"appi":["A","2026-12-18","appi.co.jp",100,0,21],"gala":["A","2026-12-18","gala.co.jp",100,1,19],"myoko-suginohara":["A","2026-12-18","princehotels.co.jp 杉之原",100,1,19],"myoko-ikenotaira":["B","2026-12-28","alpenblick-resort.com；2026-12-28 OSM piste 逐條核對",100,2,17],"myoko-akakura":["B","2026-12-18","akr-ski.com／akakura-ski.com",100,3,26],"madarao":["B","2026-12-18","madarao.jp／tangram.jp",100,11,53],"arai":["B","2026-12-28","樂天新井官方頁與搜尋索引交叉；2026-12-28 OSM piste 逐條核對",100,3,14],"sapporo-kokusai":["B","2026-12-18","sapporo-kokusai.jp",100,2,8],"sahoro":["B","2026-12-18","sahoro-resort.com",100,3,22],"shizukuishi":["B","2026-12-28","princehotels.co.jp；2026-12-28 OSM piste 逐條核對",100,6,21],"geto-kogen":["B","2026-12-18","getokogen.com",100,4,15],"joetsu-kokusai":["B","2026-12-28","jkokusai.co.jp；2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",92,7,24],"ishiuchi-maruyama":["A","2026-12-28","ishiuchi.or.jp；2026-12-28 OSM piste 逐條核對",100,1,28],"karuizawa-prince":["B","2026-12-28","princehotels.co.jp；2026-12-28 OSM piste 逐條核對",100,2,16],"nekoma":["B","2026-12-18","nekoma.co.jp",100,7,36],"aomori-spring":["B","","",100,5,25],"hakkoda":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,2,7],"tazawako":["B","","",100,5,18],"kamui":["B","","",100,5,27],"marunuma":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,19],"kawaba":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,5,16],"hunter-shiobara":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,15,16],"sugadaira-davos":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,4,17],"sugadaira-taro":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,17],"sugadaira-pinepeak":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,7,26],"ontake":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,18],"jam-fukui":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,16,16],"takasu-dynaland":["B","","",100,7,35],"biwako-valley":["B","","",100,0,9],"mizuho-highland":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,13],"daisen":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,9,9],"ishizuchi":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,3],"kuju":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,4,14],"hakodate-nanae":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,13],"asahidake":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,7],"miyagi-zao-eboshi":["B","2026-12-29","eboshi.co.jp/winter/go 官方全12條課程表對應；2026-12-29 v42補來源核對",100,3,12],"miyagi-zao-sumikawa":["A","2026-12-29","zao-sumikawa.jp/slope-info 官方8條長度與packed完全一致；2026-12-29 v42補來源核對",100,0,8],"miyagi-zao-shiraishi":["B","2026-12-29","nposki.com/gerende 官方課程表11項，旗門練習道/兒童公園官方無長度為表外量測；2026-12-29 v42補來源核對",82,3,11],"miyagi-zao-shichikashuku":["B","2026-12-29","zao-7kashuku.jp/gerende_shisetsu 官方5條長度一致，東挑戰為休止/表外；2026-12-29 v42補來源核對",83,1,6],"yuzawa-kogen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,3,10],"kandatsu":["B","","",100,1,17],"iwappara":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,8,25],"oze-iwakura":["B","","",100,4,19],"kusatsu-onsen":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,5,12],"kurumayama":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,1,9],"togakushi":["B","","",100,7,26],"biwako-hakodateyama":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,8],"kannabe":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,6],"osorakan":["B","","",100,4,19],"niseko-moiwa":["B","","",100,1,10],"mount-racey":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,19],"nayoro-piyashiri":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,9,14],"inawashiro":["B","","",100,4,21],"grandeco":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,16],"maiko":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,6,28],"ryuoo":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,16],"kurohime":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,14],"iizuna":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,1,13],"fujimi-panorama":["B","","",100,3,10],"norikura":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,22],"meiho":["B","","",100,2,14],"winghills-shirotori":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,6,21],"washigatake":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,5,15],"togari-onsen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,4,18],"shirakaba-2in1":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,6,15],"manza-onsen":["B","","",100,1,17],"yuzawa-nakazato":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,5,18],"kagura-tashiro":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,4,19],"okutone":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,11],"houdaigi":["B","","",100,1,18],"katashina-kogen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,3,15],"tateshina":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-29 v40補查核對",100,2,6],"yeti":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,0,6],"rokko":["C","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,4],"sapporo-bankei":["B","","",100,5,21],"asarigawa-onsen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,12],"otaru-tenguyama":["C","2026-12-28","2026-12-28 OSM piste 逐條核對；2026-12-28 v39同名合併/座標修正核對",100,3,8],"pippu":["B","","",100,1,13],"tengendai-kogen":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,2,10],"nikko-yumoto":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,1,7],"fujiten":["B","2026-12-28","2026-12-28 OSM piste 逐條核對",100,3,12],"hirayu-onsen":["B","","",100,1,4],"jikepulin":["B","","",100,0,75],"keketuohai":["B","","",100,0,50],"jiangjunshan":["B","","",100,0,68],"tianshan-tianchi":["B","","",100,0,5],"silk-road-xinjiang":["B","","",100,0,14],"qinggeli-langshan":["B","","",100,0,6],"beidahu":["B","","",100,0,70],"songhuahu":["B","","",100,0,49],"changbaishan-wanda":["B","","",100,0,25],"wanfeng-tonghua":["B","","",100,0,28],"changbaishan-huamei":["B","","",100,0,10],"tiandingshan":["B","","",100,0,13],"yabuli":["B","","",100,0,26],"shengjie-yaolanshan":["B","","",100,0,12],"maoershan":["B","","",100,0,4],"wanlong":["B","","",100,0,33],"yunding-chongli":["B","","",100,0,35],"thaiwoo":["B","","",100,0,24],"fulong":["B","","",100,0,38],"xueruyi":["B","","",100,0,30],"cuiyunshan-yinhe":["B","","",100,0,11],"duolemeidi":["B","","",100,0,9],"shixuechuan":["B","","",100,0,10],"jinshanling":["B","","",100,0,19],"guojia-gaoshan":["B","","",100,0,20],"nanshan-beijing":["B","","",100,0,26],"yuyang":["B","","",100,0,9],"huaibei":["B","","",100,0,13],"meilingu":["B","","",100,0,13],"jinlongshan":["B","","",100,0,17],"mazongshan":["B","","",100,0,13],"tianqiaogou":["B","","",100,0,4],"dongbeiya":["B","","",100,0,11],"gongchangling":["B","","",100,0,11],"datong-wanlong-baidengshan":["B","","",100,0,15],"aoshan":["B","","",100,0,20],"xiling-xueshan":["B","","",100,0,11],"jiudingshan-taiziling":["B","","",100,0,10],"songding":["B","","",100,0,11],"lanzhou-longshan":["B","","",100,0,7],"whistler-mountain":["B","","",100,0,277],"big-white":["B","","",100,0,104],"red-mountain":["B","","",100,0,106],"tremblant":["B","","",100,0,113],"breckenridge":["B","","",100,0,211],"telluride":["B","","",100,0,133],"copper":["B","","",100,0,146],"park-city-side":["B","","",100,0,125],"snowbird":["B","","",100,0,253],"big-sky":["B","","",100,0,330],"heavenly":["B","","",100,0,129],"crystal":["B","","",100,0,136],"stowe":["B","","",100,0,127],"taos":["B","","",100,0,107],"blackcomb-mountain":["B","","",100,0,266],"fernie":["B","","",100,0,133],"cypress":["B","","",100,0,64],"lake-louise":["B","","",100,0,149],"vail":["B","","",100,0,213],"aspen-snowmass":["B","","",100,0,127],"winter-park":["B","","",100,0,172],"deer-valley":["B","","",100,0,228],"jackson-hole":["B","","",100,0,143],"sun-valley-dollar":["B","","",100,0,26],"palisades-olympic":["B","","",100,0,118],"northstar":["B","","",100,0,91],"stevens-pass":["B","","",100,0,74],"killington":["B","","",100,0,160],"whiteface":["B","","",100,0,102],"revelstoke":["B","","",100,0,71],"kicking-horse":["B","","",100,0,58],"sun-peaks":["B","","",100,0,116],"banff-sunshine":["B","","",100,0,108],"le-massif":["B","","",100,0,66],"beaver-creek":["B","","",100,0,164],"steamboat":["B","","",100,0,192],"canyons-side":["B","","",100,0,217],"alta":["B","","",100,0,126],"sun-valley-bald":["B","","",100,0,101],"mammoth":["B","","",100,0,158],"palisades-alpine":["B","","",100,0,13],"mt-bachelor":["B","","",100,0,94],"alyeska":["B","","",100,0,93],"sugarloaf":["B","","",100,0,155],"val-thorens":["A","2026-12-19","",100,0,129],"courchevel":["A","2026-12-19","",100,0,121],"val-disere":["A","2026-12-19","",100,0,95],"les-arcs":["A","2026-12-19","",100,0,153],"la-plagne":["A","2026-12-19","",100,0,160],"alpe-dhuez":["A","2026-12-19","",100,0,137],"zermatt":["A","2026-12-19","",100,0,79],"st-moritz":["A","2026-12-19","",100,0,39],"grindelwald-wengen":["A","2026-12-19","",100,0,46],"st-anton":["A","2026-12-19","",100,0,119],"kitzbuhel":["A","2026-12-19","",100,0,103],"ischgl":["A","2026-12-19","",100,0,99],"solden":["A","2026-12-19","",100,0,67],"mayrhofen":["A","2026-12-19","",100,0,71],"saalbach":["A","2026-12-19","",100,0,136],"obergurgl":["A","2026-12-19","",100,0,60],"cortina":["A","2026-12-19","",100,0,74],"alta-badia":["A","2026-12-19","",100,0,98],"madonna-di-campiglio":["A","2026-12-19","",100,0,43],"cervinia":["A","2026-12-19","",100,0,76],"meribel":["B","","",100,0,75],"tignes":["B","","",100,0,86],"chamonix":["B","","",100,0,82],"verbier":["B","","",100,0,49],"davos-klosters":["B","","",100,0,49],"engelberg-titlis":["B","","",100,0,27],"crans-montana":["B","","",100,0,15],"schladming":["B","","",100,0,101],"val-gardena":["B","","",100,0,111],"livigno":["B","","",100,0,76],"garmisch-partenkirchen":["B","","",100,0,27],"oberstdorf":["B","","",100,0,51],"baqueira-beret":["B","","",100,0,125],"sierra-nevada":["B","","",100,0,133],"grandvalira":["B","","",100,0,99],"trysil":["B","","",100,0,63],"are":["B","","",100,0,65],"levi":["B","","",100,0,45],"kranjska-gora":["B","","",100,0,2],"bansko":["B","","",100,0,15],"yongpyong":["B","2026-12-18","官方運行表與課程移動頁",0,1,0]};
 const TRUST_LABEL={A:'A 官方校正',B:'B 開放資料',C:'C 推定為主','?':'未確認'};
 function trustOf(key){const t=RESORT_TRUST[key];
   if(!t)return{grade:'?',label:'未確認',date:'',site:'',cov:null,inf:null,names:null};
@@ -3938,7 +4040,7 @@ function applyResort(key){let R=RESORTS[key];if(!R){key=DEFAULT_RESORT_KEY;R=RES
   if(R.lazy)R.packedName=R.lazy;
   if(!R.packedName&&key==='yongpyong')R.packedName='YONGPYONG';
   if(R.lazy&&!R.data){Object.assign(R,unpackResort(R.lazy));delete R.lazy}if(R===CUR&&key===CUR.key&&window.__resortReady)return;
-  CUR=R;LON_KM=R.lonKm||88;LON_M=LON_KM*1000;DATA=R.data;INFO=R.info;ZONES=R.zones;SLOPE_META=R.slopeMeta;
+  CUR=R;if(typeof recordRecent==='function')recordRecent(key);LON_KM=R.lonKm||88;LON_M=LON_KM*1000;DATA=R.data;INFO=R.info;ZONES=R.zones;SLOPE_META=R.slopeMeta;
   /* propBounds ships in two orders: curated [latMin,latMax,lonMin,lonMax]
      and generated [latMin,lonMin,latMax,lonMax] (China / North America).
      Normalise to the curated order or roadside trees, road dashes and
@@ -5527,9 +5629,9 @@ function draw(){if(window.__pocketOn){window.__drawSkipped=
   const addLL=(lat,lon,text,prio,opts)=>{const p=proj(lat,lon);addCand(p[0],p[1],text,prio,opts)};
   addLL(CUR.summit.lat,CUR.summit.lon,CUR.summit.text,90,{bold:true});
   if(!layers.fac&&selBldg!==CUR.landmark.bldgIdx)addLL(CUR.landmark.lat,CUR.landmark.lon,CUR.landmark.text,88,{bold:true});
-  if(layers.slopes&&!showNames&&z<1.65)for(const za of ZONE_ANCHORS)
+  if(layers.slopes&&z<T.slopeLabel)for(const za of ZONE_ANCHORS)
     addLL(za.lat,za.lon,za.name,80,{bold:true,zone:true});
-  if(layers.slopes&&(showNames||sel)){ /* toggle shows names at any zoom; collision cap keeps it clean */
+  if(layers.slopes&&((showNames&&z>=T.slopeLabel)||sel)){ /* v43 標籤依縮放：縮小看區域、放大看雪道名 */
     const seen=new Set();
     for(const sl of DATA.slopes){
       if(!sl.name||seen.has(sl.name)||CUR.skipLabelNames.includes(sl.name))continue;
@@ -5575,7 +5677,7 @@ function draw(){if(window.__pocketOn){window.__drawSkipped=
   if(routeOn&&z>=1.12)for(const m of routeMarkers)
     addCand(m.x,m.y,m.label,94,{bold:true});
   for(const m of entrMarkers)addCand(m.x,m.y,m.label,m.prio,{bold:m.prio>90});
-  const maxLabels=T.mobile?(z<1.3?8:16):(z<1.3?10:22);
+  const maxLabels=T.mobile?(z<1.3?6:z<1.9?12:18):(z<1.3?8:z<1.9?14:22);
   const topReserve=T.mobile?138:58;
   const iconRects=facMarkers.map(m=>[m.x-(m.r||10)-2,m.y-(m.r||10)-2,
     m.x+(m.r||10)+2,m.y+(m.r||10)+2,m]);
@@ -6934,7 +7036,30 @@ function resortMatches(R,country,region,q){if(!q)return true;
   const hay=foldSearch([resortShort(R),R.title,R.subtitle||'',R.key,
     R.closedShort||'',country.name,region.name].join(' '));
   return foldSearch(q).split(/\s+/).every(w=>hay.indexOf(w)>=0)}
+const RECENT_KEY='skiRecentV43',FAV_KEY='skiFavV43';
+function lsList(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');
+  return Array.isArray(v)?v.filter(x=>RESORTS[x]):[]}catch(_){return[]}}
+function lsSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+function recordRecent(key){const r=[key].concat(lsList(RECENT_KEY).filter(x=>x!==key)).slice(0,6);
+  lsSave(RECENT_KEY,r)}
+function resortItemHtml(R){const cur=R.key===CUR.key;
+  const sub=(R.subtitle||'').replace(/\s*·\s*(韓國|日本|中國|加拿大|美國|法國|瑞士|奧地利|義大利)$/,'');
+  const fav=lsList(FAV_KEY).includes(R.key);
+  return '<button class="resortItem resort'+(cur?' on':'')+'" data-r="'+R.key+'"'+
+    (cur?' aria-current="true"':'')+'><span class="rMain"><span class="rName">'+
+    esc(resortShort(R))+trustTagHtml(R.key)+(R.closedAll&&R.closedShort?
+      '<span class="statusTag">'+esc(R.closedShort)+'</span>':
+      R.tagText?'<span class="statusTag">'+esc(R.tagText)+'</span>':'')+
+    '</span><span class="rSub">'+esc(sub)+'</span></span>'+
+    '<span class="favStar'+(fav?' on':'')+'" data-fav="'+R.key+'" role="button" '+
+    'aria-label="'+(fav?'取消收藏 ':'收藏 ')+esc(resortShort(R))+'" title="收藏">'+(fav?'★':'☆')+'</span>'+
+    '<span class="check" aria-hidden="true">✓</span></button>'}
 function renderResortMenu(){const st=resortMenuBody.scrollTop;let any=false,html='';
+  if(!resortQuery){const favs=lsList(FAV_KEY),recs=lsList(RECENT_KEY);
+    if(favs.length){any=true;html+='<div class="quickHead">★ 收藏</div>'+
+      favs.map(k=>resortItemHtml(RESORTS[k])).join('')}
+    if(recs.length){any=true;html+='<div class="quickHead">最近看過</div>'+
+      recs.map(k=>resortItemHtml(RESORTS[k])).join('')}}
   COUNTRIES.forEach(c=>{
     const groups=c.regions.map(g=>({key:g.key,name:g.name,
       items:g.resorts.map(k=>RESORTS[k]).filter(R=>R&&resortMatches(R,c,g,resortQuery))}))
@@ -6954,15 +7079,7 @@ function renderResortMenu(){const st=resortMenuBody.scrollTop;let any=false,html
         '"><span class="gName">'+esc(g.name)+'</span><span class="headMeta"><span class="countPill">'+
         g.items.length+' 座</span><span class="chev" aria-hidden="true">▾</span></span></button>';
       if(gOpen){html+='<div class="groupBody">';
-        g.items.forEach(R=>{const cur=R.key===CUR.key;
-          const sub=(R.subtitle||'').replace(/\s*·\s*(韓國|日本|中國|加拿大|美國|法國|瑞士|奧地利|義大利)$/,'');
-          html+='<button class="resortItem resort'+(cur?' on':'')+'" data-r="'+R.key+'"'+
-            (cur?' aria-current="true"':'')+'><span class="rMain"><span class="rName">'+
-            esc(resortShort(R))+trustTagHtml(R.key)+(R.closedAll&&R.closedShort?
-              '<span class="statusTag">'+esc(R.closedShort)+'</span>':
-              R.tagText?'<span class="statusTag">'+esc(R.tagText)+'</span>':'')+
-            '</span><span class="rSub">'+esc(sub)+'</span></span>'+
-            '<span class="check" aria-hidden="true">✓</span></button>'});
+        g.items.forEach(R=>{html+=resortItemHtml(R)});
         html+='</div>'}});
     html+='</div>'});
   resortMenuBody.innerHTML=html;resortNoResult.hidden=any;
@@ -7006,6 +7123,11 @@ resortSearch.addEventListener('input',e=>{
   resortQuery=e.target.value.trim().toLowerCase();
   renderResortMenu();resortMenuBody.scrollTop=0});
 resortMenuBody.addEventListener('click',e=>{
+  const star=e.target.closest('[data-fav]');
+  if(star){e.stopPropagation();const k=star.dataset.fav;
+    let favs=lsList(FAV_KEY);
+    favs=favs.includes(k)?favs.filter(x=>x!==k):[k].concat(favs).slice(0,24);
+    lsSave(FAV_KEY,favs);renderResortMenu();return}
   const item=e.target.closest('.resortItem');
   if(item){const key=item.dataset.r;closeMenus();
     if(key!==CUR.key)applyResort(key);return}
@@ -7241,7 +7363,7 @@ const rideEl=document.getElementById('ride'),rideCv=document.getElementById('rid
 const RIDE={open:false,playing:false,s:0,v:9,mult:1,yawOff:0,pitchOff:0,roll:0,
   path:null,scene:null,gl:null,prog:null,skyProg:null,raf:0,last:0,fps:0,
   dragging:false,scrubbing:false,keys:new Set(),savedView:null,uint32:false,
-  mapMode:'full',mapOpen:true,mapBig:false,topView:false};
+  mapMode:'full',mapOpen:true,mapBig:false,topView:false,fx:true};
 /* generated piste width by difficulty (not measured): beginner wide,
    expert narrow, terrain park widest */
 const RIDE_WIDTH={green:26,blue:24,red:20,black:15,dblack:13,purple:30,gray:14};
@@ -8159,7 +8281,7 @@ const RIDE_VS='attribute vec3 aPos;attribute vec3 aCol;attribute vec2 aUv;'+
   'uniform mat4 uMVP;uniform vec3 uCam;varying vec3 vCol;varying vec2 vUv;varying float vDist;'+
   'void main(){vCol=aCol;vUv=aUv;vDist=length(aPos-uCam);gl_Position=uMVP*vec4(aPos,1.0);}';
 const RIDE_FS='precision mediump float;varying vec3 vCol;varying vec2 vUv;varying float vDist;'+
-  'uniform float uMode;uniform float uAlpha;uniform sampler2D uTex;uniform float uPilot;'+
+  'uniform float uMode;uniform float uAlpha;uniform sampler2D uTex;uniform float uPilot;uniform float uFx;'+
   'void main(){vec3 c=vCol;float a=uAlpha;'+
   'if(uMode>2.5){c=texture2D(uTex,vUv).rgb;}'+
   'if(uMode>0.5&&uMode<1.5){c*=0.98+0.02*sin(vUv.x*240.0);'+
@@ -8170,6 +8292,9 @@ const RIDE_FS='precision mediump float;varying vec3 vCol;varying vec2 vUv;varyin
   'float tr=sin(vUv.x*7.0+sin(vUv.y*0.045)*1.6);c*=0.968+0.032*tr;'+
   'float mg=sin(vUv.y*0.85+sin(vUv.x*6.0)*1.2);c*=0.978+0.026*mg;'+
   'float ic=smoothstep(0.72,0.95,sin(vUv.y*0.013+sin(vUv.x*3.0)*2.0)*sin(vUv.y*0.004+1.7));'+
+  'if(uFx>0.5){float cord2=sin(vUv.x*560.0)*0.5+0.5;c*=0.90+0.13*cord2;'+
+  'float band=sin(vUv.y*1.9+sin(vUv.x*5.0)*0.7);c*=0.965+0.035*band;'+
+  'float streak=smoothstep(0.55,1.0,abs(vUv.x))*sin(vUv.y*3.4+vUv.x*22.0);c*=1.0-0.05*streak;}'+
   'c=mix(c,vec3(0.76,0.86,0.96),ic*0.38);}'+
   'a*=smoothstep(1.0,0.93,abs(vUv.x));}'+
   'if(uMode>1.5&&uMode<2.5){float g=step(fract(vUv.y*1.4),0.16)+step(fract(vUv.x*3.0),0.22);'+
@@ -8236,6 +8361,9 @@ function buildRideScene(path){
   /* slope-independent meshes are built and uploaded once, then reused for
      every slope; only the piste, its furniture, the other-slope ribbons
      and the tree corridor rebuild per slope (old buffers freed) */
+  if(RIDE.staticFor!==CUR.key){for(const it of (RIDE.staticItems||[]).concat(RIDE.liftsAllItems||[])){
+      gl.deleteBuffer(it.pos);gl.deleteBuffer(it.col);gl.deleteBuffer(it.uv);gl.deleteBuffer(it.idx)}
+    RIDE.staticItems=null;RIDE.staticFor=CUR.key}
   if(!RIDE.staticItems){RIDE.staticItems=[];RIDE.liftsAllItems=[];
     const addS=mesh=>uploadMesh(gl,mesh,0,1)
       .forEach(it=>RIDE.staticItems.push(it));
@@ -8319,7 +8447,10 @@ function renderRide(){
   const cy=Math.cos(-RIDE.yawOff),sy=Math.sin(-RIDE.yawOff);
   f=[f[0]*cy-f[1]*sy,f[0]*sy+f[1]*cy,f[2]];
   let r=norm3(cross3(f,[0,0,1])),u=cross3(r,f);
-  const cp=Math.cos(RIDE.pitchOff),sp=Math.sin(RIDE.pitchOff);
+  const fxBob=(RIDE.fx&&RIDE.playing&&!isLift&&!RIDE.topView)
+    ?Math.sin(RIDE.s*0.55)*0.006*clamp(RIDE.v/15,0,1.4)
+      +clamp(cur.grade,0,0.6)*0.03:0;
+  const cp=Math.cos(RIDE.pitchOff+fxBob),sp=Math.sin(RIDE.pitchOff+fxBob);
   const f2=[f[0]*cp+u[0]*sp,f[1]*cp+u[1]*sp,f[2]*cp+u[2]*sp];
   const u2=[-f[0]*sp+u[0]*cp,-f[1]*sp+u[1]*cp,-f[2]*sp+u[2]*cp];
   f=f2;u=u2;
@@ -8358,6 +8489,8 @@ function renderRide(){
   gl.useProgram(RIDE.prog);
   gl.uniformMatrix4fv(gl.getUniformLocation(RIDE.prog,'uMVP'),false,mvp);
   gl.uniform1f(gl.getUniformLocation(RIDE.prog,'uPilot'),1);
+  gl.uniform1f(gl.getUniformLocation(RIDE.prog,'uFx'),
+    (RIDE.fx&&path.kind!=='lift'&&!RIDE.topView)?1:0);
   gl.uniform3f(gl.getUniformLocation(RIDE.prog,'uCam'),eye[0],eye[1],eye[2]);
   const loc={pos:gl.getAttribLocation(RIDE.prog,'aPos'),
     col:gl.getAttribLocation(RIDE.prog,'aCol'),
@@ -8770,6 +8903,16 @@ $('rideSound').onclick=e=>{
     e.currentTarget.textContent='音效：開';
     e.currentTarget.setAttribute('aria-pressed','true')}
   e.currentTarget.blur()};
+try{RIDE.fx=localStorage.getItem('skiRideFxV43')!=='0'}catch(_){}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&
+  !localStorage.getItem('skiRideFxV43'))RIDE.fx=false;
+function syncRideFx(){const b=$('rideFx');if(!b)return;
+  b.textContent='速度感：'+(RIDE.fx?'開':'關');
+  b.setAttribute('aria-pressed',String(RIDE.fx))}
+$('rideFx').onclick=e=>{RIDE.fx=!RIDE.fx;
+  try{localStorage.setItem('skiRideFxV43',RIDE.fx?'1':'0')}catch(_){}
+  syncRideFx();renderRide();e.currentTarget.blur()};
+syncRideFx();
 const rideProg=$('rideProg');
 rideProg.addEventListener('input',()=>{
   if(!RIDE.path)return;
@@ -11854,7 +11997,26 @@ const OFFICIAL={
  'appi':[['官方當日資訊','https://www.appi.co.jp/snow-mountain-resort/info/']],
  'karuizawa-prince':[['官方當日資訊','https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/?tab=park']],
  'shizukuishi':[['官方當日資訊','https://www.princehotels.co.jp/ski/shizukuishi/winter/coursemap/']],
- 'myoko-suginohara':[['官方當日資訊','https://www.princehotels.co.jp/ski/myoko/winter/']]};
+ 'myoko-suginohara':[['官方當日資訊','https://www.princehotels.co.jp/ski/myoko/winter/']],
+  'kiroro':[['官方當日資訊','https://www.kiroro.co.jp/ja/dashboard/']],
+  'teine':[['官方當日資訊','https://sapporo-teine.com/snow/gelande-report']],
+  'sapporo-kokusai':[['官方當日資訊','https://www.sapporo-kokusai.jp/slopes/']],
+  'arai':[['官方當日資訊','https://www.lottehotel.com/arai-resort/ja/snow/slopes-guide']],
+  'gala':[['官方當日資訊','https://gala.co.jp/winter/gelande/']],
+  'joetsu-kokusai':[['官方當日資訊','https://jkokusai.co.jp/ski/gelande/']],
+  'kawaba':[['官方當日資訊','https://www.kawaba.co.jp/gelande/']],
+  'nekoma':[['官方當日資訊','https://www.nekoma.co.jp/liftguide/']],
+  'madarao':[['官方斑尾','https://www.madarao.jp/category/ski'],['官方Tangram','https://www.tangram.jp/ski/ski/lift.php']],
+  'togari-onsen':[['官方當日資訊','https://togari.jp/winter/gelande/']],
+  'manza-onsen':[['官方當日資訊','https://www.princehotels.co.jp/ski/manza/winter/coursemap/']],
+  'grandeco':[['官方當日資訊','https://grandecoresort.co.jp/snow/course/']],
+  'marunuma':[['官方當日資訊','https://www.marunuma.jp/winter/']],
+  'miyagi-zao-eboshi':[['官方當日資訊','https://www.eboshi.co.jp/winter']],
+  'miyagi-zao-sumikawa':[['官方當日資訊','https://www.zao-sumikawa.jp/']],
+  'yongpyong':[['官方當日資訊','https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do']],
+  'phoenix':[['官方當日資訊','https://phoenixhnr.co.kr/static/pyeongchang/snowpark/slope-lift']],
+  'vivaldi':[['官方當日資訊','https://www.sonohotelsresorts.com/skiboard']],
+  'wellihilli':[['官方當日資訊','https://www.wellihillipark.com/snowpark/ski-school/schedule/open-slope']]};
 function officialLinks(key){
  if(OFFICIAL[key])return OFFICIAL[key].map(x=>({label:x[0],url:x[1]}));
  if(key&&key.indexOf('shiga-')===0)
@@ -11944,5 +12106,6 @@ window.__dayTest={officialUrl:officialUrl,officialLinks:officialLinks,
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
+<script>/* v42 搜尋清除鈕44px */document.querySelectorAll('.searchClear').forEach(b=>{b.addEventListener('click',e=>{e.preventDefault();const inp=document.getElementById(b.dataset.clear);if(inp){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus({preventScroll:true})}})});</script>
 </body>
 </html>
