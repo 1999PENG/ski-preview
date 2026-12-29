@@ -1553,9 +1553,29 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
   #rideStats .rnote{display:none}
   #rideProf{height:36px}
   #rideNums b{font-size:16px}
-  #rideMap{top:calc(58px + env(safe-area-inset-top,0px));width:104px}
-  #rideProgWrap{order:0;flex:1 1 160px}
+  /* v44 定位點顏色只在定位分頁開始前選，定位中（含長按解鎖）不出現 */
+#gpsOverlay .gpsColors{display:none!important}
+/* v44 修橫屏試滑右下重疊：小地圖改矮、三鈕一列，底部控制單列不換行，
+     進度滑桿／距離／全山跟隨／俯視跟隨／倍速互不擠疊 */
+  #rideMap{top:calc(58px + env(safe-area-inset-top,0px));width:150px;padding:6px}
+  #rideMap.big{width:min(260px,40vw)}
+  #rideMapCv{height:82px;aspect-ratio:auto}
+  #rideMapBtns{grid-template-columns:1fr 1fr 1.35fr;gap:5px}
+  #rideTopBtn{grid-column:auto}
+  #rideMapHead button,#rideMapBtns button{padding:0 4px;font-size:12px;white-space:nowrap}
+  #rideBar{flex-wrap:nowrap;gap:6px;padding:8px}
+  #rideBar>button{flex:0 1 auto;padding:0 12px;font-size:13.5px}
+  #rideProgWrap{order:0;flex:1 1 150px;min-width:120px;gap:6px}
+  #rideProg{min-width:60px}
+  .rideSpeeds{flex:0 0 auto}
+  .rideSpeeds button{min-width:44px;padding:0 6px}
   #rideHint{display:none}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:760px){
+  #rideBar>button{padding:0 8px;font-size:12.5px}
+  #rideProgWrap{flex-basis:110px;min-width:96px}
+  #rideDist{display:none}
+  #rideStats{max-width:40vw}
 }
 </style>
 </head>
@@ -1730,7 +1750,6 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
       <div id="gpsBadge"><b id="gpsBadgeTitle">—</b>
         <span id="gpsBadgeStatus" class="warn">● 定位中…</span>
         <span id="gpsBadgeCoord">—</span></div>
-      <div class="gpsColors" id="gpsColors"><small>定位點</small></div>
       <div id="mpPanel" aria-label="多人房間成員">
         <b class="mpTitle" id="mpPanelTitle">多人房間</b>
         <span id="mpRoomLine"></span>
@@ -1901,7 +1920,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-29 v43 · 242 項（試滑速度感與透明按鈕、窄螢幕與橫放版面、最近看過與收藏、標籤依縮放顯示。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-29 v44 · 242 項（修橫屏試滑右下按鈕重疊、定位點顏色只在定位分頁開始前選；含 v43 試滑速度感與透明按鈕、窄螢幕與橫放版面、最近看過與收藏、標籤依縮放顯示。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -9167,7 +9186,7 @@ function gpsFmtDist(m){if(m==null||!isFinite(m))return'—';
   return m>=1000?(m/1000).toFixed(m>=10000?1:2)+' km':Math.round(m)+' m'}
 function gpsDirText(deg){const d=['北','東北','東','東南','南','西南','西','西北'];
   return d[Math.round(((deg%360)+360)%360/45)%8]}
-function gpsColorButtons(el){el.innerHTML=(el.id==='gpsColors'?'<small>定位點</small>':'')+
+function gpsColorButtons(el){el.innerHTML=
   GPS_COLORS.map(c=>'<button class="gpsDotBtn'+(c[1]===GPS.color?' sel':'')+
     '" style="background:'+c[1]+'" data-c="'+c[1]+'" aria-label="定位點'+c[0]+'色"></button>').join('');
   el.querySelectorAll('.gpsDotBtn').forEach(b=>b.onclick=()=>setGpsColor(b.dataset.c))}
@@ -9175,7 +9194,12 @@ function setGpsColor(c){GPS.color=c;
   gpsEl('gpsMarker').style.setProperty('--gpsc',c);
   gpsEl('gpsDot').style.background=c;
   gpsEl('gpsProfDot').setAttribute('fill',c);
-  gpsColorButtons(gpsEl('gpsColors'));gpsColorButtons(gpsEl('gpsSheetColors'));
+  gpsColorButtons(gpsEl('gpsSheetColors'));
+  /* v44 換色只在定位分頁：退出定位不退房間，換色即存檔並廣播，
+     重新開始定位時 enterGps 也會再送一次新顏色 */
+  try{if(typeof MP!=='undefined'&&MP.code&&typeof mpSave==='function')mpSave();
+    if(typeof MP!=='undefined'&&MP.code&&typeof mpRelay==='function'&&
+      typeof mpWireMember==='function')mpRelay({type:'pos',member:mpWireMember()})}catch(_){}
   requestDraw()}
 /* Resort picking is search-only, inside this sheet (never jumps to the
    main-page picker): 換雪場 expands the search box, picking a result
