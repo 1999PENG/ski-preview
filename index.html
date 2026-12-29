@@ -1428,6 +1428,34 @@ body.infoLarge #mpMeetCurName{font-size:16px;line-height:22px;height:22px;min-he
 body.infoLarge #mpMeetCurSub,body.infoLarge #mpMeetSync{font-size:14px;line-height:20px;height:20px;min-height:20px}
 body.infoLarge #mpStatus,body.infoLarge #mpNotice,body.infoLarge .plainNote,body.infoLarge .gpsShortNote{font-size:14.5px;line-height:20px}
 body.infoLarge #onboardBody{font-size:15.5px}
+/* ===== v41 當日資訊擴座／主備集合點／多人簡易引導 ===== */
+#dayInfo .dayRow{gap:6px}
+#dayInfo.dual .dayRow{flex-wrap:wrap;height:auto;min-height:40px}
+#dayInfo.dual #dayWeather{flex:1 0 100%}
+.dayOfficial{flex:none;height:40px;padding:0 10px;border-radius:12px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;font-size:12.5px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;touch-action:manipulation}
+#mpGuide{border:1.5px solid var(--accent);border-radius:14px;padding:9px 11px;margin-bottom:9px;background:var(--sel)}
+#mpGuide[hidden]{display:none!important}
+#mpGuideHead{display:flex;align-items:center;gap:8px;height:24px;white-space:nowrap}
+#mpGuideTitle{flex:1;min-width:0;font-size:14px;font-weight:900;overflow:hidden;text-overflow:ellipsis}
+#mpGuideClose{flex:none;width:72px;height:36px;border-radius:999px;border:1.5px solid var(--border);background:transparent;font-size:12.5px;font-weight:800;touch-action:manipulation}
+#mpGuideSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.mpGuideStep{height:42px;min-width:0;padding:4px 6px;border:1px solid var(--border);border-radius:10px;font-size:11.5px;line-height:16px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpGuideStep b{display:block;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpGuideStep.on{border-color:var(--accent);color:var(--accent);background:var(--panel-solid)}
+.mpGuideStep.done{color:#1e7d46;border-color:rgba(46,158,91,.65)}
+@media (prefers-color-scheme:dark){.mpGuideStep.done{color:#57d977}}
+#mpGuideText{height:18px;line-height:18px;margin-top:6px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meetTargetRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.meetTargetRow button{height:44px;min-height:44px;min-width:0;padding:0 6px;border-radius:12px;border:1.5px solid var(--border);background:transparent;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+.meetTargetRow button.on{border-color:var(--accent);color:var(--accent);background:var(--sel)}
+#mpMeetBackupRow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:center;margin-top:8px}
+#mpMeetBackupTxt{height:20px;line-height:20px;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpMeetSwitch{height:44px;min-height:44px;min-width:0;padding:0 8px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+#mpMeetSwitch:disabled{border-color:var(--border);color:var(--muted);opacity:.45}
+#mpMeetBackupMarker{position:absolute;left:0;top:0;width:0;height:0;display:none;z-index:1}
+#mpMeetBackupMarker .mpFlag{position:absolute;left:-11px;top:-27px;font-size:22px;opacity:.88;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+#mpMeetBackupMarker .mpMeetName{position:absolute;left:0;top:2px;transform:translateX(-50%);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:1.5px dashed rgba(125,190,255,.95);color:#bfe0ff;text-shadow:0 1px 2px rgba(5,18,30,.95),0 0 6px rgba(5,18,30,.8);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
+body.infoLarge #mpGuideText,body.infoLarge #mpMeetBackupTxt{font-size:14.5px;line-height:20px;height:20px}
 </style>
 </head>
 <body>
@@ -1562,7 +1590,7 @@ body.infoLarge #onboardBody{font-size:15.5px}
       </div>
     </div>
   </div>
-  <div id="mpMarkers" aria-hidden="true"><div id="mpMeetMarker"><span class="mpMeetEdge" aria-hidden="true">➤</span><div class="mpFlag">🚩</div><span class="mpMeetName">集合點</span></div></div>
+  <div id="mpMarkers" aria-hidden="true"><div id="mpMeetMarker"><span class="mpMeetEdge" aria-hidden="true">➤</span><div class="mpFlag">🚩</div><span class="mpMeetName">集合點</span></div><div id="mpMeetBackupMarker"><div class="mpFlag">🏳️</div><span class="mpMeetName">備用集合點</span></div></div>
   <div id="meetPick" hidden aria-label="地圖選點設定集合點">
     <div id="meetPickHint">拖地圖，把十字準星對準集合位置</div>
     <div id="meetCross" aria-hidden="true"><span id="meetCrossDot"></span></div>
@@ -1709,6 +1737,15 @@ body.infoLarge #onboardBody{font-size:15.5px}
           </details>
         </div>
         <div class="gpsPane" data-pane="mp" data-scroll role="tabpanel" aria-label="多人房間" hidden>
+        <div id="mpGuide" aria-label="第一次使用多人房間引導" hidden>
+          <div id="mpGuideHead"><span id="mpGuideTitle">第一次用多人房間・照順序做</span><button id="mpGuideClose" type="button">知道了</button></div>
+          <div id="mpGuideSteps">
+            <div class="mpGuideStep" data-guide-step="1"><b>1 建房或加入</b>建立或輸入代碼</div>
+            <div class="mpGuideStep" data-guide-step="2"><b>2 朋友加入</b>把代碼給朋友</div>
+            <div class="mpGuideStep" data-guide-step="3"><b>3 設定集合點</b>主點加備用點</div>
+          </div>
+          <div id="mpGuideText">先建立房間，或輸入朋友給的代碼加入。</div>
+        </div>
         <div class="mpRow">
           <input id="mpName" maxlength="12" placeholder="你的名字（如：LEO）" aria-label="你的名字" autocomplete="off">
           <input id="mpCode" maxlength="10" placeholder="房間代碼 SKI-XXXXXX" aria-label="房間代碼" autocomplete="off">
@@ -1725,6 +1762,11 @@ body.infoLarge #onboardBody{font-size:15.5px}
           <div id="mpMeetCard">
             <div id="mpMeetCur"><span id="mpMeetCurName">尚未設定集合點</span><span id="mpMeetCurSub">三種設法選一個，成員即時同步</span></div>
             <div id="mpMeetSync" role="status">尚未設定集合點</div>
+            <div class="meetTargetRow" role="group" aria-label="要設定主集合點或備用集合點">
+              <button id="mpMeetTargetMain" type="button" class="on" aria-pressed="true">主集合點</button>
+              <button id="mpMeetTargetBackup" type="button" aria-pressed="false">備用集合點</button>
+            </div>
+            <div id="mpMeetBackupRow"><span id="mpMeetBackupTxt">備用：尚未設定</span><button id="mpMeetSwitch" type="button" disabled>切換到備用點</button></div>
             <div class="meetBtnRow" role="group" aria-label="集合點設定方式">
               <button id="mpMeetPickBtn" type="button">地圖選點</button>
               <button id="mpMeetKnownBtn" type="button" aria-expanded="false">已知地點</button>
@@ -1748,7 +1790,7 @@ body.infoLarge #onboardBody{font-size:15.5px}
             <button id="mpArriveBtn" type="button" disabled>尚未設定集合點</button>
             <div id="mpArriveList" aria-label="到達狀態"></div>
           </div>
-          <p class="gpsShortNote">任何成員可改點・距離為直線距離</p>
+          <p class="gpsShortNote">主點現在集合；備用先設好，不能用一鍵切換</p>
           <p class="plainNote">鎖屏不踢出房間，解鎖自動回來</p>
           <details class="more gpsDetails">
             <summary>▸ 說明：房間與版本</summary>
@@ -1757,7 +1799,7 @@ body.infoLarge #onboardBody{font-size:15.5px}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-29 資料核對 v40 · 242 項（補查 11 座 C 級、27 條雪道取消推定、5 座升 B；當日資訊與現場模式不變。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-29 v41 · 242 項（當日資訊擴座、集合點主備兩點、多人第一次引導；舊版只看主集合點。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -10154,7 +10196,7 @@ function mpSafeColor(c,fb){const v=String(c||'').toLowerCase();
 const MP={peer:null,doorPeer:null,host:false,code:null,uid:null,hostUid:null,
   conns:{},members:{},roomResort:null,kicked:[],left:{},
   _forcing:false,_toastT:0,_welcomed:false,_opened:false,
-  meet:null,meetPrev:null,meetTomb:null,arrive:null,_allArrivedId:null,_meetTimeSel:'none',simOn:false,simMembers:[],status:'尚未加入房間（單人定位不受影響）',
+  meet:null,meetPrev:null,meetTomb:null,meetBackup:null,meetBackupPrev:null,meetBackupTomb:null,meetRev:0,meetRevBy:null,_meetTarget:'main',arrive:null,_allArrivedId:null,_meetTimeSel:'none',simOn:false,simMembers:[],status:'尚未加入房間（單人定位不受影響）',
   lastSend:0,lastList:0,markerEls:{},profEls:{}};
 const mpEl=id=>document.getElementById(id);
 const PTT={on:false,stream:null,track:null,calls:{},audios:{},
@@ -10280,6 +10322,10 @@ function mpSave(){if(!MP.code||!MP.uid)return;
     meet:(MP.meet&&!MP.meet.sim)?MP.meet:null,
     meetPrev:(MP.meetPrev&&!MP.meetPrev.sim)?MP.meetPrev:null,
     meetTomb:MP.meetTomb||null,
+    meetBackup:(MP.meetBackup&&!MP.meetBackup.sim)?MP.meetBackup:null,
+    meetBackupPrev:(MP.meetBackupPrev&&!MP.meetBackupPrev.sim)?MP.meetBackupPrev:null,
+    meetBackupTomb:MP.meetBackupTomb||null,
+    meetRev:MP.meetRev||0,meetRevBy:MP.meetRevBy||null,
     members:Object.values(MP.members).map(m=>{const c={...m};
       delete c.online;return c}),
     kicked:MP.kicked,left:MP.left,arrive:MP.arrive||null,
@@ -10311,7 +10357,7 @@ function mpMergeMeta(msg,fromUid,trustRoom){
     MP.kicked.push(uid);delete MP.members[uid]}});
   Object.keys(msg.left||{}).forEach(uid=>{if(!MP.left[uid]){
     MP.left[uid]=msg.left[uid];delete MP.members[uid]}});
-  mpApplyMeet(msg.meet||null,msg.meetTomb||null,fromUid,!!msg.__notifyMeet);
+  mpApplyMeetState(msg,fromUid,!!msg.__notifyMeet);
   if(msg.room&&msg.room.resort&&!MP.host&&
      (trustRoom||fromUid===MP.hostUid||fromUid===msg.hostUid)&&
      msg.room.resort!==MP.roomResort&&RESORTS[msg.room.resort])
@@ -10321,6 +10367,9 @@ function mpSyncPayload(){return{member:mpWireMember(),
   roster:[mpWireMember(),...Object.values(MP.members)],
   hostUid:MP.hostUid,meet:(MP.meet&&!MP.meet.sim)?MP.meet:null,
   meetTomb:MP.meetTomb||null,
+  meetBackup:(MP.meetBackup&&!MP.meetBackup.sim)?MP.meetBackup:null,
+  meetBackupTomb:MP.meetBackupTomb||null,
+  meetRev:MP.meetRev||0,meetRevBy:MP.meetRevBy||null,
   room:mpRoomInfo(),kicked:MP.kicked,left:MP.left}}
 function mpUpsertMember(raw,fromUid){
   const m=mpCleanMember(raw);if(!m)return null;
@@ -10404,7 +10453,7 @@ function mpOnMsg(msg,fromUid){
       mpSave();mpRenderPanel(true);mpRenderManage();mpRenderMeetCard()}
     mpArriveCheckAll();
   }else if(msg.type==='meet'){
-    mpApplyMeet(msg.meet||null,msg.meetTomb||null,fromUid,true)
+    mpApplyMeetState(msg,fromUid,true)
   }else if(msg.type==='leave'){
     if(known){const nm=known.name;delete MP.members[fromUid];
       MP.left[fromUid]=Date.now();
@@ -10671,7 +10720,7 @@ function mpLeaveRoom(silent){ /* 主動離開（成員） */
   mpTeardown(false);mpClearSaved();
   MP.host=false;MP.code=null;MP.uid=null;MP.hostUid=null;
   MP._opened=false;MP._welcomed=false;MP.roomResort=null;
-  MP.members={};MP.meet=null;MP.meetPrev=null;MP.meetTomb=null;MP.kicked=[];MP.left={};
+  MP.members={};MP.meet=null;MP.meetPrev=null;MP.meetTomb=null;MP.meetBackup=null;MP.meetBackupPrev=null;MP.meetBackupTomb=null;MP.meetRev=0;MP.meetRevBy=null;MP._meetTarget='main';MP.kicked=[];MP.left={};
   GPS.boundResort=null;
   if(!silent)mpSetStatus('已離開房間（單人定位不受影響）');
   mpRenderPanel(true);mpRenderManage()}
@@ -10683,7 +10732,7 @@ function mpDeleteRoom(){ /* 房主刪除：全員解散 */
   mpTeardown(true);mpClearSaved();
   MP.host=false;MP.code=null;MP.uid=null;MP.hostUid=null;
   MP._opened=false;MP._welcomed=false;MP.roomResort=null;
-  MP.members={};MP.meet=null;MP.meetPrev=null;MP.meetTomb=null;MP.kicked=[];MP.left={};
+  MP.members={};MP.meet=null;MP.meetPrev=null;MP.meetTomb=null;MP.meetBackup=null;MP.meetBackupPrev=null;MP.meetBackupTomb=null;MP.meetRev=0;MP.meetRevBy=null;MP._meetTarget='main';MP.kicked=[];MP.left={};
   GPS.boundResort=null;
   mpTombKeeper(code,'deleted');
   mpSetStatus('房間已刪除，全員解散，雪場鎖定已解除。');
@@ -10695,7 +10744,7 @@ function mpEndRoom(kind,status){ /* 被踢／房間被刪 */
   mpTeardown(true);mpClearSaved();
   MP.host=false;MP.code=null;MP.uid=null;MP.hostUid=null;
   MP._opened=false;MP._welcomed=false;MP.roomResort=null;
-  MP.members={};MP.meet=null;MP.meetPrev=null;MP.meetTomb=null;MP.kicked=[];MP.left={};
+  MP.members={};MP.meet=null;MP.meetPrev=null;MP.meetTomb=null;MP.meetBackup=null;MP.meetBackupPrev=null;MP.meetBackupTomb=null;MP.meetRev=0;MP.meetRevBy=null;MP._meetTarget='main';MP.kicked=[];MP.left={};
   GPS.boundResort=null;
   if(code&&kind==='deleted')mpTombKeeper(code,kind);
   mpSetStatus(status);mpNotify(status);
@@ -10750,9 +10799,11 @@ function mpSendPos(force){
   if(!force&&now-MP.lastSend<mpSendInterval())return;
   MP.lastSend=now;
   mpBroadcast({type:'pos',member:mpWireMember()})}
-/* ===== v35 集合點：三設法＋改點通知＋取消/復原＋同步狀態 =====
-   任何人可改（不鎖房主）；取消帶時間戳 tombstone 防舊點復活；
-   本機記前一點供復原。自己改不通知自己，別人改跳通知。 */
+/* ===== v35/v41 集合點：三設法＋主備兩點＋改點通知＋取消/復原＋同步狀態 =====
+   主點沿用 meet 欄位，舊版只看主點；備用點與切換狀態用新欄位同步。
+   任何人可改（不鎖房主）；主備各自取消 tombstone 防舊點復活；
+   本機各自記前一點供復原。自己改不通知自己，別人改跳通知。
+   到達判定、集合時間、現場臉一行都只跟主點。 */
 function mpMeetClean(m){
   if(!m||typeof m.lat!=='number'||typeof m.lon!=='number'||
      !isFinite(m.lat)||!isFinite(m.lon))return null;
@@ -10761,51 +10812,120 @@ function mpMeetClean(m){
     id:m.id?String(m.id).slice(0,40):null,
     at:typeof m.at==='number'&&isFinite(m.at)?m.at:null,
     t:typeof m.t==='number'?m.t:0,sim:!!m.sim}}
+function mpMeetCleanTomb(t){
+  if(!t||typeof t.t!=='number'||!isFinite(t.t))return null;
+  return{t:t.t,by:String(t.by||'成員').slice(0,12),byUid:t.byUid||null}}
 function mpMeetTime(t){const d=new Date(t||Date.now());
   return String(d.getHours()).padStart(2,'0')+':'+
     String(d.getMinutes()).padStart(2,'0')}
 function mpMeetSame(a,b){return !!(a&&b&&a.t===b.t&&a.lat===b.lat&&
-  a.lon===b.lon&&a.name===b.name)}
-function mpApplyMeet(meet,tomb,fromUid,notify){
-  meet=mpMeetClean(meet);
-  const curT=MP.meet?MP.meet.t||0:0,tombT=MP.meetTomb?MP.meetTomb.t||0:0;
-  let changed=false;
-  if(tomb&&typeof tomb.t==='number'&&tomb.t>=curT&&tomb.t>tombT){
-    if(MP.meet)MP.meetPrev=MP.meet;
-    const had=!!MP.meet;MP.meet=null;
-    MP.meetTomb={t:tomb.t,by:String(tomb.by||'成員').slice(0,12),
-      byUid:tomb.byUid||null};
-    changed=true;
-    if(notify&&had&&fromUid!==MP.uid)
-      mpNotify((MP.meetTomb.by||'成員')+' 取消了集合點');
-  }
-  if(meet&&meet.t>=(MP.meet?MP.meet.t||0:0)&&
-     meet.t>(MP.meetTomb?MP.meetTomb.t||0:0)&&!mpMeetSame(meet,MP.meet)){
-    if(MP.meet)MP.meetPrev=MP.meet;
-    MP.meet=meet;changed=true;
-    if(notify&&fromUid!==MP.uid&&meet.byUid!==MP.uid)
-      mpNotify((meet.by||'成員')+' 把集合點改到 '+meet.name+
-        (meet.at?'・'+mpMeetTime(meet.at)+' 集合':''));
-  }
+  a.lon===b.lon&&a.name===b.name&&(a.id||null)===(b.id||null))}
+function mpMeetSlot(slot){return slot==='backup'?MP.meetBackup:MP.meet}
+function mpMeetPrevSlot(slot){return slot==='backup'?MP.meetBackupPrev:MP.meetPrev}
+function mpMeetTombSlot(slot){return slot==='backup'?MP.meetBackupTomb:MP.meetTomb}
+function mpSetMeetSlot(slot,v){if(slot==='backup')MP.meetBackup=v;else MP.meet=v}
+function mpSetMeetPrevSlot(slot,v){
+  if(slot==='backup')MP.meetBackupPrev=v;else MP.meetPrev=v}
+function mpSetMeetTombSlot(slot,v){
+  if(slot==='backup')MP.meetBackupTomb=v;else MP.meetTomb=v}
+function mpMeetTarget(){return MP._meetTarget==='backup'?'backup':'main'}
+function mpMeetSlotLabel(slot){return slot==='backup'?'備用集合點':'主集合點'}
+function mpMeetRevNext(){
+  MP.meetRev=Math.max(Date.now(),(MP.meetRev||0)+1);
+  MP.meetRevBy=MP.uid||'me';return MP.meetRev}
+function mpMeetPayload(action){return{meet:(MP.meet&&!MP.meet.sim)?MP.meet:null,
+  meetTomb:MP.meetTomb||null,
+  meetBackup:(MP.meetBackup&&!MP.meetBackup.sim)?MP.meetBackup:null,
+  meetBackupTomb:MP.meetBackupTomb||null,
+  meetRev:MP.meetRev||0,meetRevBy:MP.meetRevBy||null,
+  meetAction:action||null}}
+function mpBroadcastMeet(action){
+  mpBroadcast({type:'meet',...mpMeetPayload(action)})}
+function mpMeetMainChangedForArrive(oldMain,newMain){
+  if(!oldMain&&!newMain)return false;
+  if(!oldMain||!newMain)return true;
+  return mpMeetId(oldMain)!==mpMeetId(newMain)||
+    oldMain.lat!==newMain.lat||oldMain.lon!==newMain.lon}
+function mpApplyMeetState(msg,fromUid,notify){
+  if(!msg||typeof msg!=='object')return false;
+  const hasRev=typeof msg.meetRev==='number'&&isFinite(msg.meetRev);
+  const oldMain=MP.meet,oldBackup=MP.meetBackup;
+  let changed=false,mainChanged=false,backupChanged=false;
+  if(hasRev){
+    const rev=msg.meetRev,by=String(msg.meetRevBy||fromUid||'');
+    const curRev=MP.meetRev||0,curBy=String(MP.meetRevBy||'');
+    if(rev<curRev||(rev===curRev&&by<=curBy))return false;
+    const nextMain=mpMeetClean(msg.meet),nextBackup=mpMeetClean(msg.meetBackup);
+    const nextTomb=mpMeetCleanTomb(msg.meetTomb);
+    const nextBackupTomb=mpMeetCleanTomb(msg.meetBackupTomb);
+    mainChanged=!mpMeetSame(oldMain,nextMain)||
+      JSON.stringify(MP.meetTomb||null)!==JSON.stringify(nextTomb);
+    backupChanged=!mpMeetSame(oldBackup,nextBackup)||
+      JSON.stringify(MP.meetBackupTomb||null)!==JSON.stringify(nextBackupTomb);
+    if(mainChanged&&oldMain&&!oldMain.sim)MP.meetPrev=oldMain;
+    if(backupChanged&&oldBackup&&!oldBackup.sim)MP.meetBackupPrev=oldBackup;
+    MP.meet=nextMain;MP.meetBackup=nextBackup;
+    MP.meetTomb=nextTomb;MP.meetBackupTomb=nextBackupTomb;
+    MP.meetRev=rev;MP.meetRevBy=by||null;
+    changed=mainChanged||backupChanged;
+    if(changed&&notify&&fromUid!==MP.uid){
+      const action=msg.meetAction||'';
+      if(action==='switch'&&MP.meet)
+        mpNotify((MP.meet.by||'成員')+' 切換到備用集合點 '+MP.meet.name);
+      else if(mainChanged&&MP.meet&&MP.meet.byUid!==MP.uid)
+        mpNotify((MP.meet.by||'成員')+' 把主集合點改到 '+MP.meet.name+
+          (MP.meet.at?'・'+mpMeetTime(MP.meet.at)+' 集合':''));
+      else if(mainChanged&&!MP.meet&&MP.meetTomb)
+        mpNotify((MP.meetTomb.by||'成員')+' 取消了主集合點');
+      else if(backupChanged&&MP.meetBackup&&MP.meetBackup.byUid!==MP.uid)
+        mpNotify((MP.meetBackup.by||'成員')+' 設定備用集合點 '+MP.meetBackup.name);
+      else if(backupChanged&&!MP.meetBackup&&MP.meetBackupTomb)
+        mpNotify((MP.meetBackupTomb.by||'成員')+' 取消了備用集合點')}}
+  else{
+    /* 舊版相容：舊訊息只有主點 meet/meetTomb，備用點保留不被清掉。 */
+    const meet=mpMeetClean(msg.meet),tomb=mpMeetCleanTomb(msg.meetTomb);
+    const curT=MP.meet?MP.meet.t||0:0,tombT=MP.meetTomb?MP.meetTomb.t||0:0;
+    if(tomb&&tomb.t>=curT&&tomb.t>tombT){
+      if(MP.meet)MP.meetPrev=MP.meet;
+      const had=!!MP.meet;MP.meet=null;MP.meetTomb=tomb;
+      changed=true;mainChanged=true;
+      MP.meetRev=Math.max(MP.meetRev||0,tomb.t);MP.meetRevBy=fromUid||MP.meetRevBy;
+      if(notify&&had&&fromUid!==MP.uid)
+        mpNotify((tomb.by||'成員')+' 取消了主集合點')}
+    if(meet&&meet.t>=(MP.meet?MP.meet.t||0:0)&&
+       meet.t>(MP.meetTomb?MP.meetTomb.t||0:0)&&!mpMeetSame(meet,MP.meet)){
+      if(MP.meet)MP.meetPrev=MP.meet;
+      MP.meet=meet;changed=true;mainChanged=true;
+      MP.meetRev=Math.max(MP.meetRev||0,meet.t);MP.meetRevBy=fromUid||MP.meetRevBy;
+      if(notify&&fromUid!==MP.uid&&meet.byUid!==MP.uid)
+        mpNotify((meet.by||'成員')+' 把主集合點改到 '+meet.name+
+          (meet.at?'・'+mpMeetTime(meet.at)+' 集合':''))}}
   if(changed){
-    if(!MP.meet||(MP.arrive&&MP.arrive.meetId!==mpMeetId(MP.meet)))
-      MP.arrive=null;
-    MP._allArrivedId=null;
+    if(mpMeetMainChangedForArrive(oldMain,MP.meet)){
+      MP.arrive=null;MP._allArrivedId=null}
+    if(!MP.meet)MP.arrive=null;
     mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw();
     mpArriveCheckAll()}
   return changed}
+function mpApplyMeet(meet,tomb,fromUid,notify){
+  return mpApplyMeetState({meet:meet,meetTomb:tomb},fromUid,notify)}
 function mpSetMeetAt(name,lat,lon,opts){
   if(typeof lat!=='number'||typeof lon!=='number')return false;
   opts=opts||{};
-  if(MP.meet&&!MP.meet.sim&&!opts.keepId)MP.meetPrev=MP.meet;
-  MP.meet={name:String(name||'集合點').trim().slice(0,24)||'集合點',
-    lat:lat,lon:lon,by:mpName(),byUid:MP.uid,t:Date.now(),
-    id:opts.keepId&&MP.meet?mpMeetId(MP.meet):
-      ((MP.uid||'me')+'-'+Date.now()),
-    at:opts.at!==undefined?opts.at:mpMeetTimeSelAt(MP._meetTimeSel)};
-  if(!opts.keepId){MP.arrive=null;MP._allArrivedId=null}
-  MP.meetTomb=null;
-  mpBroadcast({type:'meet',meet:MP.meet});
+  const slot=opts.slot==='backup'||opts.slot==='main'?opts.slot:mpMeetTarget();
+  const old=mpMeetSlot(slot);
+  if(old&&!old.sim&&!opts.keepId)mpSetMeetPrevSlot(slot,old);
+  const now=Date.now();
+  const next={name:String(name||'集合點').trim().slice(0,24)||'集合點',
+    lat:lat,lon:lon,by:mpName(),byUid:MP.uid,t:now,
+    id:opts.keepId&&old?mpMeetId(old):((MP.uid||'me')+'-'+now+'-'+slot),
+    at:slot==='main'?(opts.at!==undefined?opts.at:
+      (opts.keepId&&old?old.at:mpMeetTimeSelAt(MP._meetTimeSel))):null};
+  mpSetMeetSlot(slot,next);
+  if(slot==='main'&&!opts.keepId){MP.arrive=null;MP._allArrivedId=null}
+  mpSetMeetTombSlot(slot,null);
+  mpMeetRevNext();
+  mpBroadcastMeet(opts.action||(slot==='backup'?'set-backup':'set-main'));
   mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw();
   return true}
 function mpMeetCustomName(){
@@ -10813,7 +10933,7 @@ function mpMeetCustomName(){
   if(inp&&inp.dataset.dirty==='1'){
     const v=(inp.value||'').trim();if(v)return v}
   return null}
-function mpSetMeet(){ /* 我現在位置（面板按鈕＋現場臉解鎖按鈕共用） */
+function mpSetMeet(){ /* 我現在位置：依目前選的主點/備用點 */
   let lat,lon;
   if(GPS.fix){lat=GPS.fix.lat;lon=GPS.fix.lon}
   else if(GPS.active&&GPS.path){const q=ridePosAt(GPS.path,GPS.path.L);
@@ -10821,44 +10941,113 @@ function mpSetMeet(){ /* 我現在位置（面板按鈕＋現場臉解鎖按鈕�
   else{mpToast('尚無定位，無法用「我現在位置」設集合點；可改用地圖選點或已知地點');
     mpRenderMeetCard();return false}
   return mpSetMeetAt(mpMeetCustomName()||('我的位置・'+mpMeetTime()),lat,lon)}
+function mpSetMeetMain(){ /* 現場臉解鎖按鈕固定設主點 */
+  const prev=MP._meetTarget;MP._meetTarget='main';
+  const ok=mpSetMeet();MP._meetTarget=prev;mpRenderMeetCard();return ok}
 function mpCancelMeet(){
-  if(!MP.meet)return;
-  if(!confirm('取消集合點「'+MP.meet.name+'」？全員的集合點會一起清除。'))return;
-  MP.meetPrev=MP.meet;MP.meet=null;MP.arrive=null;MP._allArrivedId=null;
-  MP.meetTomb={t:Date.now(),by:mpName(),byUid:MP.uid};
-  mpBroadcast({type:'meet',meet:null,meetTomb:MP.meetTomb});
+  const slot=mpMeetTarget(),cur=mpMeetSlot(slot);
+  if(!cur)return;
+  if(!confirm('取消'+mpMeetSlotLabel(slot)+'「'+cur.name+'」？全員的'+
+    mpMeetSlotLabel(slot)+'會一起清除。'))return;
+  mpSetMeetPrevSlot(slot,cur);mpSetMeetSlot(slot,null);
+  if(slot==='main'){MP.arrive=null;MP._allArrivedId=null}
+  mpSetMeetTombSlot(slot,{t:Date.now(),by:mpName(),byUid:MP.uid});
+  mpMeetRevNext();
+  mpBroadcastMeet(slot==='backup'?'cancel-backup':'cancel-main');
   mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw()}
 function mpRestoreMeet(){
-  const p=MP.meetPrev;if(!p)return;
-  mpSetMeetAt(p.name,p.lat,p.lon)}
+  const slot=mpMeetTarget(),p=mpMeetPrevSlot(slot);if(!p)return;
+  mpSetMeetAt(p.name,p.lat,p.lon,{slot:slot,
+    action:slot==='backup'?'restore-backup':'restore-main'})}
+function mpSwitchMeet(){
+  if(!MP.meetBackup){mpToast('尚未設定備用集合點');return false}
+  const oldMain=MP.meet,oldBackup=MP.meetBackup,now=Date.now();
+  if(oldMain&&!oldMain.sim)MP.meetPrev=oldMain;
+  if(oldBackup&&!oldBackup.sim)MP.meetBackupPrev=oldBackup;
+  MP.meet={...oldBackup,by:mpName(),byUid:MP.uid,t:now,
+    id:(MP.uid||'me')+'-'+now+'-switch',
+    at:oldMain?oldMain.at:null};
+  MP.meetBackup=oldMain?{...oldMain,t:now}:null;
+  MP.meetTomb=null;MP.meetBackupTomb=null;
+  MP.arrive=null;MP._allArrivedId=null;
+  mpMeetRevNext();mpBroadcastMeet('switch');
+  mpSave();mpRenderPanel(true);mpRenderMeetCard();requestDraw();
+  mpToast('已切換到備用集合點 '+MP.meet.name+'，到達狀態跟主點重算');
+  return true}
+function mpSetMeetTarget(slot){
+  MP._meetTarget=slot==='backup'?'backup':'main';
+  const inp=mpEl('mpMeetName');
+  if(inp)inp.dataset.dirty='';
+  mpRenderMeetCard()}
 function mpMeetSyncText(){
-  if(!MP.meet)return MP.meetPrev?'可復原上一個集合點':'設定後同步給成員';
+  if(!MP.meet&&!MP.meetBackup)
+    return (MP.meetPrev||MP.meetBackupPrev)?'可復原上一個集合點':'設定後同步給成員';
   if(!MP.code)return '未加入房間・只存本機';
   const off=Object.values(MP.members).filter(m=>!mpIsOnline(m));
-  if(!off.length)return '已同步'+mpCount()+'人・全員收到';
+  if(!off.length)return '已同步'+mpCount()+'人・全員收到主備集合點';
   return '已同步'+mpOnlineCount()+'人・'+
     off.map(m=>m.name).join('、')+'離線，重連收到'}
 let _meetCardCache='';
+function mpGuideSync(){
+  const box=mpEl('mpGuide');if(!box)return;
+  let done=false;try{done=localStorage.getItem('skiMpGuideV41')==='1'}catch(_){}
+  if(done){box.hidden=true;return}
+  box.hidden=false;
+  const members=mpCount(),step=!MP.code?1:members<2?2:!MP.meet?3:4;
+  box.querySelectorAll('[data-guide-step]').forEach(el=>{
+    const n=+el.dataset.guideStep;
+    el.classList.toggle('on',n===step);
+    el.classList.toggle('done',n<step||step===4)});
+  const txt=mpEl('mpGuideText');
+  const t=step===1?'先建立房間，或輸入朋友給的代碼加入。':
+    step===2?'把房間代碼給朋友，等朋友加入後一起看位置。':
+    step===3?'設定主集合點；怕主點不能用，再切到備用點先設好。':
+    '完成：開始定位後看朋友位置、集合點方向和到達狀態。';
+  if(txt&&txt.textContent!==t)txt.textContent=t;
+  const close=mpEl('mpGuideClose');
+  if(close)close.textContent=step===4?'完成':'知道了'}
 function mpRenderMeetCard(){
   const cur=mpEl('mpMeetCurName');if(!cur)return;
   const sub=mpEl('mpMeetCurSub'),sync=mpEl('mpMeetSync'),
     inp=mpEl('mpMeetName'),cancel=mpEl('mpMeetCancel'),
-    restore=mpEl('mpMeetRestore');
-  const name=MP.meet?('🚩 '+MP.meet.name):'尚未設定集合點';
+    restore=mpEl('mpMeetRestore'),backupTxt=mpEl('mpMeetBackupTxt'),
+    switchBtn=mpEl('mpMeetSwitch'),targetMain=mpEl('mpMeetTargetMain'),
+    targetBackup=mpEl('mpMeetTargetBackup');
+  const slot=mpMeetTarget(),selected=mpMeetSlot(slot),prev=mpMeetPrevSlot(slot);
+  const name=MP.meet?('🚩 主點・'+MP.meet.name):'尚未設定主集合點';
   const subT=MP.meet?((MP.meet.by||'成員')+'・'+mpMeetTime(MP.meet.t)+'設定'+
-    (MP.meet.at?'・'+mpMeetAtText():''))+
-    (MP.meetPrev?'・上一個：'+MP.meetPrev.name:''):
-    '三種設法選一個，同步成員';
+    (MP.meet.at?'・'+mpMeetAtText():'')+
+    (MP.meetPrev?'・上一個主點：'+MP.meetPrev.name:'')):
+    '先選主點或備用點，再用三種設法設定';
+  const backupT=MP.meetBackup?('備用：'+MP.meetBackup.name):
+    '備用：尚未設定';
   const syncT=mpMeetSyncText();
-  const key=name+'|'+subT+'|'+syncT+'|'+(MP.meet?1:0)+'|'+(MP.meetPrev?1:0);
+  const switchT=MP.meetBackup?(MP.meet?'切換到備用點':'啟用備用點'):'切換到備用點';
+  const key=[name,subT,backupT,syncT,slot,selected?1:0,prev?1:0,
+    MP.meetBackup?1:0,switchT].join('|');
   if(key!==_meetCardCache){_meetCardCache=key;
     cur.textContent=name;cur.title=name;sub.textContent=subT;sub.title=subT;
     sync.textContent=syncT;sync.title=syncT;
-    cancel.disabled=!MP.meet;restore.disabled=!MP.meetPrev}
-  /* 名稱輸入框跟著目前集合點走，不用舊名覆寫；使用者打字中不搶 */
+    if(backupTxt){backupTxt.textContent=backupT;backupTxt.title=MP.meetBackup?('備用集合點 '+MP.meetBackup.name+'・'+(MP.meetBackup.by||'成員')+' '+mpMeetTime(MP.meetBackup.t)+'設定'):backupT}
+    if(switchBtn){switchBtn.disabled=!MP.meetBackup;switchBtn.textContent=switchT;
+      switchBtn.title=MP.meetBackup?('切換後主點變成 '+MP.meetBackup.name):'先設定備用集合點'}
+    if(targetMain){targetMain.classList.toggle('on',slot==='main');
+      targetMain.setAttribute('aria-pressed',String(slot==='main'))}
+    if(targetBackup){targetBackup.classList.toggle('on',slot==='backup');
+      targetBackup.setAttribute('aria-pressed',String(slot==='backup'))}
+    cancel.disabled=!selected;restore.disabled=!prev;
+    cancel.textContent=slot==='backup'?'取消備用點':'取消主點';
+    restore.textContent=slot==='backup'?'復原備用點':'復原主點'}
+  /* 名稱輸入框跟著目前選的主點/備用點走，不用舊名覆寫；打字中不搶 */
   if(inp&&document.activeElement!==inp&&inp.dataset.dirty!=='1'){
-    const v=MP.meet?MP.meet.name:'';
-    if(inp.value!==v)inp.value=v}
+    const v=selected?selected.name:'';
+    if(inp.value!==v)inp.value=v;
+    inp.placeholder=slot==='backup'?'備用集合點名稱（可自訂）':'主集合點名稱（可自訂）'}
+  const knownHead=mpEl('mpKnownHead');
+  if(knownHead&&knownHead.firstElementChild)
+    knownHead.firstElementChild.textContent='已知地點・點一下設'+
+      (slot==='backup'?'備用點':'主點');
+  mpGuideSync();
   mpArriveBtnSync()}
 /* 已知地點：纜車上下站＋餐廳/中心屋/停車場/建議集合點，資料已有；
    推定位置標示，資料缺的雪場顯示無已知地點不編造 */
@@ -10950,14 +11139,18 @@ function mpMeetPickStart(){
   document.getElementById('app').classList.add('meetPicking');
   const inp=mpEl('meetPickName');inp.dataset.dirty='';
   mpEl('meetPick').hidden=false;
-  if(MP.meet){ /* 從目前集合點開始，迭代對準十字準星中央 */
-    target.x=clamp((MP.meet.lon-CUR.centerLon)*LON_KM,-panLimit(),panLimit());
-    target.y=clamp((MP.meet.lat-CUR.centerLat)*111,-panLimit(),panLimit());
+  const pickSlot=mpMeetTarget(),pickCur=mpMeetSlot(pickSlot)||MP.meet||MP.meetBackup;
+  const pickHint=mpEl('meetPickHint');
+  if(pickHint)pickHint.textContent='拖地圖把十字對準'+
+    (pickSlot==='backup'?'備用集合點':'主集合點');
+  if(pickCur){ /* 從目前選的主點/備用點開始，迭代對準十字準星中央 */
+    target.x=clamp((pickCur.lon-CUR.centerLon)*LON_KM,-panLimit(),panLimit());
+    target.y=clamp((pickCur.lat-CUR.centerLat)*111,-panLimit(),panLimit());
     updateCam();
     const cvr=cv.getBoundingClientRect(),cr=mpEl('meetCross').getBoundingClientRect();
     const tx=cr.left+cr.width/2-cvr.left,ty=cr.top+cr.height/2-cvr.top;
     const se=Math.max(0.17,Math.sin(pitch)),PL=panLimit();
-    for(let i=0;i<8;i++){const q=proj(MP.meet.lat,MP.meet.lon);
+    for(let i=0;i<8;i++){const q=proj(pickCur.lat,pickCur.lon);
       const ex=q[0]-tx,ey=q[1]-ty;
       if(Math.abs(ex)<1&&Math.abs(ey)<1)break;
       const sc=CAM.f/Math.max(0.55,radius);
@@ -10989,6 +11182,10 @@ function mpRestoreSaved(){
   MP.code=s.code;MP.uid=s.uid;MP.host=!!s.host;MP.hostUid=s.hostUid||null;
   MP.roomResort=s.roomResort||null;MP.meet=s.meet||null;
   MP.meetPrev=s.meetPrev||null;MP.meetTomb=s.meetTomb||null;
+  MP.meetBackup=s.meetBackup||null;MP.meetBackupPrev=s.meetBackupPrev||null;
+  MP.meetBackupTomb=s.meetBackupTomb||null;
+  MP.meetRev=typeof s.meetRev==='number'?s.meetRev:0;
+  MP.meetRevBy=s.meetRevBy||null;
   MP.kicked=s.kicked||[];MP.left=s.left||{};MP.arrive=mpArriveClean(s.arrive);
   MP.members={};MP.conns={};
   (s.members||[]).forEach(m=>{const c=mpCleanMember(m);
@@ -11256,13 +11453,13 @@ function mpRenderPanel(force){
     const deg=(me&&typeof fieldArrowDeg==='function')?fieldArrowDeg(MP.meet):null;
     const ac=mpArriveCounts();
     const meetTxt='已到'+ac.done+'/'+ac.total+
-      (MP.meet.at?'・'+mpMeetAtText():'')+'・'+MP.meet.name+
+      (MP.meet.at?'・'+mpMeetAtText():'')+'・主點 '+MP.meet.name+
       (me?'・直線'+gpsFmtDist(mpHav(me,MP.meet)):'');
     ml.innerHTML='<span id="mpMeetArrow" aria-hidden="true" style="transform:rotate('+
       (deg==null?0:Math.round(deg))+'deg)">↑</span><span class="mpMeetTxt" title="'+
-      mpEsc('集合點・'+meetTxt)+'">'+mpEsc(meetTxt)+'</span>'}
+      mpEsc('主集合點・'+meetTxt)+'">'+mpEsc(meetTxt)+'</span>'}
   else{ml.hidden=false;
-    ml.innerHTML='<span class="mpMeetTxt">集合點未設定（多人分頁）</span>'}
+    ml.innerHTML='<span class="mpMeetTxt">主集合點未設定（多人分頁）</span>'}
   if(typeof fieldHomeUpdate==='function')fieldHomeUpdate();
   mpArriveBtnSync()}
 function mpMarkerEl(m){
@@ -11276,7 +11473,7 @@ function mpMarkerEl(m){
 function mpDrawMarkers(){
   mpUpdateSimMembers();
   const seen=new Set();
-  if(GPS.active||MP.code||MP.meet){
+  if(GPS.active||MP.code||MP.meet||MP.meetBackup){
     mpAllMembers().forEach(m=>{
       if(m.me||m.lat==null||(m.resort&&m.resort!==CUR.key))return;
       const s=proj(m.lat,m.lon);
@@ -11313,7 +11510,17 @@ function mpDrawMarkers(){
         mm.querySelector('.mpMeetEdge').style.transform=
           'rotate('+Math.round(deg)+'deg)'}
     }else mm.style.display='none';
-  }else mpEl('mpMeetMarker').style.display='none';
+    const bm=mpEl('mpMeetBackupMarker');
+    if(bm&&MP.meetBackup&&!GPS.active&&(MP.code||!GPS.active)){
+      const s=proj(MP.meetBackup.lat,MP.meetBackup.lon);
+      const mx=clamp(s[0],84,Math.max(84,W-84));
+      const my=clamp(s[1],110,Math.max(110,H-110));
+      bm.style.display='block';
+      bm.style.transform='translate('+mx+'px,'+my+'px)';
+      bm.querySelector('.mpMeetName').textContent='備用・'+MP.meetBackup.name;
+    }else if(bm)bm.style.display='none';
+  }else{mpEl('mpMeetMarker').style.display='none';
+    const bm=mpEl('mpMeetBackupMarker');if(bm)bm.style.display='none'}
   Object.keys(MP.markerEls).forEach(id=>{
     if(!seen.has(id))MP.markerEls[id].style.display='none'});
   /* member dots on the elevation profile (same run only) */
@@ -11355,7 +11562,7 @@ mpEl('mpSimToggle').onclick=function(){MP.simOn=!MP.simOn;
   this.classList.toggle('on',MP.simOn);
   this.setAttribute('aria-pressed',String(MP.simOn));
   this.textContent='多人模擬成員：'+(MP.simOn?'開':'關')};
-mpEl('gpsMeetBtn').onclick=mpSetMeet;
+mpEl('gpsMeetBtn').onclick=mpSetMeetMain;
 mpEl('mpMeetHereBtn').onclick=mpSetMeet;
 mpEl('mpMeetPickBtn').onclick=mpMeetPickStart;
 mpEl('mpMeetKnownBtn').onclick=()=>mpToggleKnown();
@@ -11374,6 +11581,12 @@ mpEl('fieldArriveBtn').onclick=mpToggleArrive;
 mpEl('mpArriveBtn').onclick=mpToggleArrive;
 mpEl('mpMeetCancel').onclick=mpCancelMeet;
 mpEl('mpMeetRestore').onclick=mpRestoreMeet;
+mpEl('mpMeetTargetMain').onclick=()=>mpSetMeetTarget('main');
+mpEl('mpMeetTargetBackup').onclick=()=>mpSetMeetTarget('backup');
+mpEl('mpMeetSwitch').onclick=mpSwitchMeet;
+mpEl('mpGuideClose').onclick=()=>{
+  try{localStorage.setItem('skiMpGuideV41','1')}catch(_){}
+  mpEl('mpGuide').hidden=true};
 mpEl('meetPickCancel').onclick=()=>mpMeetPickEnd(true);
 mpEl('meetPickOk').onclick=mpMeetPickConfirm;
 mpEl('mpMeetName').addEventListener('input',function(){
@@ -11400,7 +11613,8 @@ exitGps=function(){_mpExitGps();
   if(MP.code)mpRelay({type:'pos',member:mpWireMember()});
   if(MP.meet&&MP.meet.sim)MP.meet=null;mpRenderPanel(true);
   Object.values(MP.markerEls).forEach(el=>el.style.display='none');
-  mpEl('mpMeetMarker').style.display='none'};
+  mpEl('mpMeetMarker').style.display='none';
+  const _bm=mpEl('mpMeetBackupMarker');if(_bm)_bm.style.display='none'};
 const _mpGpsOnFix=gpsOnFix;
 gpsOnFix=function(f){_mpGpsOnFix(f);mpSendPos(false);mpAutoArriveTick()};
 const _mpOnDraw=window.__gpsOnDraw;
@@ -11409,7 +11623,10 @@ window.__mpTest={state:()=>({peer:!!MP.peer,host:MP.host,code:MP.code,uid:MP.uid
     members:mpAllMembers().map(m=>({name:m.name,color:m.color,
       lat:m.lat,lon:m.lon,me:!!m.me,sim:!!m.sim,id:m.id,
       online:m.me?true:mpIsOnline(m),lastSeen:m.lastSeen||null})),
-    meet:MP.meet,meetPrev:MP.meetPrev,meetTomb:MP.meetTomb,simOn:MP.simOn,status:MP.status,roomResort:MP.roomResort,locked:mpLocked(),cur:CUR.key,
+    meet:MP.meet,meetPrev:MP.meetPrev,meetTomb:MP.meetTomb,
+    meetBackup:MP.meetBackup,meetBackupPrev:MP.meetBackupPrev,
+    meetBackupTomb:MP.meetBackupTomb,meetRev:MP.meetRev,
+    meetTarget:mpMeetTarget(),simOn:MP.simOn,status:MP.status,roomResort:MP.roomResort,locked:mpLocked(),cur:CUR.key,
     panelShown:mpEl('mpPanel').classList.contains('show')}),
   create:()=>mpStartPeer(true,mpGenCode()),
   debug:()=>({myId:MP.uid,opened:!!MP._opened,
@@ -11426,7 +11643,9 @@ window.__mpTest={state:()=>({peer:!!MP.peer,host:MP.host,code:MP.code,uid:MP.uid
   setArrive:mpSetArrive,toggleArrive:mpToggleArrive,
   arriveState:()=>({arrive:MP.arrive,counts:mpArriveCounts(),
     members:mpAllMembers().map(m=>({name:m.name,...mpMemberArrive(m)}))}),
-  restoreMeet:mpRestoreMeet,knownPlaces:mpKnownPlaces,
+  restoreMeet:mpRestoreMeet,switchMeet:mpSwitchMeet,
+  setMeetTarget:mpSetMeetTarget,applyMeetState:mpApplyMeetState,
+  meetPayload:mpMeetPayload,knownPlaces:mpKnownPlaces,
   meetPickStart:mpMeetPickStart,meetPickConfirm:mpMeetPickConfirm,
   meetPickEnd:()=>mpMeetPickEnd(false),meetCenter:mpMeetCenterLL,
   pttState:()=>({on:PTT.on,speaking:PTT.speaking,holding:PTT.holding,
@@ -11608,19 +11827,42 @@ netLineUpdate();
 })();
 </script>
 <script>
-/* v37 當日資訊連結版＋天氣／資訊字級可調（LEO 2026-12-28 定案）
-   官方連結只放查證檔有明確網址者，沒查到的不放不猜；
+/* v37/v41 當日資訊連結版＋天氣／資訊字級可調
+   官方連結只放逐座查證到明確網址者，沒查到的不放不猜；只跳官方頁，
+   不抓取嵌入纜車狀態。合併雪場各放兩個官方按鈕。
    天氣 Open-Meteo 模式預報，抓不到顯示暫無資料，離線顯示上次。 */
 (function(){const $=id=>document.getElementById(id);
 const OFFICIAL={
- 'niseko':'https://www.niseko.ne.jp/en/niseko-lift-status/',
- 'tomamu':'https://www.snowtomamu.jp/winter/ski/ski-slope/condition/',
- 'nozawa':'https://nozawaski.com/winter/lift_price/lift_time/'};
-function officialUrl(key){
- if(OFFICIAL[key])return OFFICIAL[key];
+ 'niseko':[['官方當日資訊','https://www.niseko.ne.jp/en/niseko-lift-status/']],
+ 'tomamu':[['官方當日資訊','https://www.snowtomamu.jp/winter/ski/ski-slope/condition/']],
+ 'nozawa':[['官方當日資訊','https://nozawaski.com/winter/lift_price/lift_time/']],
+ 'rusutsu':[['官方當日資訊','https://rusutsu.com/lift-and-trail-status/']],
+ 'furano':[['官方當日資訊','https://www.princehotels.co.jp/ski/furano/winter/coursemap/']],
+ 'hakuba-happo':[['官方當日資訊','https://www.hakubavalley.com/en/weather_en/detail_happo_en/']],
+ 'hakuba-goryu47':[['官方五龍','https://www.hakubavalley.com/en/weather_en/detail_goryu_en/'],
+  ['官方47','https://www.hakubavalley.com/en/weather_en/detail_hakuba47_en/']],
+ 'hakuba-iwatake':[['官方當日資訊','https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/']],
+ 'hakuba-tsugaike':[['官方當日資訊','https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/']],
+ 'hakuba-cortina':[['官方Cortina','https://www.hakubavalley.com/en/weather_en/detail_cortina_en/'],
+  ['官方乘鞍','https://www.hakubavalley.com/en/weather_en/detail_norikura_en/']],
+ 'hakuba-kashimayari':[['官方當日資訊','https://www.hakubavalley.com/en/weather_en/detail_kashimayari_en/']],
+ 'hakuba-sanosaka':[['官方當日資訊','https://www.hakubavalley.com/en/weather_en/detail_sanosaka_en/']],
+ 'hakuba-jiigatake':[['官方當日資訊','https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/']],
+ 'naeba':[['官方苗場','https://www.princehotels.co.jp/ski/naeba/winter/coursemap/'],
+  ['官方神樂','https://www.princehotels.co.jp/ski/kagura/winter/coursemap/']],
+ 'zao':[['官方當日資訊','https://zaomountainresort.com/area-information/']],
+ 'appi':[['官方當日資訊','https://www.appi.co.jp/snow-mountain-resort/info/']],
+ 'karuizawa-prince':[['官方當日資訊','https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/?tab=park']],
+ 'shizukuishi':[['官方當日資訊','https://www.princehotels.co.jp/ski/shizukuishi/winter/coursemap/']],
+ 'myoko-suginohara':[['官方當日資訊','https://www.princehotels.co.jp/ski/myoko/winter/']]};
+function officialLinks(key){
+ if(OFFICIAL[key])return OFFICIAL[key].map(x=>({label:x[0],url:x[1]}));
  if(key&&key.indexOf('shiga-')===0)
-  return 'https://www.shigakogen-ski.or.jp/winter/news/2026/12/open/';
- return null}
+  return[{label:'官方當日資訊',
+   url:'https://www.shigakogen-ski.or.jp/winter/news/2026/12/open/'}];
+ return[]}
+function officialUrl(key){const links=officialLinks(key);
+ return links.length?links[0].url:null}
 const WKEY='skiWeatherV37';
 function wCache(){try{return JSON.parse(localStorage.getItem(WKEY)||'{}')}catch(e){return{}}}
 function wSave(c){try{localStorage.setItem(WKEY,JSON.stringify(c))}catch(e){}}
@@ -11642,10 +11884,13 @@ function ensureDayInfo(){
  if(curKey===CUR.key&&box.dataset.key===CUR.key)return;
  curKey=CUR.key;box.dataset.key=CUR.key;
  const row=box.querySelector('.dayRow');row.innerHTML='';
- const url=officialUrl(CUR.key);
- if(url){const a=document.createElement('a');a.id='dayOfficial';
-  a.href=url;a.target='_blank';a.rel='noopener noreferrer';
-  a.textContent='官方當日資訊 ↗';row.appendChild(a)}
+ box.classList.toggle('dual',officialLinks(CUR.key).length>1);
+ officialLinks(CUR.key).forEach((link,i)=>{
+  const a=document.createElement('a');
+  if(i===0)a.id='dayOfficial';a.className='dayOfficial';
+  a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=link.label+' ↗';a.title=link.label+'（官方頁）';
+  row.appendChild(a)})
  const w=document.createElement('span');w.id='dayWeather';
  const cached=wCache()[CUR.key];
  w.textContent=cached?wText(cached,true):'天氣：載入中…';
@@ -11687,10 +11932,12 @@ const fb=$('infoFontBtn');
 if(fb)fb.onclick=()=>fontApply(!document.body.classList.contains('infoLarge'));
 /* 停留判定需要每秒檢查（GPS fix 不一定每秒到） */
 setInterval(()=>{if(typeof mpAutoArriveTick==='function')mpAutoArriveTick()},1000);
-window.__dayTest={officialUrl:officialUrl,
+window.__dayTest={officialUrl:officialUrl,officialLinks:officialLinks,
  state:()=>({key:curKey,
   official:!!$('dayOfficial'),
   href:$('dayOfficial')?$('dayOfficial').href:null,
+  links:[...document.querySelectorAll('#dayInfo .dayOfficial')]
+   .map(a=>({label:a.textContent.trim(),href:a.href})),
   weather:$('dayWeather')?$('dayWeather').textContent:null,
   large:document.body.classList.contains('infoLarge')}),
  setFont:fontApply};
