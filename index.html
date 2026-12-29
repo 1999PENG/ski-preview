@@ -2050,7 +2050,7 @@ body.infoLarge #gpsNearStatus{font-size:14.5px;line-height:20px}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-29 v48 · 242 項（App 內掃碼改 jsQR 純 JS 解碼 iOS 可用不依賴 BarcodeDetector、QR 生成任何手機可用、相機被拒退手輸貼上、口袋倒數拿掉震動只留數字、含 v47 掃碼不支援退手輸貼上、長按解鎖照v33純CSS動畫；含 v46 字級不重疊、GPS 引導、新手白話、難度字母、QR 掃碼、GPS 簡化版不自動權限不自動選雪道、口袋黑屏倒數震動；含 v45 重新檢查反饋與長按解鎖、v44 橫屏試滑與顏色定位分頁、v43 試滑速度感與透明按鈕。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-29 v49 · 242 項（掃 QR 帶入代碼優先於舊房間恢復、不被舊房蓋掉，QR 只生成目前房間、換房刪房舊 QR 不殘留；含 v48 App 內掃碼改 jsQR 純 JS 解碼 iOS 可用不依賴 BarcodeDetector、QR 生成任何手機可用、相機被拒退手輸貼上、口袋倒數拿掉震動只留數字、含 v47 掃碼不支援退手輸貼上、長按解鎖照v33純CSS動畫；含 v46 字級不重疊、GPS 引導、新手白話、難度字母、QR 掃碼、GPS 簡化版不自動權限不自動選雪道、口袋黑屏倒數震動；含 v45 重新檢查反饋與長按解鎖、v44 橫屏試滑與顏色定位分頁、v43 試滑速度感與透明按鈕。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -11543,8 +11543,18 @@ function mpMeetPickConfirm(){
   mpSetMeetAt(name,c.lat,c.lon)}
 /* 開啟 App 時自動回到上次房間（鎖屏被殺／重開都一樣） */
 function mpRestoreSaved(){
+  /* v49：掃 QR 帶入的代碼優先於上次房間恢復，否則掃到的新房會被舊房蓋掉 */
+  const scannedM=String(new URLSearchParams(location.search).get('room')||'')
+    .toUpperCase().match(/SKI-[A-Z0-9]{6}(?![A-Z0-9])/);
+  const scanned=scannedM?scannedM[0]:null;
   let s=null;
   try{s=JSON.parse(localStorage.getItem(MP_SAVE_KEY)||'null')}catch(_){}
+  if(scanned&&(!s||scanned!==s.code)){
+    mpEl('mpCode').value=scanned;
+    mpSetStatus('已從 QR 碼帶入房間代碼 <span class="mpCodeShow">'+mpEsc(scanned)+
+      '</span>'+(s&&s.code?'，和上次的房間 '+mpEsc(s.code)+' 不同，所以沒有自動回舊房間':'')+
+      '。填好名字後按「輸入代碼加入」'+(s&&s.code?'；想回舊房間，把代碼改回 '+mpEsc(s.code)+' 再按加入':'')+'。');
+    return}
   if(!s||!s.code||!s.uid)return;
   const tomb=mpGetTomb();
   if(tomb&&tomb.code===s.code){mpClearSaved();
@@ -22500,7 +22510,7 @@ function qrStop(){if(qrTimer)clearInterval(qrTimer);qrTimer=null;
  if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null}
  const v=$('qrVideo');if(v){v.pause();v.srcObject=null;v.hidden=true}}
 function qrParse(text){
- const m=String(text||'').toUpperCase().match(/SKI-[A-Z0-9]{4,8}/);
+ const m=String(text||'').toUpperCase().match(/SKI-[A-Z0-9]{6}(?![A-Z0-9])/);
  return m?m[0]:null}
 function qrJoin(code){
  qrStop();$('qrScan').hidden=true;
@@ -22606,14 +22616,14 @@ function qrPayload(code){
  const base=location.href.split(/[?#]/)[0];
  return base+'?room='+encodeURIComponent(code)}
 function qrCurrentCode(){
- const inRoom=(typeof MP!=='undefined'&&MP.code)?MP.code:'';
- return qrParse(inRoom)||qrParse($('mpCode').value)}
+ /* v49：只生成目前所在房間的 QR，不拿代碼欄殘留的舊代碼生成 */
+ return qrParse((typeof MP!=='undefined'&&MP.code)?MP.code:'')}
 function qrShow(){
  const box=$('qrShow'),st=$('qrShowStatus'),cv=$('qrCanvas');
  box.hidden=false;
  const code=qrCurrentCode();
  if(!code){$('qrShowCode').textContent='';
-  st.textContent='先建立房間（或在上方輸入房間代碼），再按這裡顯示 QR 碼給朋友掃。';
+  st.textContent='先建立房間（或先加入朋友的房間），再按這裡顯示目前房間的 QR 碼給朋友掃。';
   cv.getContext('2d').clearRect(0,0,cv.width,cv.height);return null}
  try{
   const q=qrcode(0,'M');q.addData(qrPayload(code));q.make();
@@ -22624,13 +22634,20 @@ function qrShow(){
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)
    if(q.isDark(r,c))ctx.fillRect((c+quiet)*cell,(r+quiet)*cell,cell,cell);
   $('qrShowCode').textContent=code;
-  st.textContent='朋友用手機相機掃這個 QR 碼就會打開並帶入房間代碼；掃不了也可以手輸上面的代碼。';
+  st.textContent='此 QR 碼就是目前房間 '+code+'・朋友用手機相機掃就會打開並帶入這個代碼；掃不了也可以手輸上面的代碼。';
   return code;
  }catch(e){st.textContent='QR 碼生成失敗・請改把房間代碼 '+code+' 告訴朋友手輸加入。';return null}}
 const qrShowBtn=$('mpQrShowBtn');
 if(qrShowBtn)qrShowBtn.onclick=qrShow;
 const qrShowClose=$('qrShowClose');
 if(qrShowClose)qrShowClose.onclick=()=>{$('qrShow').hidden=true};
+/* v49：房間換了／刪了，畫面上的 QR 跟著換或收起，不留舊房 QR 給朋友掃錯 */
+setInterval(()=>{const box=$('qrShow');if(!box||box.hidden)return;
+ const shown=$('qrShowCode').textContent,cur=qrCurrentCode();
+ if(shown===cur)return;
+ if(cur)qrShow();
+ else{box.hidden=true;$('qrShowCode').textContent='';
+  const cv=$('qrCanvas');cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}},400);
 /* 貼上代碼：掃碼不支援時的退路 */
 const qrPasteBtn=$('qrPaste');
 if(qrPasteBtn)qrPasteBtn.onclick=async()=>{
@@ -22649,7 +22666,9 @@ if(qrPasteBtn)qrPasteBtn.onclick=async()=>{
  if(!code)return;
  $('mpCode').value=code;
  const st=$('mpStatus');
- if(st)st.textContent='已從 QR 碼帶入房間代碼 '+code+'・填好名字後按「輸入代碼加入」。';
+ /* v49：恢復邏輯已寫明掃到代碼與舊房不同時，不覆蓋成簡版 */
+ if(st&&st.textContent.indexOf(code)<0)
+  st.textContent='已從 QR 碼帶入房間代碼 '+code+'・填好名字後按「輸入代碼加入」。';
 })();
 window.__v47Test={qrShow,qrPayload,qrCurrentCode};
 window.__v48Test={qrDecodeFrame,qrStart,hasJsQR:()=>typeof jsQR==='function'};
