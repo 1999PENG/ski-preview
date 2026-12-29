@@ -1577,6 +1577,30 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
   #rideDist{display:none}
   #rideStats{max-width:40vw}
 }
+
+/* ===== v45 重新檢查反饋＋長按解鎖平滑進度 ===== */
+#fieldReady .frTitle{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:8px;height:44px;white-space:nowrap}
+#fieldReady .frTitle>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fieldReadyCheck{width:104px;min-width:104px;height:44px;min-height:44px;padding:0 8px;white-space:nowrap;overflow:hidden}
+#fieldReadyCheck.checking{background:var(--accent);color:var(--on-accent);opacity:1;cursor:wait}
+#fieldReadyCheck:disabled{opacity:1}
+#fieldReadyStatus{height:18px;min-height:18px;line-height:18px;margin-top:4px;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fieldReadyStatus.checking{color:var(--accent)}
+#fieldReadyStatus.done{color:#1e7d46}
+@media (prefers-color-scheme:dark){#fieldReadyStatus.done{color:#57d977}}
+body.infoLarge #fieldReadyStatus{font-size:14px;line-height:20px;height:20px;min-height:20px}
+#gpsUnlock{--unlock-p:0}
+#gpsUnlockFill{transform:scaleX(var(--unlock-p));transition:none;will-change:transform;
+  background:linear-gradient(90deg,rgba(31,122,224,.38),rgba(64,196,255,.62))}
+#gpsUnlockFill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;
+  background:rgba(255,255,255,.95);box-shadow:0 0 10px rgba(125,211,252,.95);opacity:0}
+#gpsUnlock.holding #gpsUnlockFill{transform:scaleX(var(--unlock-p));transition:none}
+#gpsUnlock.holding #gpsUnlockFill::after,#gpsUnlock.rolling #gpsUnlockFill::after{opacity:1}
+#gpsUnlock.holding{border-color:#7dd3fc}
+#gpsUnlock.done{border-color:#57d977;color:#d9ffe3}
+#gpsUnlock.done #gpsUnlockFill{background:rgba(46,158,91,.72)}
+#gpsUnlockLabel{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#gpsUnlockFill{will-change:auto}}
 </style>
 </head>
 <body>
@@ -1778,7 +1802,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
         <button id="fieldArriveBtn" type="button" disabled>尚未設定集合點</button>
       </div>
       <div id="gpsLockState">已鎖定・防誤觸</div>
-      <button id="gpsUnlock" aria-label="長按解鎖"><div id="gpsUnlockFill"></div><span>長按解鎖</span></button>
+      <button id="gpsUnlock" type="button" aria-label="長按解鎖，按住不放直到進度滿"><div id="gpsUnlockFill"></div><span id="gpsUnlockLabel">長按解鎖</span></button>
       <div class="gpsUnlockedBtns">
         <button id="gpsRelockBtn">鎖定</button>
         <button id="gpsFollowBtn">回到我的位置</button>
@@ -1831,7 +1855,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
       <div class="gpsStep">定位點顏色</div>
       <div class="gpsColorRow" id="gpsSheetColors"></div>
           <div id="fieldReady" aria-label="出發前就緒檢查">
-            <div class="frTitle"><span>出發前就緒檢查（沒訊號時地圖還能不能用）</span><button id="fieldReadyCheck" type="button">重新檢查</button></div>
+            <div class="frTitle"><span title="沒訊號時地圖還能不能用">出發前就緒檢查</span><button id="fieldReadyCheck" type="button" aria-busy="false">重新檢查</button></div>
+            <div id="fieldReadyStatus" role="status" aria-live="polite">尚未檢查・按「重新檢查」確認</div>
             <div class="frRow"><span class="frMark" id="readyCacheMark">…</span><span id="readyCache">離線快取：檢查中…</span></div>
             <div class="frRow"><span class="frMark" id="readyGpsMark">…</span><span id="readyGps">定位權限：檢查中…</span></div>
             <div class="frRow"><span class="frMark" id="readyRoomMark">…</span><span id="readyRoom">多人房間：檢查中…</span></div>
@@ -1920,7 +1945,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-29 v44 · 242 項（修橫屏試滑右下按鈕重疊、定位點顏色只在定位分頁開始前選；含 v43 試滑速度感與透明按鈕、窄螢幕與橫放版面、最近看過與收藏、標籤依縮放顯示。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-29 v45 · 242 項（重新檢查有檢查中與完成時間反饋、標題不壓按鈕，長按解鎖平滑進度放開回退；含 v44 橫屏試滑與顏色定位分頁；含 v43 試滑速度感與透明按鈕、窄螢幕與橫放版面、最近看過與收藏、標籤依縮放顯示。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -9700,53 +9725,83 @@ function fieldReadySet(markId,txtId,ok,text){
   m.textContent=ok===true?'✓':ok===false?'⚠':'…';
   m.className='frMark '+(ok===true?'frOk':ok===false?'frWarn':'');
   t.textContent=text}
-function fieldReadyCheck(){
-  if(!gpsEl('fieldReady'))return;
+let fieldReadySeq=0,fieldReadyBusy=false;
+function fieldReadyTime(d){const p=n=>String(n).padStart(2,'0');
+  return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function fieldReadyCheck(manual){
+  if(!gpsEl('fieldReady'))return Promise.resolve();
+  if(manual&&fieldReadyBusy)return Promise.resolve();
+  const seq=++fieldReadySeq,btn=gpsEl('fieldReadyCheck'),
+    status=gpsEl('fieldReadyStatus'),t0=performance.now();
+  const results=[];
+  const set=(markId,txtId,ok,text)=>{if(seq!==fieldReadySeq)return ok;
+    fieldReadySet(markId,txtId,ok,text);results.push(ok);return ok};
+  if(manual){fieldReadyBusy=true;
+    if(btn){btn.disabled=true;btn.classList.add('checking');
+      btn.setAttribute('aria-busy','true');btn.textContent='檢查中…'}
+    if(status){status.className='checking';
+      status.textContent='檢查中…正在確認快取、定位、房間與電量'}
+    [['readyCacheMark','readyCache','離線快取：檢查中…'],
+     ['readyGpsMark','readyGps','定位權限：檢查中…'],
+     ['readyRoomMark','readyRoom','多人房間：檢查中…'],
+     ['readyBattMark','readyBatt','電量：檢查中…']]
+      .forEach(a=>fieldReadySet(a[0],a[1],null,a[2]))}
+  const jobs=[];
   /* 快取 */
   if(!('caches' in window)||!('serviceWorker' in navigator))
-    fieldReadySet('readyCacheMark','readyCache',false,
-      '離線快取：不支援，連網開一次');
-  else caches.keys().then(keys=>{
+    jobs.push(Promise.resolve(set('readyCacheMark','readyCache',false,
+      '離線快取：不支援，連網開一次')));
+  else jobs.push(caches.keys().then(keys=>{
     const cur=keys.find(k=>k.indexOf('ski-preview-')===0);
-    if(!cur){fieldReadySet('readyCacheMark','readyCache',false,
-      '離線快取：未完成，連網等載入');return}
+    if(!cur)return set('readyCacheMark','readyCache',false,
+      '離線快取：未完成，連網等載入');
     return caches.open(cur).then(c=>c.keys()).then(reqs=>{
       const n=reqs.length;
-      fieldReadySet('readyCacheMark','readyCache',n>=16,
+      return set('readyCacheMark','readyCache',n>=16,
         '離線快取：'+(n>=16?'已就緒（'+n+'檔）':
         '未完整 '+n+'/16，連網等載入'))});
-  }).catch(()=>fieldReadySet('readyCacheMark','readyCache',false,
-    '離線快取：檢查失敗，連網確認'));
+  }).catch(()=>set('readyCacheMark','readyCache',false,
+    '離線快取：檢查失敗，連網確認')));
   /* 定位權限 */
   if(!navigator.geolocation)
-    fieldReadySet('readyGpsMark','readyGps',false,'定位權限：不支援定位');
+    jobs.push(Promise.resolve(set('readyGpsMark','readyGps',false,'定位權限：不支援定位')));
   else if(navigator.permissions&&navigator.permissions.query)
-    navigator.permissions.query({name:'geolocation'}).then(p=>{
-      fieldReadySet('readyGpsMark','readyGps',p.state!=='denied',
+    jobs.push(navigator.permissions.query({name:'geolocation'}).then(p=>
+      set('readyGpsMark','readyGps',p.state!=='denied',
         '定位權限：'+(p.state==='granted'?'已允許':
-        p.state==='denied'?'已拒絕，去設定開啟':
-        '開始定位時詢問'));
-    }).catch(()=>fieldReadySet('readyGpsMark','readyGps',null,
-      '定位權限：開始定位時確認'));
-  else fieldReadySet('readyGpsMark','readyGps',null,
-    '定位權限：無法預查，開始定位時確認');
+        p.state==='denied'?'已拒絕，去設定開啟':'開始定位時詢問')))
+    .catch(()=>set('readyGpsMark','readyGps',null,'定位權限：開始定位時確認')));
+  else jobs.push(Promise.resolve(set('readyGpsMark','readyGps',null,
+    '定位權限：無法預查，開始定位時確認')));
   /* 房間 */
   if(typeof MP!=='undefined'&&MP.code)
-    fieldReadySet('readyRoomMark','readyRoom',true,
-      '多人房間：已加入 '+MP.code+'・'+mpCount()+'人（在線'+mpOnlineCount()+'）');
-  else fieldReadySet('readyRoomMark','readyRoom',null,
-    '多人房間：未加入（單人可用）');
+    jobs.push(Promise.resolve(set('readyRoomMark','readyRoom',true,
+      '多人房間：已加入 '+MP.code+'・'+mpCount()+'人（在線'+mpOnlineCount()+'）')));
+  else jobs.push(Promise.resolve(set('readyRoomMark','readyRoom',null,
+    '多人房間：未加入（單人可用）')));
   /* 電量（Battery API 有才顯示，沒有明說無法讀取不編造） */
-  if(navigator.getBattery)navigator.getBattery().then(b=>{
+  if(navigator.getBattery)jobs.push(navigator.getBattery().then(b=>{
     const pct=Math.round(b.level*100);
-    fieldReadySet('readyBattMark','readyBatt',pct>=30||b.charging,
+    window.__battPct=pct;window.__battCharging=!!b.charging;
+    return set('readyBattMark','readyBatt',pct>=30||b.charging,
       '電量：'+pct+'%'+(b.charging?'・充電中':
         pct<30?'・偏低，切口袋省電':'・足夠'));
-    window.__battPct=pct;window.__battCharging=!!b.charging;
-  }).catch(()=>fieldReadySet('readyBattMark','readyBatt',null,
-    '電量：無法讀取，看手機電量'));
-  else fieldReadySet('readyBattMark','readyBatt',null,
-    '電量：無法讀取，看手機電量')}
+  }).catch(()=>set('readyBattMark','readyBatt',null,'電量：無法讀取，看手機電量')));
+  else jobs.push(Promise.resolve(set('readyBattMark','readyBatt',null,
+    '電量：無法讀取，看手機電量')));
+  return Promise.allSettled(jobs).then(async()=>{
+    if(manual){const wait=Math.max(0,500-(performance.now()-t0));
+      if(wait)await new Promise(r=>setTimeout(r,wait))}
+    if(seq!==fieldReadySeq)return;
+    const okN=results.filter(x=>x===true).length,
+      warnN=results.filter(x=>x===false).length;
+    if(status){status.className='done';
+      status.textContent='✓ 檢查完成 '+fieldReadyTime(new Date())+
+        '・'+okN+' 項正常'+(warnN?'・'+warnN+' 項注意':'')}
+    if(manual){fieldReadyBusy=false;
+      if(btn){btn.disabled=false;btn.classList.remove('checking');
+        btn.setAttribute('aria-busy','false');btn.textContent='重新檢查'}}})}
+
 function gpsHud(){
   const f=GPS.fix,n=GPS.near,p=GPS.path;
   gpsEl('gpsProfCur').innerHTML=(GPS.sim?
@@ -10116,7 +10171,7 @@ gpsEl('fieldHomeBtn').onclick=()=>{const v=gpsEl('fieldHomeBtn').dataset.home;
   if(v){const p=v.split('|');
     if(window.__mpToast)window.__mpToast('往'+p[1]+'・'+p[0]+'・直線 '+p[2])}
   else if(window.__mpToast)window.__mpToast('尚未設定集合點，定位後顯示最近下站方向')};
-{const rb=gpsEl('fieldReadyCheck');if(rb)rb.onclick=()=>fieldReadyCheck()}
+{const rb=gpsEl('fieldReadyCheck');if(rb)rb.onclick=()=>fieldReadyCheck(true)}
 (function(){const veil=gpsEl('pocketVeil');let pid=null,sx=0,sy=0;
   const cancel=()=>{pid=null;veil.classList.remove('holding');
     clearTimeout(GPS.pocketTimer)};
@@ -10161,22 +10216,57 @@ gpsEl('gpsSimPauseBtn').onclick=function(){GPS.simPaused=!GPS.simPaused;
 gpsEl('gpsSimMultBtn').onclick=function(){
   GPS.simMult=GPS.simMult===1?4:GPS.simMult===4?10:1;
   this.textContent='倍速 '+GPS.simMult+'×';gpsHud()};
-(function(){const btn=gpsEl('gpsUnlock');
-  const start=e=>{if(!GPS.locked)return;e.preventDefault();
-    btn.classList.add('holding');
-    clearTimeout(GPS.unlockTimer);
-    GPS.unlockTimer=setTimeout(()=>{btn.classList.remove('holding');
-      setGpsLocked(false)},1150)};
-  const cancel=()=>{btn.classList.remove('holding');
-    clearTimeout(GPS.unlockTimer)};
+(function(){const btn=gpsEl('gpsUnlock'),label=gpsEl('gpsUnlockLabel');
+  let HOLD_MS=1100;let pid=null,raf=0,startT=0,progress=0,state='idle',sx=0,sy=0,doneCount=0;
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const render=p=>{progress=Math.max(0,Math.min(1,p));
+    btn.style.setProperty('--unlock-p',progress.toFixed(4));
+    btn.dataset.progress=progress.toFixed(3)};
+  const setLabel=t=>{if(label)label.textContent=t};
+  const stopRaf=()=>{if(raf){cancelAnimationFrame(raf);clearInterval(raf)}raf=0};
+  const reset=(msg)=>{stopRaf();pid=null;state='idle';
+    btn.classList.remove('holding','rolling','done');render(0);
+    setLabel(msg||'長按解鎖');
+    btn.setAttribute('aria-label','長按解鎖，按住不放直到進度滿')};
+  const rollback=()=>{if(state!=='holding')return;state='rolling';pid=null;
+    btn.classList.remove('holding');btn.classList.add('rolling');
+    setLabel('長按解鎖');stopRaf();
+    const from=progress,t0=performance.now(),dur=reduced()?80:240;
+    const step=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=1-Math.pow(1-k,3);
+      render(from*(1-e));if(k>=1)reset()};
+    raf=setInterval(step,16);step()};
+  const complete=()=>{state='done';doneCount++;pid=null;stopRaf();render(1);
+    btn.classList.remove('holding','rolling');btn.classList.add('done');
+    setLabel('✓ 已解鎖');btn.setAttribute('aria-label','已解鎖');
+    if(navigator.vibrate)try{navigator.vibrate(30)}catch(_){}
+    setTimeout(()=>{setGpsLocked(false);reset()},reduced()?60:350)};
+  const tick=()=>{if(state!=='holding')return;
+    const p=(performance.now()-startT)/HOLD_MS;render(p);
+    setLabel('長按解鎖');
+    if(p>=1)complete()};
+  const start=e=>{if(!GPS.locked||state==='holding'||state==='done')return;
+    e.preventDefault();stopRaf();state='holding';
+    pid=e.pointerId!=null?e.pointerId:'key';sx=e.clientX||0;sy=e.clientY||0;
+    btn.classList.remove('rolling','done');btn.classList.add('holding');
+    render(0);setLabel('長按解鎖');
+    if(e.pointerId!=null&&btn.setPointerCapture)
+      try{btn.setPointerCapture(e.pointerId)}catch(_){}
+    startT=performance.now();raf=setInterval(tick,16);tick()};
+  const cancel=e=>{if(state!=='holding')return;
+    if(e&&e.pointerId!=null&&pid!==e.pointerId)return;rollback()};
   btn.addEventListener('pointerdown',start);
+  btn.addEventListener('pointermove',e=>{if(state==='holding'&&
+    pid===e.pointerId&&Math.hypot(e.clientX-sx,e.clientY-sy)>42)rollback()});
   btn.addEventListener('pointerup',cancel);
-  btn.addEventListener('pointerleave',cancel);
   btn.addEventListener('pointercancel',cancel);
+  btn.addEventListener('lostpointercapture',cancel);
   btn.addEventListener('keydown',e=>{
     if((e.key==='Enter'||e.key===' ')&&!e.repeat)start(e)});
-  btn.addEventListener('keyup',cancel);
-  btn.addEventListener('contextmenu',e=>e.preventDefault())})();
+  btn.addEventListener('keyup',e=>{
+    if(e.key==='Enter'||e.key===' ')cancel(e)});
+  btn.addEventListener('blur',()=>cancel());
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+  window.__unlockTest={progress:()=>progress,state:()=>state,doneCount:()=>doneCount,setHoldMs:v=>{HOLD_MS=v},reset:()=>reset()}})();
 cv.addEventListener('pointerdown',()=>{
   if(GPS.active&&!GPS.locked){GPS.follow=false;gpsHud()}});
 document.addEventListener('fullscreenchange',()=>{fit();
