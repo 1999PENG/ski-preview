@@ -1601,6 +1601,63 @@ body.infoLarge #fieldReadyStatus{font-size:14px;line-height:20px;height:20px;min
 #gpsUnlock.done #gpsUnlockFill{background:rgba(46,158,91,.72)}
 #gpsUnlockLabel{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){#gpsUnlockFill{will-change:auto}}
+
+/* ===== v46 字級重疊修復＋GPS引導＋新手白話＋難度非顏色＋QR掃碼 ===== */
+/* 大一號：可換行資訊行高度自動，不再固定20px溢出壓下行 */
+body.infoLarge #side .sub,body.infoLarge .trustLine{height:auto;min-height:20px}
+body.infoLarge .legend,body.infoLarge .note,body.infoLarge .moreBody,
+body.infoLarge .mpNote,body.infoLarge .gpsSheetNote,body.infoLarge .plainGuideBody{
+  font-size:14.5px;line-height:20px;height:auto}
+body.infoLarge #dayWeather{height:20px;overflow:hidden}
+/* 難度非顏色輔助：字母＋難度字徽章 */
+.diffBadge{display:inline-flex;align-items:center;gap:2px;flex:none;
+  border:1.5px solid currentColor;border-radius:999px;padding:0 6px;
+  font-size:11px;font-weight:900;line-height:17px;white-space:nowrap;vertical-align:1px}
+.diffBadge b{font-size:11.5px;letter-spacing:.5px}
+#fieldDiffDot{width:auto;height:19px;min-width:19px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 6px;
+  color:#fff;font-size:11px;font-weight:900;line-height:17px;white-space:nowrap;
+  text-shadow:0 1px 2px rgba(5,18,30,.8)}
+body.infoLarge #fieldDiffDot{height:21px;font-size:12.5px}
+/* GPS一頁引導 */
+#gpsGuide{margin:10px 0;border:1.5px solid var(--border);border-radius:14px;padding:10px 12px}
+#gpsGuide h3{margin:0 0 6px;font-size:14px}
+#gpsGuide ol{margin:0;padding-left:20px;font-size:12.5px;line-height:19px}
+body.infoLarge #gpsGuide ol{font-size:14.5px;line-height:21px}
+#gpsGuide .ggBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#gpsGuide button{min-height:44px;border-radius:12px;border:1.5px solid var(--accent);
+  background:transparent;color:var(--accent);font-weight:900;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gpsGuideStatus{margin-top:6px;font-size:12.5px;line-height:18px;font-weight:800;color:var(--muted)}
+body.infoLarge #gpsGuideStatus{font-size:14.5px;line-height:20px}
+/* 新手白話 */
+#plainGuide{margin:8px 0;border:1.5px solid var(--border);border-radius:12px;padding:2px 10px}
+#plainGuide summary{min-height:44px;display:flex;align-items:center;font-weight:900;font-size:13px;cursor:pointer}
+.plainGuideBody{font-size:12.5px;line-height:19px;padding-bottom:8px}
+/* QR掃碼 */
+#mpQrBtn{width:100%;min-height:44px;margin-top:8px;border-radius:12px;
+  border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:900}
+#qrScan{margin-top:8px;border:1.5px solid var(--border);border-radius:14px;padding:10px 12px}
+#qrScan[hidden]{display:none!important}
+#qrVideo{width:100%;max-height:300px;border-radius:12px;background:#000;object-fit:cover}
+#qrStatus{font-size:12.5px;line-height:18px;font-weight:800;color:var(--muted);margin:6px 0}
+body.infoLarge #qrStatus{font-size:14.5px;line-height:20px}
+#qrClose{min-height:44px;width:100%;border-radius:12px;border:1.5px solid var(--border);background:transparent;font-weight:900}
+
+/* v46 GPS簡化版＋口袋倒數 */
+#gpsSimple{margin:0 0 10px;border:1.5px solid var(--accent);border-radius:14px;padding:10px 12px}
+#gpsSimpleTitle{font-size:15px;font-weight:900;line-height:20px}
+#gpsSimpleNote{font-size:12.5px;line-height:18px;color:var(--muted);margin:4px 0 8px}
+body.infoLarge #gpsSimpleNote{font-size:14.5px;line-height:20px}
+#gpsSimpleStart{width:100%;min-height:64px;border-radius:14px;border:0;
+  background:var(--accent);color:var(--on-accent);font-size:20px;font-weight:900}
+#gpsNearBtn{width:100%;min-height:44px;margin-top:8px;border-radius:12px;
+  border:1.5px solid var(--border);background:transparent;font-weight:900}
+#gpsNearStatus{font-size:12.5px;line-height:18px;font-weight:800;color:var(--muted);margin-top:6px}
+body.infoLarge #gpsNearStatus{font-size:14.5px;line-height:20px}
+#pocketCount{position:absolute;inset:0;display:none;place-items:center;
+  color:#fff;font-size:96px;font-weight:900}
+#pocketVeil.counting #pocketCount{display:grid}
+#pocketVeil.counting #pocketHint{opacity:0}
 </style>
 </head>
 <body>
@@ -1821,7 +1878,7 @@ body.infoLarge #fieldReadyStatus{font-size:14px;line-height:20px;height:20px;min
       <small>不能切 App、不能按電源鍵鎖屏，否則定位暫停</small>
       <small id="pocketPttHint" hidden>對講機：下半部按住說話・上半部長按 2 秒離開</small>
       <small id="pocketBattHint">口袋黑屏省電中・長按 2 秒退出</small></div>
-    <div id="pocketProg"></div>
+    <div id="pocketCount" aria-hidden="true"></div><div id="pocketProg"></div>
   </div>
   <div id="gpsSheetWrap" hidden>
     <div id="gpsScrim"></div>
@@ -1835,6 +1892,13 @@ body.infoLarge #fieldReadyStatus{font-size:14px;line-height:20px;height:20px;min
       </div>
       <div class="gpsTabBody">
         <div class="gpsPane" data-pane="loc" data-scroll role="tabpanel" aria-label="定位">
+          <section id="gpsSimple" aria-label="GPS 簡化版">
+            <div id="gpsSimpleTitle">開始定位</div>
+            <div id="gpsSimpleNote">打開這一頁不會自動要求定位權限，也不會自動幫你選雪道。先自己選雪道，再按大按鈕開始；按開始後手機才會詢問定位。</div>
+            <button id="gpsSimpleStart" type="button">◎ 開始定位</button>
+            <button id="gpsNearBtn" type="button">找最近的雪場</button>
+            <div id="gpsNearStatus" role="status" aria-live="polite"></div>
+          </section>
           <div class="gpsStep">綁定雪場</div>
       <div id="gpsBoundRow">
         <span class="gpsBoundMain"><span class="gpsBoundName" id="gpsBoundName">—</span>
@@ -1862,6 +1926,20 @@ body.infoLarge #fieldReadyStatus{font-size:14px;line-height:20px;height:20px;min
             <div class="frRow"><span class="frMark" id="readyRoomMark">…</span><span id="readyRoom">多人房間：檢查中…</span></div>
             <div class="frRow"><span class="frMark" id="readyBattMark">…</span><span id="readyBatt">電量：檢查中…</span></div>
           </div>
+          <section id="gpsGuide" aria-label="GPS 一頁引導">
+            <h3>第一次定位・照這一頁做</h3>
+            <ol>
+              <li>按下方「開始定位」，手機跳出詢問時選「允許」定位。</li>
+              <li>若曾按拒絕：到手機「設定 → 這個網站／App → 定位」改成允許，再回來重新開始；iPhone 在 Safari 網站設定、Android 在 Chrome 網站設定裡改。</li>
+              <li>山上訊號弱：定位點會漂移、精度 ± 公尺變大，先停在空曠處等幾秒；地圖與集合點離線照常，多人即時位置要等有訊號才更新。</li>
+              <li>出發前先按「預載離線資料」，沒訊號時地圖還能開。</li>
+            </ol>
+            <div class="ggBtns">
+              <button id="gpsPermBtn" type="button">檢查定位授權</button>
+              <button id="gpsPreloadBtn" type="button">預載離線資料</button>
+            </div>
+            <div id="gpsGuideStatus" role="status" aria-live="polite">尚未檢查授權・出發前先預載離線資料</div>
+          </section>
           <button id="gpsStartBtn">◎ 開始定位</button>
           <button id="gpsSimBtn">模擬展示</button>
           <details class="more gpsDetails">
@@ -1900,6 +1978,12 @@ body.infoLarge #fieldReadyStatus{font-size:14px;line-height:20px;height:20px;min
           <button id="mpCreate" type="button" class="mpPrimary">建立房間</button>
           <button id="mpJoin" type="button">輸入代碼加入</button>
         </div>
+        <button id="mpQrBtn" type="button">掃 QR 碼加入房間（免手輸代碼）</button>
+        <section id="qrScan" hidden aria-label="掃 QR 碼加入房間">
+          <div id="qrStatus" role="status" aria-live="polite">相機只用來掃朋友的房間 QR 碼，不拍照、不錄影、不上傳。按開始後手機會詢問是否允許使用相機。</div>
+          <video id="qrVideo" playsinline muted hidden></video>
+          <button id="qrClose" type="button">取消掃碼</button>
+        </section>
         <div id="mpStatus" role="status">尚未加入房間（單人定位不受影響）</div>
         <div id="mpNotice" role="status" aria-live="polite"></div>
         <div id="mpManage" hidden></div>
@@ -1945,7 +2029,7 @@ body.infoLarge #fieldReadyStatus{font-size:14px;line-height:20px;height:20px;min
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-29 v45 · 242 項（重新檢查有檢查中與完成時間反饋、標題不壓按鈕，長按解鎖平滑進度放開回退；含 v44 橫屏試滑與顏色定位分頁；含 v43 試滑速度感與透明按鈕、窄螢幕與橫放版面、最近看過與收藏、標籤依縮放顯示。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-29 v46 · 242 項（字級大一號不重疊、GPS 一頁引導、新手白話註解、難度字母標籤、QR 掃碼加入、GPS 簡化版不自動權限不自動選雪道、口袋黑屏倒數震動；含 v45 重新檢查反饋與長按解鎖、v44 橫屏試滑與顏色定位分頁、v43 試滑速度感與透明按鈕。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -5768,6 +5852,13 @@ function draw(){if(window.__pocketOn){window.__drawSkipped=
 const side=document.getElementById('side');
 function slopeDiff(n){if(SLOPE_META[n])return SLOPE_META[n].diff;
   const s=DATA.slopes.find(a=>a.name===n);return s?s.diff:'gray'}
+/* v46 難度非顏色輔助：字母＋難度字，不靠顏色也能分 */
+const DIFF_TAG={green:['G','初級'],blue:['B','中級'],red:['R','進階'],
+  black:['K','專家'],dblack:['KK','專家'],purple:['P','公園'],gray:['?','未分級']};
+function diffTag(d){return DIFF_TAG[d]||DIFF_TAG.gray}
+function diffBadgeHtml(d){const t=diffTag(d);
+  return '<span class="diffBadge" style="color:'+(COLORS[d]||COLORS.gray)+
+  '" aria-label="難度'+t[1]+'"><b>'+t[0]+'</b>'+t[1]+'</span>'}
 function bldgSubText(){const vis=ALL_BLDGS.filter(b=>!b.dupHidden);
   const named=vis.filter(b=>!b.gen&&b.zh).length;
   if(!CALIB)return '建築 '+vis.length+' 棟（命名 '+named+'）· 高度皆估計 · 外觀細節生成示意';
@@ -6763,7 +6854,7 @@ function travelInfoHtml(){
 }
 function renderSide(){const sideSt=side.scrollTop;side.innerHTML='<h2>雪道清單</h2><div class="sub">'+CUR.sideSub+'</div><div class="sub">'+trustLineHtml(CUR.key)+'</div>'+travelInfoHtml()+
   ZONES.map(z=>'<h5>'+z[0]+'</h5>'+z[1].map(n=>
-    '<button class="item" data-n="'+n+'"><span><span class="dot" style="background:'+(DATA.slopes.some(a=>a.name===n&&a.historic)&&!CUR.closedAll?'#7d8a97':COLORS[slopeDiff(n)])+'"></span>'+n+
+    '<button class="item" data-n="'+n+'"><span><span class="dot" style="background:'+(DATA.slopes.some(a=>a.name===n&&a.historic)&&!CUR.closedAll?'#7d8a97':COLORS[slopeDiff(n)])+'"></span>'+diffBadgeHtml(slopeDiff(n))+' '+n+
     (DATA.slopes.some(a=>a.name===n&&a.inferred)?'（推定）':'')+
     '</span><span class="len">'+(INFO[n]&&INFO[n][1]?INFO[n][1].toLocaleString()+'m':'')+'</span></button>').join('')).join('')+
   '<h5>纜車</h5>'+DATA.lifts.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(l=>
@@ -6792,7 +6883,8 @@ function renderSide(){const sideSt=side.scrollTop;side.innerHTML='<h2>雪道清�
       '<span class="facBadge" style="border-color:'+meta[1]+';color:'+meta[1]+'">'+meta[0]+'</span>'+
       o.f.zh+'</span><span class="len">'+(o.f.floor?o.f.floor+' · ':'')+
       (o.f.imp==='major'?'重要':'放大')+'</span></button>').join('')}).join('')+
-  '<div class="legend"><b>難度顏色</b><br>'+(CUR.legendDiff||(
+  '<div class="legend"><b>難度（顏色＋字母＋字，不靠顏色也能分）</b><br>'+
+  ['green','blue','red','black','dblack','purple'].map(d=>diffBadgeHtml(d)).join(' ')+'<br>'+(CUR.legendDiff||(
   '<span class="dot" style="background:'+COLORS.green+'"></span>綠 · 初級<br>'+
   '<span class="dot" style="background:'+COLORS.blue+'"></span>藍 · 初至中級／中級<br>'+
   '<span class="dot" style="background:'+COLORS.red+'"></span>紅 · 中至進階／進階<br>'+
@@ -6834,7 +6926,7 @@ function select(n){sel=n;selLift=null;selFac=null;selCluster=null;selBldg=null;r
   const noRide=(meta&&meta.noRide)
     ?'<div style="margin-top:8px;color:var(--muted);font-size:12.5px">'+meta.noRide+'</div>':'';
   card.innerHTML='<button class="close" id="cardClose" aria-label="關閉">✕</button>'+
-    '<span class="name">'+n+'</span><span class="ko">'+ko+' · '+(i?i[0]:'')+zone+'</span>'+histTag+
+    '<span class="name">'+n+'</span> '+diffBadgeHtml(slopeDiff(n))+'<span class="ko">'+ko+' · '+(i?i[0]:'')+zone+'</span>'+histTag+
     (CUR.connectorNote&&n==='連接道'
       ?'<div style="margin-top:6px">'+CUR.connectorNote+'</div>'+noRide
       :i&&i[1]?'<div class="grid"><div><small>'+((meta&&meta.lenLabel)||'官方長度')+'</small>'+i[1].toLocaleString()+'m</div>'+
@@ -9287,10 +9379,11 @@ function renderGpsSheet(){
   gpsEl('gpsSearchWrap').hidden=!GPS.searchOpen;
   if(GPS.searchOpen)renderGpsResortResults();
   const names=gpsRunNames();
-  if(!GPS.sheetRun||names.indexOf(GPS.sheetRun)<0)
-    GPS.sheetRun=gpsDefaultRun(names);
+  /* v46 GPS簡化版：不自動選雪道，使用者自己選 */
+  if(!GPS.sheetRun||names.indexOf(GPS.sheetRun)<0)GPS.sheetRun=null;
   const runSel=gpsEl('gpsRunSelect');
   runSel.innerHTML=(names.length?
+    '<option value=""'+(!GPS.sheetRun?' selected':'')+'>請自己選雪道（不自動選）</option>'+
     names.map(n=>{
       const len=INFO[n]&&INFO[n][1]?INFO[n][1]:
         Math.round(DATA.slopes.filter(a=>a.name===n)
@@ -9304,7 +9397,7 @@ function renderGpsSheet(){
   gpsColorButtons(gpsEl('gpsSheetColors'));forkVoiceUi();
   gpsEl('gpsStartBtn').disabled=GPS.searchOpen||!GPS.sheetRun;
   gpsEl('gpsStartBtn').textContent=GPS.sheetRun?
-    '◎ 開始定位':'◎ 開始定位（先選雪道）';
+    '◎ 開始定位':'◎ 開始定位（先自己選雪道）';
   gpsEl('gpsSimBtn').disabled=GPS.searchOpen||!GPS.sheetRun;
   gpsEl('gpsSimBtn').textContent=GPS.sheetRun?
     '模擬展示':'模擬展示（先選雪道）';
@@ -9313,7 +9406,7 @@ function openGpsSheet(runName){if(GPS.active)return;closeMenus();
   GPS.boundResort=CUR.key;GPS.searchOpen=false;GPS.searchQuery='';
   gpsEl('gpsResortSearch').value='';
   if(runName)GPS.sheetRun=runName;
-  else if(sel)GPS.sheetRun=sel; /* renderGpsSheet defaults if invalid */
+  /* v46：打開不自動選雪道（卡片按鈕明確指定才帶入） */
   renderGpsSheet();gpsEl('gpsSheetWrap').hidden=false}
 function closeGpsSheet(){GPS.searchOpen=false;
   gpsEl('gpsSheetWrap').hidden=true}
@@ -9831,6 +9924,7 @@ function gpsHud(){
   gpsEl('fieldRun').textContent=GPS.run||'—';
   gpsEl('fieldDiffDot').style.background=
     (typeof COLORS!=='undefined'&&p&&COLORS[p.diff])||'#8a97a5';
+  gpsEl('fieldDiffDot').textContent=p?diffTag(p.diff)[0]+' '+diffTag(p.diff)[1]:'';
   gpsEl('fieldSpeed').innerHTML=
     (f&&f.speed!=null?Math.round(f.speed*3.6):'—')+'<small> km/h</small>';
   const subParts=[];
@@ -9920,8 +10014,17 @@ function enterPocket(){
   GPS.pocket=true;window.__pocketOn=true;setPocketTheme(true);
   const veil=gpsEl('pocketVeil');
   veil.classList.add('show');veil.classList.remove('faded','holding');
-  clearTimeout(GPS.pocketHintTimer);
-  GPS.pocketHintTimer=setTimeout(()=>veil.classList.add('faded'),3500);
+  clearTimeout(GPS.pocketHintTimer);clearInterval(GPS.pocketCountTimer);
+  /* v46 口袋黑屏倒數3-2-1＋震動，長按2秒離開不變 */
+  veil.classList.add('counting');
+  let cd=3;const cdEl=gpsEl('pocketCount');
+  const tick=()=>{if(cdEl)cdEl.textContent=cd>0?String(cd):'';
+    if(navigator.vibrate)try{navigator.vibrate(cd>0?40:[60,40,60])}catch(_){}
+    if(cd<=0){clearInterval(GPS.pocketCountTimer);
+      veil.classList.remove('counting');
+      GPS.pocketHintTimer=setTimeout(()=>veil.classList.add('faded'),2500)}
+    cd--};
+  tick();GPS.pocketCountTimer=setInterval(tick,800);
   const bh=gpsEl('pocketBattHint');
   if(bh)bh.textContent=(window.__battPct!=null?
     '電量 '+window.__battPct+'%・':'')+'口袋黑屏省電中・長按 2 秒退出';
@@ -9930,8 +10033,9 @@ function exitPocket(){
   if(!GPS.pocket)return;
   GPS.pocket=false;window.__pocketOn=false;setPocketTheme(false);
   clearTimeout(GPS.pocketTimer);clearTimeout(GPS.pocketHintTimer);
+  clearInterval(GPS.pocketCountTimer);
   const veil=gpsEl('pocketVeil');
-  veil.classList.remove('show','faded','holding');
+  veil.classList.remove('show','faded','holding','counting');
   gpsHud();
   if(typeof mpRenderPanel==='function')mpRenderPanel(true);
   requestDraw()}
@@ -10027,10 +10131,11 @@ function startGps(sim){
   if(CUR.key!==bound){applyResort(bound);
     /* the switch hook resets sheetRun; restore the chosen run if the
        bound resort has it, else fall back to its default run */
-    GPS.sheetRun=(run&&gpsRunNames().indexOf(run)>=0)?run:gpsDefaultRun();
-    run=GPS.sheetRun;renderGpsSheet()}
+    GPS.sheetRun=(run&&gpsRunNames().indexOf(run)>=0)?run:null;
+    run=GPS.sheetRun;renderGpsSheet();
+    if(!run)return} /* 切雪場後不自動選雪道 */
   else if(!run||gpsRunNames().indexOf(run)<0){
-    GPS.sheetRun=gpsDefaultRun();run=GPS.sheetRun}
+    renderGpsSheet();return} /* 不自動選雪道 */
   if(!run)return;
   const path=buildRidePath(run);
   if(!path||!path.samples.length){
@@ -12221,5 +12326,134 @@ window.__dayTest={officialUrl:officialUrl,officialLinks:officialLinks,
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
 <script>/* v42 搜尋清除鈕44px */document.querySelectorAll('.searchClear').forEach(b=>{b.addEventListener('click',e=>{e.preventDefault();const inp=document.getElementById(b.dataset.clear);if(inp){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus({preventScroll:true})}})});</script>
+
+<script>/* v46 GPS引導＋新手白話＋QR掃碼加入 */
+(function(){
+const $=id=>document.getElementById(id);
+/* GPS 一頁引導：授權檢查（只查狀態，不擅自跳詢問）＋離線預載 */
+const gs=$('gpsGuideStatus');
+function setGs(t){if(gs)gs.textContent=t}
+const permBtn=$('gpsPermBtn');
+if(permBtn)permBtn.onclick=async()=>{
+ setGs('檢查中…');
+ try{
+  if(!navigator.permissions||!navigator.permissions.query){
+   setGs('這支手機查不到授權狀態・按「開始定位」時選允許即可');return}
+  const st=await navigator.permissions.query({name:'geolocation'});
+  if(st.state==='granted')setGs('✓ 定位已允許・可以直接開始定位');
+  else if(st.state==='denied')setGs('✕ 定位被拒絕・到手機設定把這個網站／App 的定位改成允許，再回來開始定位');
+  else setGs('尚未決定・按「開始定位」後選「允許」');
+ }catch(e){setGs('查不到授權狀態・按「開始定位」時選允許即可')}};
+const preBtn=$('gpsPreloadBtn');
+if(preBtn)preBtn.onclick=async()=>{
+ preBtn.disabled=true;setGs('預載中…請保持連網');
+ const files=['./','index.html','manifest.webmanifest','icon.svg',
+  ...Array.from({length:13},(_,i)=>'assets/packed-'+String(i+1).padStart(2,'0')+'.js')];
+ try{
+  if('caches' in window){const c=await caches.open('ski-preview-v46');await c.addAll(files)}
+  else{for(const f of files)await fetch(f)}
+  setGs('✓ 離線資料已預載・沒訊號時地圖還能開（多人即時位置仍需訊號）');
+ }catch(e){setGs('預載未完成・請連網後再按一次預載')}
+ preBtn.disabled=false};
+/* 新手白話註解：只解釋名詞，不篩選、不推薦適不適合 */
+function ensurePlain(){
+ const side=$('side');if(!side||$('plainGuide'))return;
+ const h2=side.querySelector('h2');if(!h2)return;
+ const d=document.createElement('details');d.id='plainGuide';
+ d.innerHTML='<summary>▸ 新手看懂：這些字是什麼意思</summary><div class="plainGuideBody">'+
+ '難度字母：<b>G 初級</b>坡較緩、<b>B 中級</b>、<b>R 進階</b>、<b>K 專家</b>最陡、<b>P 公園</b>是跳台道具區。顏色和字母是同一件事，這裡只解釋，不幫你篩選、也不判斷適不適合你。<br>'+
+ '坡度 %：數字越大越陡。落差：雪道最高到最低差幾公尺。長度：從上站滑到下站約多遠。<br>'+
+ '上站／下站：纜車上面和下面的站。集合點：跟朋友約好碰面的地方，主點不能用就切備用點。<br>'+
+ '虛線＋淡色：推定中心線，位置僅供參考。高程：現在海拔幾公尺。</div>';
+ h2.after(d)}
+new MutationObserver(ensurePlain).observe($('side'),{childList:true});
+ensurePlain();
+/* QR 掃碼加入：BarcodeDetector＋相機，權限白話，失敗退回手輸 */
+let qrStream=null,qrTimer=null;
+function qrStop(){if(qrTimer)clearInterval(qrTimer);qrTimer=null;
+ if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null}
+ const v=$('qrVideo');if(v){v.pause();v.srcObject=null;v.hidden=true}}
+function qrParse(text){
+ const m=String(text||'').toUpperCase().match(/SKI-[A-Z0-9]{4,8}/);
+ return m?m[0]:null}
+function qrJoin(code){
+ qrStop();$('qrScan').hidden=true;
+ $('mpCode').value=code;
+ $('mpJoin').click()}
+async function qrStart(){
+ const box=$('qrScan'),st=$('qrStatus'),v=$('qrVideo');
+ box.hidden=false;
+ if(!('BarcodeDetector' in window)){
+  st.textContent='這支手機瀏覽器不支援掃碼・請改用上方手輸房間代碼加入';return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  st.textContent='這支手機無法開啟相機・請改用上方手輸房間代碼加入';return}
+ st.textContent='正在開啟相機…手機詢問時選允許。相機只掃 QR 碼，不拍照、不錄影、不上傳。';
+ try{
+  qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+ }catch(e){
+  st.textContent='相機被拒絕或無法開啟・到手機設定允許相機後再掃，或改用上方手輸代碼加入';return}
+ v.srcObject=qrStream;v.hidden=false;
+ try{await v.play()}catch(e){}
+ st.textContent='把朋友的房間 QR 碼對準畫面，掃到會自動加入。';
+ const det=new BarcodeDetector({formats:['qr_code']});
+ qrTimer=setInterval(async()=>{
+  try{const codes=await det.detect(v);
+   for(const c of codes){const code=qrParse(c.rawValue);
+    if(code){st.textContent='掃到房間代碼 '+code+'・加入中…';qrJoin(code);return}}
+  }catch(e){}},350)}
+const qrBtn=$('mpQrBtn');
+if(qrBtn)qrBtn.onclick=qrStart;
+const qrClose=$('qrClose');
+if(qrClose)qrClose.onclick=()=>{qrStop();$('qrScan').hidden=true};
+/* GPS簡化版：大按鈕開始、最近雪場提示（不自動要求權限） */
+function nearestResort(lat,lon){
+ let best=null,bd=1e18;
+ for(const k in RESORTS){const R=RESORTS[k];
+  if(R.centerLat==null||R.centerLon==null)continue;
+  const d=Math.hypot((lat-R.centerLat)*111,(lon-R.centerLon)*85);
+  if(d<bd){bd=d;best={key:k,title:R.title||k,km:d}}}
+ return best}
+function nearPrompt(lat,lon){
+ const n=nearestResort(lat,lon),st=$('gpsNearStatus');
+ if(!n||!st)return null;
+ const cur=$('resortTitle')?$('resortTitle').textContent:'';
+ if(n.title===cur||n.km<3)st.textContent='最近的雪場就是目前的「'+n.title+'」（約 '+n.km.toFixed(1)+' km 直線）';
+ else st.innerHTML='最近的雪場是「'+n.title+'」（約 '+n.km.toFixed(1)+' km 直線），目前開的是「'+cur+'」。'+
+  ' <button type="button" id="gpsNearSwitch" style="min-height:44px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:900;padding:0 10px">切到'+n.title+'</button>';
+ const sw=$('gpsNearSwitch');
+ if(sw)sw.onclick=()=>{applyResort(n.key);
+  st.textContent='已切到「'+n.title+'」・請自己選雪道再開始定位'};
+ return n}
+const simpleStart=$('gpsSimpleStart');
+if(simpleStart)simpleStart.onclick=()=>{
+ const start=$('gpsStartBtn');
+ if(start.disabled){const sel=$('gpsRunSelect');
+  $('gpsNearStatus').textContent='請先自己選一條雪道（不會自動幫你選），選好再按開始定位。';
+  sel.scrollIntoView({block:'center'});sel.focus({preventScroll:true});return}
+ start.click()};
+const nearBtn=$('gpsNearBtn');
+if(nearBtn)nearBtn.onclick=()=>{
+ const st=$('gpsNearStatus');st.textContent='找最近雪場中…手機詢問定位時選允許。';
+ if(!navigator.geolocation){st.textContent='這支手機無法定位・請自己選雪場';return}
+ navigator.geolocation.getCurrentPosition(
+  pos=>nearPrompt(pos.coords.latitude,pos.coords.longitude),
+  ()=>{st.textContent='定位被拒絕或失敗・到手機設定允許定位後再找，或自己選雪場'},
+  {timeout:10000,maximumAge:60000})};
+/* 打開定位頁：只有已允許定位才提示最近雪場，不自動要求權限 */
+new MutationObserver(()=>{
+ const wrap=$('gpsSheetWrap');
+ if(!wrap||wrap.hidden)return;
+ if(!navigator.permissions||!navigator.permissions.query)return;
+ navigator.permissions.query({name:'geolocation'}).then(st=>{
+  if(st.state!=='granted')return;
+  navigator.geolocation.getCurrentPosition(
+   pos=>nearPrompt(pos.coords.latitude,pos.coords.longitude),
+   ()=>{},{timeout:8000,maximumAge:120000})}).catch(()=>{});
+}).observe($('gpsSheetWrap'),{attributes:true,attributeFilter:['hidden']});
+window.__v46Test={qrParse,qrJoin,ensurePlain,nearestResort,nearPrompt,
+ guide:()=>!!$('gpsGuide'),plain:()=>!!$('plainGuide'),
+ badges:()=>document.querySelectorAll('.diffBadge').length};
+})();
+</script>
 </body>
 </html>
