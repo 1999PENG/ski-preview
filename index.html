@@ -1671,6 +1671,51 @@ body.infoLarge #gpsNearStatus{font-size:14.5px;line-height:20px}
   color:#fff;font-size:96px;font-weight:900}
 #pocketVeil.counting #pocketCount{display:grid}
 #pocketVeil.counting #pocketHint{opacity:0}
+
+/* ===== v50 新UI細節（EDITH分享14項，套用得到者；硬原則不變）=====
+   surface分層/圓角同心/未選受光/六層陰影/觸控44/squircle fallback/頁籤滑動。
+   定位全透明、字高、按鈕尺寸、版面順序不動；無對應元件者不硬加。 */
+:root{
+  --panel:rgba(251,253,255,.94); --panel-solid:#f4f8fb; --menu:#ffffff;
+  --tray:#e8eff5; --switch-off:rgba(255,255,255,.35);
+  --shadow:0 1px 2px -1px rgba(18,45,72,.18),0 3px 6px -3px rgba(18,45,72,.16),
+    0 6px 12px -6px rgba(18,45,72,.15),0 12px 24px -12px rgba(18,45,72,.14),
+    0 24px 48px -24px rgba(18,45,72,.13),0 48px 96px -48px rgba(18,45,72,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--panel:rgba(32,45,59,.94);--panel-solid:#223140;--menu:#293c4f;
+    --tray:#1a2735;--switch-off:rgba(255,255,255,.20);--sel:#2a4a6b;
+    --shadow:0 1px 2px -1px rgba(0,0,0,.45),0 3px 6px -3px rgba(0,0,0,.42),
+      0 6px 12px -6px rgba(0,0,0,.40),0 12px 24px -12px rgba(0,0,0,.38),
+      0 24px 48px -24px rgba(0,0,0,.36),0 48px 96px -48px rgba(0,0,0,.34)}
+}
+#layerMenu,#resortMenu{background:var(--menu)}
+/* 圓角同心：外層=內層+間距 */
+#layerMenu{border-radius:calc(10px + 8px)}
+#resortMenu{border-radius:calc(12px + 10px)}
+.searchBox{border-radius:12px}
+#qrShow,#qrScan,#gpsSimple{border-radius:calc(8px + 6px)}
+/* 開關未選受光 */
+.switch{background:rgba(120,140,160,.38);box-shadow:inset 0 1px 0 var(--switch-off),inset 0 0 0 1px rgba(255,255,255,.12)}
+/* 觸控區44：視覺不變，::after擴大 */
+.pill,#profBtn{position:relative}
+.pill::after,#profBtn::after{content:"";position:absolute;
+  inset:min(0px,(100% - 44px)/2) min(0px,(100% - 44px)/2)}
+/* squircle：支援才用，不支援退回一般圓角 */
+@supports (corner-shape:squircle){
+  #layerMenu,#resortMenu,#gpsSheet,#qrShow,#qrScan,#gpsSimple{corner-shape:squircle}
+}
+/* 頁籤滑動指示片280ms：托盤+指示片，JS只設--tab-i，不支援anchor亦可 */
+.gpsTabs{position:relative;background:var(--tray);border:1px solid var(--border);
+  border-radius:999px;padding:3px;gap:0}
+.gpsTabs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;
+  width:calc((100% - 6px)/3);border-radius:999px;background:var(--accent);
+  transform:translateX(calc(var(--tab-i,0)*100%));
+  transition:transform 280ms cubic-bezier(.4,0,.2,1)}
+.gpsTabs button{position:relative;z-index:1;border-color:transparent;background:transparent;
+  transition:color 280ms}
+.gpsTabs button.on{background:transparent;border-color:transparent;color:var(--on-accent)}
+@media (prefers-reduced-motion:reduce){.gpsTabs::before,.gpsTabs button{transition:none}}
 </style>
 </head>
 <body>
@@ -2050,7 +2095,7 @@ body.infoLarge #gpsNearStatus{font-size:14.5px;line-height:20px}
           同房成員以顏色點＋名字顯示在地圖與高程剖面上，並列出彼此距離與集合點方向。
           跨手機轉發方式：以 PeerJS 公開信令媒合，位置經 WebRTC 點對點傳送、不經自有伺服器；
           房主只建立／刪除房間與踢人，定位與通話成員彼此直連；鎖屏不會退出房間，離線成員點停在最後位置，解鎖自動連回。網路封鎖 WebRTC 時無法連線。知道代碼的人可加入並看到你的位置，請勿公開代碼。
-          版本：2026-12-29 v49 · 242 項（掃 QR 帶入代碼優先於舊房間恢復、不被舊房蓋掉，QR 只生成目前房間、換房刪房舊 QR 不殘留；含 v48 App 內掃碼改 jsQR 純 JS 解碼 iOS 可用不依賴 BarcodeDetector、QR 生成任何手機可用、相機被拒退手輸貼上、口袋倒數拿掉震動只留數字、含 v47 掃碼不支援退手輸貼上、長按解鎖照v33純CSS動畫；含 v46 字級不重疊、GPS 引導、新手白話、難度字母、QR 掃碼、GPS 簡化版不自動權限不自動選雪道、口袋黑屏倒數震動；含 v45 重新檢查反饋與長按解鎖、v44 橫屏試滑與顏色定位分頁、v43 試滑速度感與透明按鈕。看不到這行就是舊版，請關掉頁面重開）。</p>
+          版本：2026-12-30 v50 · 242 項（新 UI 細節 surface 分層、圓角同心、六層陰影、頁籤滑動；含 v49 掃 QR 帶入代碼優先於舊房間恢復、不被舊房蓋掉，QR 只生成目前房間、換房刪房舊 QR 不殘留；含 v48 App 內掃碼改 jsQR 純 JS 解碼 iOS 可用不依賴 BarcodeDetector、QR 生成任何手機可用、相機被拒退手輸貼上、口袋倒數拿掉震動只留數字、含 v47 掃碼不支援退手輸貼上、長按解鎖照v33純CSS動畫；含 v46 字級不重疊、GPS 引導、新手白話、難度字母、QR 掃碼、GPS 簡化版不自動權限不自動選雪道、口袋黑屏倒數震動；含 v45 重新檢查反饋與長按解鎖、v44 橫屏試滑與顏色定位分頁、v43 試滑速度感與透明按鈕。看不到這行就是舊版，請關掉頁面重開）。</p>
             </div>
           </details>
         </div>
@@ -12079,6 +12124,8 @@ window.addEventListener('orientationchange',()=>setTimeout(()=>{fit();
   const tabs=[...document.querySelectorAll('.gpsTabs [data-tab]')];
   const panes=[...document.querySelectorAll('.gpsPane')];
   function switchTab(name){
+    const ti=tabs.findIndex(t=>t.dataset.tab===name);
+    if(ti>=0)document.querySelector('.gpsTabs').style.setProperty('--tab-i',ti);
     tabs.forEach(t=>{const on=t.dataset.tab===name;
       t.classList.toggle('on',on);t.setAttribute('aria-selected',String(on))});
     panes.forEach(p=>{p.hidden=p.dataset.pane!==name})}
